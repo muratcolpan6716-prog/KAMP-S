@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="connect-src data: blob:; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; worker-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>KAMPÜS</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="KAMPÜS">
+<meta name="theme-color" content="#f3f5f9">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="ikon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <header id="ust">
+    <button class="ikon" id="menuBtn" aria-label="Menü">☰</button>
+    <div id="ustBaslik"><b id="baslik">KAMPÜS</b></div>
+    <div id="ustSag">
+      <button id="sayac" aria-label="YKS geri sayım">⏳</button>
+      <button id="seviyeRozet" title="Seviyem">Seviye 1</button>
+    </div>
+  </header>
+  <main id="ekran"></main>
+  <div id="imzaBar"><span id="kayitDurum"></span><span id="imzaKisi" class="kucuk"></span><span id="imza">Murat ÇOLPAN</span></div>
+  <nav id="alt">
+    <button data-git="ana" class="aktif"><i>🏠</i><span>Ana Sayfa</span></button>
+    <button data-git="plan"><i>📅</i><span>Planım</span></button>
+    <button data-git="dersler"><i>📚</i><span>Dersler</span></button>
+    <button data-git="yanlis"><i>🔁</i><span>Yanlışlarım</span></button>
+    <button data-git="hedefler"><i>🎯</i><span>Hedefim</span></button>
+  </nav>
+</div>
+<div id="cekmece" class="gizli"><div class="perde" data-kapat></div><aside></aside></div>
+<div id="modal" class="gizli"></div>
+<div id="toast"></div>
+<canvas id="konfeti"></canvas>
+<script src="data/konular.js"></script>
+<script src="data/iller.js"></script>
+<script src="data/yarisma_soru.js"></script>
+<script src="data/yarisma_soru2.js"></script>
+<script src="data/tarih_bilgi1.js"></script>
+<script src="data/tarih_bilgi2.js"></script>
+<script src="data/tarih_bilgi3.js"></script>
+<script src="data/tarih_bilgi4.js"></script>
+<script src="data/tarih_bilgi5.js"></script>
+<script src="data/tarih_bilgi6.js"></script>
+<script src="data/tarih_bilgi7.js"></script>
+<script src="data/tarih_bilgi8.js"></script>
+<script src="data/tarih_bilgi9.js"></script>
+<script src="data/tarih_bilgi10.js"></script>
+<script src="data/tarih_bilgi11.js"></script>
+<script src="data/tarih_bilgi12.js"></script>
+<script src="data/tarih_bilgi13.js"></script>
+<script src="data/tarih_bilgi14.js"></script>
+<script src="data/tarih_soru6.js"></script>
+<script src="data/tarih_soru7.js"></script>
+<script src="data/tarih_soru8.js"></script>
+<script src="data/tarih_soru9.js"></script>
+<script src="data/tarih_soru10.js"></script>
+<script src="data/tarih_soru11.js"></script>
+<script src="data/tarih_soru12.js"></script>
+<script src="data/tarih_soru13.js"></script>
+<script src="data/tarih_soru14.js"></script>
+<script src="data/tarih_soru15.js"></script>
+<script src="data/tarih_soru16.js"></script>
+<script src="data/tarih_soru17.js"></script>
+<script src="data/tarih_ozet.js"></script>
+<script src="data/yontem.js"></script>
+<script src="js/gen.js"></script>
+<script src="js/html2canvas.min.js"></script>
+<script src="js/jspdf.umd.min.js"></script>
+<script src="js/web_kopru.js"></script>
+<script src="js/app.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/ekranlar.js"></script>
+<script src="js/ekran_oturum.js"></script>
+<script src="js/ekran_diger.js"></script>
+<script src="js/yonetim.js"></script>
+<script src="js/kayit.js"></script>
+<script src="js/yarisma.js"></script>
+<script src="js/gelisim.js"></script>
+</body>
+</html>

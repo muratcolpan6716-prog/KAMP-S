@@ -1,0 +1,27 @@
+KAMPÜS 2.6.1 — iPhone ve iPad sürümü (Ana Ekran uygulaması)
+
+Bu klasör, KAMPÜS'ün iPhone/iPad'de Safari üzerinden “Ana Ekrana Ekle” ile kurulan sürümüdür.
+Bir kez internet adresinden açıldıktan sonra internetsiz çalışır. Öğrenci kayıtları yalnızca telefonda kalır;
+hiçbir bilgi sunucuya gönderilmez.
+
+1) KLASÖRÜ BİR KEZ İNTERNETE KOYUN (ücretsiz, örnek: Netlify)
+   - Bilgisayarda https://app.netlify.com/drop adresini açın, ücretsiz hesapla giriş yapın.
+   - Bu zip'i açın ve içindeki “KAMPUS-iPhone” klasörünü sayfaya sürükleyip bırakın.
+   - Size https://....netlify.app biçiminde bir adres verilir (Site ayarlarından adını “kampus-okuladi” gibi değiştirebilirsiniz).
+   (GitHub Pages veya Cloudflare Pages gibi başka bir ücretsiz statik barındırma da olur; adres https ile başlamalıdır.)
+
+2) ÖĞRENCİ İPHONE'A KURAR
+   - Adresi iPhone'da SAFARİ ile açar (Chrome değil).
+   - Alttaki Paylaş düğmesine (kare ve yukarı ok) dokunur → “Ana Ekrana Ekle” → “Ekle”.
+   - Artık ana ekrandaki KAMPÜS simgesinden açar. İlk açılıştan sonra internet gerekmez.
+
+3) GÜNCELLEME
+   - Yeni sürümde aynı siteye yeni klasörü yükleyin (Netlify: Deploys → sürükle bırak).
+   - Öğrenci uygulamayı internet varken açtığında yeni sürüm kendiliğinden gelir; kayıtları silinmez.
+
+ÖNEMLİ
+   - Kayıtlar ana ekrandaki uygulamanın içindedir. Öğrenci simgeyi silerse kayıtları da silinir.
+   - PDF / resim: Paylaş menüsü açılır; “Dosyalar'a Kaydet”, WhatsApp, Mail vb. seçilebilir.
+   - Günlük çalışma hatırlatıcısı (bildirim) bu sürümde yoktur.
+   - Barındırma şirketi, sayfayı indiren cihazların IP adresi gibi standart erişim kayıtlarını tutabilir;
+     uygulamanın içindeki hiçbir öğrenci bilgisi oraya gitmez.
