@@ -66,18 +66,18 @@ EKRAN.seviyeler={baslik:()=>'Seviyeler ve Yıldızlar',ciz(e){const b=seviyeBilg
    <div class="svListe">${SEVIYELER.map(s=>{const gerek=Math.ceil(s.no*b.T/15);const dur=s.no<=b.tam?'tamam':s.no===b.su?'su':'kilit';return `<div class="svSatir ${dur}"><span class="svNo" style="background:${dur==='kilit'?'var(--cizgi)':s.ana};color:${dur==='kilit'?'var(--soluk)':kontrastYazi(s.ana)}">${dur==='kilit'?'🔒':s.ikon}</span><div class="orta"><b>${s.no}. ${s.ad}</b><small class="soluk">${gerek} konu başarıyla tamamlanınca biter${s.no>=2?' · '+s.ikon+' teması':' · Beyaz ve Siyah temalar'}</small>${dur!=='kilit'?`<small>${esc(seviyeMesaj(s.no,s.no<=b.tam?s.no:0))}</small>`:''}</div>${s.no%3===0?`<span class="yz${b.tam>=s.no?' dolu':''}">★</span>`:''}</div>`}).join('')}</div>`}};
 
 // ---------- BİLGİLERİM VE BÖLÜMÜM ----------
-EKRAN.profil={baslik:()=>'Bilgilerim ve Bölümüm',ciz(e){const p=D.profil;const ptOnce=p.puanTuru;
+EKRAN.profil={baslik:()=>'Bilgilerim',ciz(e){const p=D.profil;const ptOnce=p.puanTuru;
   e.innerHTML=`<div class="kart"><h3>🪪 Kayıt bilgilerim</h3><div id="pForm">${profilFormu(p,0)}</div></div><div class="kart"><h3>🎯 Hedef puan türü</h3>${profilFormu(p,1)}</div><div class="kart"><h3>📅 Sınavlar</h3>${profilFormu(p,2)}
    <h3 style="margin-top:12px">Sınav tarihleri</h3><p class="soluk kucuk">ÖSYM 2027 takvimine göre doldurulmuştur. Bir tarih değişirse buradan düzelt.</p>${SINAVLAR.filter(s=>s[2]).map(s=>`<label class="alan">${esc(s[1])}<input type="datetime-local" data-tarih="${s[0]}" value="${esc(sinavTarihi(s[0]).slice(0,16))}"></label>`).join('')}</div>
    <button class="btn tam" id="pTamam">Tamam</button>`;
   alanBagla(e,p,f=>{ustGuncelle();if(f==='puanTuru')$$('.secimKart',e).forEach(x=>{const i=x.querySelector('input');if(i.type==='radio')x.classList.toggle('secili',i.checked)})});sinavBagla(e,p);{const kf=$('#pForm');const yen=()=>{kf.innerHTML=profilFormu(p,0);kayitBagla(kf,p,yen)};kayitBagla(kf,p,yen)}
   $$('[data-tarih]',e).forEach(i=>i.onchange=()=>{p.tarih=p.tarih||{};p.tarih[i.dataset.tarih]=i.value;kaydet();yksSayac();widgetGuncelle()});
   $('#pTamam').onclick=()=>{const h=kayitHatasi(p,D.rol==='admin');if(h){toast(h);return}if(p.puanTuru!==ptOnce){planGuncel(true);toast('Bölümün değişti; planın ve seviye hesabın yenilendi.')}git('ana')}}};
-EKRAN.musait={baslik:()=>'Müsait Saatlerim',ciz(e){e.innerHTML=`<div class="kart"><p class="soluk kucuk">Her gün ders çalışabileceğin süreyi ve başlama saatini gir. Değişiklikten sonra “Planı güncelle” ile bu haftanın planını yenileyebilirsin.</p>${musaitFormu()}</div><button class="btn tam" id="mGuncelle">🔄 Planı güncelle</button>`;
-  musaitBagla(e);$('#mGuncelle').onclick=()=>{anlik();planGuncel(true);toast('Planın müsait saatlerine göre güncellendi.');git('plan')}}};
+EKRAN.musait={baslik:()=>'Çalışma Saatlerim',ciz(e){e.innerHTML=`<div class="kart"><p class="soluk kucuk">Her gün ders çalışabileceğin süreyi ve başlama saatini gir. Değişiklikten sonra “Planı güncelle” ile bu haftanın planını yenileyebilirsin.</p>${musaitFormu()}</div><button class="btn tam" id="mGuncelle">🔄 Planı güncelle</button>`;
+  musaitBagla(e);$('#mGuncelle').onclick=()=>{anlik();planGuncel(true);toast('Planın çalışma saatlerine göre güncellendi.');git('plan')}}};
 
 // ---------- TEMALAR VE AYARLAR ----------
-EKRAN.ayarlar={baslik:()=>'Temalar ve Ayarlar',ciz(e){const A=D.ayar;const acik=acikTemalar();const b=seviyeBilgi();
+EKRAN.ayarlar={baslik:()=>'Ayarlar',ciz(e){const A=D.ayar;const acik=acikTemalar();const b=seviyeBilgi();
   e.innerHTML=`<div class="kart"><h3>🎨 Temalar</h3><p class="soluk kucuk">KAMPÜS’te 11 tema vardır. 1. seviyede Okul Mavisi ve Koyu açıktır; her yeni seviye bir tema daha açar. Tema tercihin kalıcıdır.</p>
    <div class="temaIzgara">${Object.entries(TEMALAR).map(([id,t])=>{const kilit=!acik.includes(id);return `<button class="temaBtn${A.tema===id?' secili':''}${kilit?' kilitli':''}" data-t="${id}" ${kilit?'disabled':''}><i style="background:${t.surface};border-color:${t['line-strong']}"><span style="background:${t.primary}"></span><em style="background:${t.bar}"></em></i><small>${kilit?'🔒 ':''}${esc(t.ad)}</small>${kilit?`<small class="soluk">Seviye ${t.sv}</small>`:''}</button>`}).join('')}</div>
    <div class="satir arada" style="margin-top:10px"><span>Seviye atlayınca yeni temaya geç</span><label class="anahtar"><input type="checkbox" id="otoTema" ${A.otoTema?'checked':''}><span></span></label></div></div>
@@ -97,7 +97,7 @@ function hatirlaticiAyarla(){if(!(AND&&AND.hatirlatici))return;const [s,d]=(D.ay
 
 // ---------- BİRLİKTE GELİŞTİRELİM ----------
 const ONERI_TUR=['Öneri','Eksik konu','Hatalı soru','Yeni özellik','Teşekkür'];
-EKRAN.birlikte={baslik:()=>'Önerilerim ve Hata Notlarım',ciz(e){const t=D.taslak.oneri||{tur:'Öneri',ders:'',metin:''};
+EKRAN.birlikte={baslik:()=>'Öneriler',ciz(e){const t=D.taslak.oneri||{tur:'Öneri',ders:'',metin:''};
   e.innerHTML=`<div class="kart"><h3>💡 Önerilerim ve hata notlarım</h3><p class="soluk kucuk">Eksik gördüğün konuları, hatalı bulduğun soruları ve önerilerini yaz. Yazdıkların yalnızca bu telefonda saklanır, hiçbir yere gönderilmez. İstersen bu notları öğretmenine kendin gösterebilirsin.</p>
    <label class="alan">Tür<select id="oTur">${ONERI_TUR.map(x=>`<option ${x===t.tur?'selected':''}>${x}</option>`).join('')}</select></label>
    <label class="alan">Ders<select id="oDers"><option value="">Genel</option>${DERSLER.map(d=>`<option value="${d.id}" ${d.id===t.ders?'selected':''}>${esc(d.ad)}</option>`).join('')}</select></label>
@@ -138,7 +138,7 @@ EKRAN.notlar={baslik:()=>'Notlarım',ciz(e){
   surukle($('#nListe'),'.notKart',sira=>{anlik();D.notlar=sira.map(id=>D.notlar.find(n=>n.id===id));kaydet()})}};
 
 // ---------- YEDEK ----------
-EKRAN.yedek={baslik:()=>'Yedek Al / Yedekten Aç',ciz(e){
+EKRAN.yedek={baslik:()=>'Yedekleme',ciz(e){
   e.innerHTML=`<div class="kart"><p class="kucuk">Kayıtların her değişiklikte telefonun içinde kendiliğinden yedeklenir. İstersen aşağıdan yedek dosyasını İndirilenler klasörüne kaydedebilir ya da paylaşabilirsin.</p>
    <button class="btn tam" id="yAl">💾 Yedek al (dosyaya kaydet)</button><button class="btn ikincil tam" style="margin-top:8px" id="yPay">📤 Yedeği paylaş</button>
    <label class="btn cizgi tam" style="margin-top:8px;text-align:center">📂 Yedekten aç<input type="file" id="yAc" accept=".json,application/json" style="display:none"></label></div>`;
@@ -149,7 +149,7 @@ EKRAN.yedek={baslik:()=>'Yedek Al / Yedekten Aç',ciz(e){
 
 // ---------- HAKKINDA ----------
 EKRAN.hakkinda={baslik:()=>'Hakkında',ciz(e){
-  e.innerHTML=`<div class="kart"><h3>Nasıl kullanılır?</h3><ul class="kucuk" style="padding-left:18px;line-height:1.7"><li><b>Planım:</b> Bölümüne, sınıfına ve müsait saatlerine göre her pazartesi yeni haftalık plan hazırlanır. Yarım kalanlar telafi olarak sonraki haftaya eklenir.</li><li><b>Konu başarısı:</b> Doğru-Yanlış (20 bilgi, %70) → Sürükle-Bırak (15 kelime, %70) → Kart Çevirme (30 bilgi kartı) → Başarı Testi (25 soru, %70) → Üst Düzey Test (35 soru, %80).</li><li><b>15 seviye:</b> Bölümündeki bütün konular 15 seviyeye bölünür. Her 3 seviyede bir yıldız kazanırsın; 15. seviyeyi bitirene 5 yıldız.</li><li><b>Temalar:</b> 1. seviyede Beyaz ve Siyah; 2. seviyeden itibaren her seviye kendi rengini açar.</li><li><b>Hedeflerim:</b> YÖK Atlas’tan istediğin bölümün son 5 yılını kaydet, netlerine göre dönüt al.</li><li>Üst çubukta YKS’ye kalan gün görünür; dokununca bütün sınavların listelenir. Her işlem kendiliğinden kaydedilir; ↶ ↷ ile geri alabilirsin.</li></ul></div>
+  e.innerHTML=`<div class="kart"><h3>Nasıl kullanılır?</h3><ul class="kucuk" style="padding-left:18px;line-height:1.7"><li><b>Planım:</b> Bölümüne, sınıfına ve çalışma saatlerine göre her pazartesi yeni haftalık plan hazırlanır. Yarım kalanlar telafi olarak sonraki haftaya eklenir.</li><li><b>Konu başarısı:</b> Doğru-Yanlış (20 bilgi, %70) → Sürükle-Bırak (15 kelime, %70) → Kart Çevirme (30 bilgi kartı) → Başarı Testi (25 soru, %70) → Üst Düzey Test (35 soru, %80).</li><li><b>15 seviye:</b> Bölümündeki bütün konular 15 seviyeye bölünür. Her 3 seviyede bir yıldız kazanırsın; 15. seviyeyi bitirene 5 yıldız.</li><li><b>Temalar:</b> 1. seviyede Beyaz ve Siyah; 2. seviyeden itibaren her seviye kendi rengini açar.</li><li><b>Hedeflerim:</b> YÖK Atlas’tan istediğin bölümün son 5 yılını kaydet, netlerine göre dönüt al.</li><li>Üst çubukta YKS’ye kalan gün görünür; dokununca bütün sınavların listelenir. Her işlem kendiliğinden kaydedilir; ↶ ↷ ile geri alabilirsin.</li></ul></div>
   <div class="kart"><h3>İçerik ve telif</h3><p class="kucuk">Sorular, bilgi kartları ve konu özetleri MEB öğretim programları ile MEB, OGM, MEBİ ve EBA kaynaklarındaki kazanımlar esas alınarak bu uygulama için özgün olarak yazılmıştır. Hiçbir kaynaktan metin, soru ya da görsel kopyalanmamıştır. Tarih ve yer bilgilerinde MEB Talim ve Terbiye Kurulu Başkanlığı haritaları esas alınmıştır. Sınav tarihleri ÖSYM 2027 Sınav Takvimi’ne dayanır. Coğrafya bölümündeki haritalar, grafikler ve tablolar bu uygulama için özgün olarak çizilmiştir; Türkiye ve komşu ülke sınırlarının ana hatlarında kamu malı Natural Earth verisi kullanılmıştır.</p><p class="kucuk" style="margin-top:8px"><b>Güncellemelere ihtiyaç duyuldukça devam edilecektir.</b></p></div>
   <div class="kart"><h3>Lisanslar</h3><p class="kucuk">Uygulamada açık lisanslı şu bileşenler kullanılır:</p><ul class="kucuk" style="padding-left:18px;line-height:1.6">${(window.LISANSLAR?LISANSLAR.liste:[]).map(x=>`<li><b>${esc(x[0])}</b> · ${esc(x[2])}<br><span class="soluk">${esc(x[1])}</span></li>`).join('')}</ul><button class="btn ikincil tam" id="lisansMetin">Lisans metinlerini göster</button></div>
   <div class="kart hakkindaSon"><p class="kucuk" style="margin:0">KAMPÜS · Sürüm ${SURUM}</p><p class="mcNot">Sevgili öğrenciler, bu uygulama ve bunu geliştirmek için ortaya konulan her türlü emek, yalnızca sizin hayatta daha başarılı olabilmeniz içindir....</p><p class="mcNot mcImza">M . Ç .</p></div>`;
@@ -159,22 +159,31 @@ EKRAN.hakkinda={baslik:()=>'Hakkında',ciz(e){
 EKRAN.yazililar={baslik:()=>'Yazılılarım',ciz(e){if(!okulModu()){alanDegistir('okul');return}
   const ds=kapsamDersler();const L=D.yazililar;const bugun=gun();
   const kart=y=>{const g=y.tarih?Math.round((new Date(y.tarih)-new Date(bugun))/864e5):null;const kon=DERS[y.ders]?DERS[y.ders].konular.filter(k=>kapsamda(k[0])||(y.konular||[]).includes(k[0])):[];
-    return `<div class="kart yaziliKart${g!=null&&g<0?' gecti':''}" data-y="${y.id}"><div class="satir arada"><b>${DERS[y.ders]?DERS[y.ders].ikon+' '+esc(DERS[y.ders].ad):'Ders seç'}</b><span class="cip ${g==null?'':g<0?'':g<=7?'kotu':'orta'}">${g==null?'Tarih yok':g<0?'Geçti':g===0?'Bugün':g+' gün'}</span></div>
+    return `<div class="kart yaziliKart${g!=null&&g<0?' gecti':''}" data-y="${y.id}"><div class="satir arada"><b>${DERS[y.ders]?DERS[y.ders].ikon+' '+esc(DERS[y.ders].ad):'Ders seç'}</b><span class="satir" style="gap:6px">${puanVar(y)?`<span class="cip ${y.puan>=85?'iyi':y.puan>=50?'orta':'kotu'}">🏅 ${esc(String(y.puan))}</span>`:''}<span class="cip ${g==null?'':g<0?'':g<=7?'kotu':'orta'}">${g==null?'Tarih yok':g<0?'Geçti':g===0?'Bugün':g+' gün'}</span></span></div>
      <div class="izgara2"><label class="alan">Ders<select data-yf="ders">${ds.map(d=>`<option value="${d.id}" ${d.id===y.ders?'selected':''}>${esc(d.ad)}</option>`).join('')}</select></label><label class="alan">Tarih<input type="date" data-yf="tarih" value="${esc(y.tarih||'')}"></label></div>
      <details><summary class="kucuk">📋 Yazılı konuları (${(y.konular||[]).length} seçili)</summary>${kon.map(k=>`<label class="satir kucuk" style="padding:4px 0"><input type="checkbox" data-yk="${k[0]}" ${(y.konular||[]).includes(k[0])?'checked':''}> ${esc(k[1])} ${asamaRozet(k[0])}</label>`).join('')||'<p class="soluk kucuk">Bu ders için konu yok.</p>'}</details>
-     <label class="alan">Not<input type="text" data-yf="not" value="${esc(y.not||'')}" placeholder="Örnek: 2. dönem 1. yazılı"></label>
+     <div class="izgara2"><label class="alan yaziliPuan">Aldığım puan<input type="number" inputmode="decimal" min="0" max="100" step="0.5" data-yf="puan" value="${y.puan!=null&&y.puan!==''?esc(String(y.puan)):''}" placeholder="0-100"></label><label class="alan">Not<input type="text" data-yf="not" value="${esc(y.not||'')}" placeholder="Örnek: 2. dönem 1. yazılı"></label></div>
      <div class="satir" style="gap:14px"><button class="link kucuk" data-ycalis="${y.id}">▶️ Konulara çalış</button><button class="link kucuk" data-ysil="${y.id}">🗑️ Sil</button></div></div>`};
   e.innerHTML=alanSecici()+`<div class="kart kucuk"><b>📝 Yazılı tarihlerin</b><p class="soluk" style="margin:4px 0 0">Yazılı tarihini ve konularını ekle. Haftalık planın yaklaşan yazılıların derslerine daha çok zaman ayırır ve seçtiğin konuları öne alır. Üst çubuktaki sayaç en yakın yazılıyı gösterir.</p></div>
+   ${puanOzetHtml(L)}
    <button class="btn tam" id="yEkle">➕ Yazılı ekle</button>
    ${L.length?L.map(kart).join(''):bosKart('📝','Henüz yazılı eklemedin','Okulunun yazılı takvimini buraya gir.')}
    ${L.length?`<button class="btn cizgi tam" id="yPlan">🔄 Planımı yazılılara göre güncelle</button>`:''}`;
   alanSeciciBagla(e);
   $('#yEkle').onclick=()=>{anlik();D.yazililar.unshift({id:'z'+Date.now(),ders:(ds[0]||{}).id||'',tarih:gun(Date.now()+7*864e5),konular:[],not:'',sinif:okulSinif()});kaydet();EKRAN.yazililar.ciz(e);setTimeout(()=>{const k=$('.yaziliKart',e);k&&k.classList.add('vurgu')},30)};
   $$('.yaziliKart',e).forEach(k=>{const y=D.yazililar.find(x=>x.id===k.dataset.y);
-    $$('[data-yf]',k).forEach(i=>i.onchange=i.oninput=()=>{const f=i.dataset.yf;if(f==='ders'&&y.ders!==i.value){y.ders=i.value;y.konular=[];kaydet();EKRAN.yazililar.ciz(e);return}y[f]=i.value;kaydet();yksSayac()});
+    $$('[data-yf]',k).forEach(i=>i.onchange=i.oninput=()=>{const f=i.dataset.yf;if(f==='ders'&&y.ders!==i.value){y.ders=i.value;y.konular=[];kaydet();EKRAN.yazililar.ciz(e);return}if(f==='puan'){if(i.value===''){delete y.puan}else{let v=parseFloat(String(i.value).replace(',','.'));if(isNaN(v))return;v=Math.max(0,Math.min(100,v));y.puan=v}kaydet();if(ev_puanZaman)clearTimeout(ev_puanZaman);ev_puanZaman=setTimeout(()=>{if(mevcut==='yazililar'&&document.activeElement!==i)EKRAN.yazililar.ciz(e)},900);return}y[f]=i.value;kaydet();yksSayac()});
+    $$('[data-yf=puan]',k).forEach(i=>i.onblur=()=>setTimeout(()=>{if(mevcut==='yazililar')EKRAN.yazililar.ciz(e)},50));
     $$('[data-yk]',k).forEach(c=>c.onchange=()=>{y.konular=(y.konular||[]).filter(x=>x!==c.dataset.yk);if(c.checked)y.konular.push(c.dataset.yk);kaydet();k.querySelector('summary').textContent='📋 Yazılı konuları ('+y.konular.length+' seçili)'})});
   $$('[data-ysil]',e).forEach(b=>b.onclick=()=>{anlik();const i=D.yazililar.findIndex(x=>x.id===b.dataset.ysil);const y=D.yazililar.splice(i,1)[0];kaydet();EKRAN.yazililar.ciz(e);yksSayac();toast('Yazılı silindi.',()=>{D.yazililar.splice(i,0,y);kaydet();EKRAN.yazililar.ciz(e);yksSayac()})});
   $$('[data-ycalis]',e).forEach(b=>b.onclick=()=>{const y=D.yazililar.find(x=>x.id===b.dataset.ycalis);const k=(y.konular||[]).find(x=>KONU[x]&&konuDurum(x).asama!=='tamam')||(y.konular||[])[0];if(k)git('konu',{k});else git('ders',{d:y.ders})});
   $('#yPlan')&&($('#yPlan').onclick=()=>{anlik();planGuncel(true);toast('Planın yaklaşan yazılılara göre güncellendi.');git('plan')})}};
 
 function durumYazi(mid){const g=(D.giden||[]).find(x=>x.id===mid);return !g?'':g.durum==='gitti'?'✓ Gönderildi':g.durum==='hata'?'⚠️ Gönderilemedi, tekrar denenecek':'⏳ Gönderiliyor'}
+
+let ev_puanZaman=null;
+function puanVar(y){return typeof y.puan==='number'&&!isNaN(y.puan)}
+function puanOzetHtml(L){const p=L.filter(puanVar);if(!p.length)return `<div class="kart kucuk soluk">🏅 Yazılıların sonuçlanınca aldığın puanı kartına yaz; burada ders ders ortalamanı görürsün.</div>`;
+  const g={};p.forEach(y=>{(g[y.ders]=g[y.ders]||[]).push(y.puan)});const ort=a=>a.reduce((x,y)=>x+y,0)/a.length;const genel=ort(p.map(y=>y.puan));
+  return `<div class="kart"><div class="satir arada"><b>🏅 Yazılı puanlarım</b><span class="cip ${genel>=85?'iyi':genel>=50?'orta':'kotu'}">Genel ortalama ${genel.toFixed(1).replace('.',',')}</span></div>
+   <div class="puanOzet">${Object.entries(g).map(([d,a])=>`<span class="cip">${DERS[d]?DERS[d].ikon+' '+esc(DERS[d].ad):'Ders'}: <b>${ort(a).toFixed(1).replace('.',',')}</b> <small class="soluk">(${a.length} yazılı)</small></span>`).join('')}</div></div>`}

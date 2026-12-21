@@ -1,7 +1,7 @@
 // ===== KAMPÜS — kayıt bilgileri, gizlilik bildirimi (aydınlatma metni), kullanım koşulları =====
 // Uygulama tamamen çevrim dışıdır: internet izni yoktur, hiçbir bilgi telefondan dışarı gönderilmez.
 'use strict';
-const KVKK_SURUM=2; // metinler değişirse artırılır; kullanıcıdan yeniden onay istenir
+const KVKK_SURUM=3; // metinler değişirse artırılır; kullanıcıdan yeniden onay istenir
 const KVKK_TARIH='21.12.2026';
 const ALANLAR=[['SAY','Sayısal'],['EA','Eşit Ağırlık'],['SÖZ','Sözel'],['DİL','Yabancı Dil'],['IHL','İmam Hatip'],['MES','Meslek Lisesi'],['DIGER','Diğer']];
 const ALAN_PT={SAY:'SAY',EA:'EA','SÖZ':'SÖZ','DİL':'DİL'};
@@ -48,11 +48,10 @@ function kosullarHtml(){return `<h3>KULLANIM KOŞULLARI</h3>
 <li>Uygulama belirli bir sınav sonucunu veya başarıyı garanti etmez. İçerikte hata görürsen kendi notlarına kaydedebilir ve öğretmenine iletebilirsin.</li>
 <li><b>Genel Kültür Yarışması</b>ndaki para tutarları tamamen kurgusal oyun puanlarıdır; gerçek para, ödül veya değer taşımaz, hiçbir şekilde ödenmez ve başka bir şeye dönüştürülemez.</li></ul>
 <h4>3. Kullanıcının yükümlülükleri</h4>
-<ul><li>Kurulum şifresini okulun dışındaki kişilerle paylaşmamak,</li>
-<li>uygulamayı değiştirmeye, kopyalamaya veya tersine mühendislikle çözmeye çalışmamak,</li>
+<ul><li>uygulamayı değiştirmeye, kopyalamaya veya tersine mühendislikle çözmeye çalışmamak,</li>
 <li>uygulamaya başkalarının kişisel bilgilerini yazmamak.</li></ul>
 <h4>4. Kayıtların sorumluluğu</h4>
-<p>Çalışma kayıtların yalnızca telefonunda tutulur ve başka bir yerde kopyası yoktur. Telefon değişikliği, arıza veya uygulamanın silinmesi gibi durumlarda kaybolmaması için <b>Menü → Yedek Al</b> bölümünü kullanmanı öneririz.</p>
+<p>Çalışma kayıtların yalnızca telefonunda tutulur ve başka bir yerde kopyası yoktur. Telefon değişikliği, arıza veya uygulamanın silinmesi gibi durumlarda kaybolmaması için <b>Menü → Yedekleme</b> bölümünü kullanmanı öneririz.</p>
 <h4>5. Fikrî mülkiyet</h4>
 <p>Uygulamanın tasarımı, yazılımı ve özgün içerikleri uygulamayı hazırlayana aittir. İzinsiz çoğaltılamaz, satılamaz veya başka bir yerde yayımlanamaz. Kişisel çalışma amacıyla çıktı almak serbesttir.</p>
 <h4>6. Sorumluluk</h4>
@@ -78,7 +77,7 @@ EKRAN.gizlilik={tamEkran:1,ustYok:1,baslik:()=>'Gizlilik ve KVKK',ciz(e){const t
   $('#kvRed').onclick=()=>modal(`<h2>Uygulama kullanılamıyor</h2><p>Metinleri onaylamadan KAMPÜS kullanılamaz. Fikrini değiştirirsen metinleri okuyup kutuları işaretleyebilirsin.</p><button class="btn tam" onclick="modalKapat()">Tamam</button>`);
   $('#kvDevam').onclick=()=>{if(!(t.ayd&&t.kos&&t.yas)){toast('Üç kutuyu da işaretlemelisin.');return}
     D.kvkk={s:KVKK_SURUM,tarih:Date.now()};D.taslak.kvkk=null;kaydet(true);acilisYonlendir()}}};
-function kvkkTamam(){return D.rol==='admin'||(D.kvkk&&D.kvkk.s>=KVKK_SURUM)}
+function kvkkTamam(){return !!(D.kvkk&&D.kvkk.s>=KVKK_SURUM)}
 function kayitTamam(){return D.rol==='admin'||!!D.profil.okulAlan}
 function surumTuru(){return window.KAMPUS_TUR||'ogrenci'}
 // Sürüm türüne göre rol: özel sürüm her şeyi açar; öğrenci ve mağaza sürümlerinde öğrenci kuralları geçerlidir. Şifre sorulmaz.

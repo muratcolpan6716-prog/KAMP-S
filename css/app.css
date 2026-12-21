@@ -559,6 +559,39 @@ tr[data-git]{cursor:pointer}
 .czTablo th{background:var(--surface-raised)}
 .ozetCizim{margin:10px 0}.ozetCizim figcaption{font-size:12px;color:var(--ink-muted);text-align:center}
 
+/* ===== 2.8.0 düzenlemeleri ===== */
+@font-face{font-family:Nunito;font-style:italic;font-weight:700;src:url(../fonts/nunito-latin-ext-700-italic.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Nunito;font-style:italic;font-weight:700;src:url(../fonts/nunito-latin-700-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:AmiriKur;font-weight:400;src:url(../fonts/amiri-arabic-400-normal.woff2) format('woff2')}
+/* Hakkında: uygulamanın yazı tipiyle, italik ve kalın */
+.hakkindaSon .mcNot{font-family:Nunito,Roboto,system-ui,sans-serif;font-style:italic;font-weight:700;font-size:16px;line-height:1.6;color:var(--ink,var(--yazi))}
+.hakkindaSon .mcImza{font-family:Nunito,Roboto,system-ui,sans-serif;font-style:italic;font-weight:700;font-size:17px}
+/* Sol menü: kimlik ve daha sık aralık */
+#cekmece aside{padding-top:calc(env(safe-area-inset-top) + 10px)}
+#cekmece aside .seviye{padding:4px 8px 10px!important;border-bottom:1px solid var(--line,var(--cizgi));margin-bottom:6px}
+#cekmece aside .ckKimlik b{font-size:1.08em;display:block;line-height:1.25}
+#cekmece aside button{padding:8px 12px;min-height:44px;margin:1px 0;font-size:15px}
+#cekmece aside button i{font-size:1.2em}
+/* Üst ve alt çubuklar: gereksiz boşluk yok */
+#ust{padding:calc(env(safe-area-inset-top) + 4px) 8px 4px;min-height:48px}
+#ekran{padding-top:10px;padding-bottom:12px}
+#imzaBar{min-height:24px;height:24px;font-size:11px;line-height:14px;font-weight:600}
+#imzaBar #imza{font-size:12px}
+#alt button{min-height:50px;padding:5px 0 4px}
+/* Geri düğmesi */
+#menuBtn.geriBtn{font-size:30px;line-height:1;font-weight:400}
+/* Ders sözleri */
+.besmele{margin-left:auto;align-self:center;font-family:AmiriKur,'Noto Naskh Arabic','Traditional Arabic','Geeza Pro','Arabic Typesetting',serif;font-size:22px;line-height:1.5;color:#000;white-space:nowrap;padding:0 4px 0 8px}
+body.koyuTema .besmele{color:var(--yazi)}
+.dersSoz{margin:0 2px 10px;padding:8px 12px;border-left:3px solid var(--primary,var(--ana));background:var(--kart);border-radius:0 10px 10px 0;font-size:14px;line-height:1.5}
+.dersSoz i{font-style:italic;font-weight:700;display:block}
+.dersSoz span{display:block;text-align:right;font-size:12.5px;opacity:.75;margin-top:2px;font-style:italic}
+/* Yazılı puanları */
+.yaziliPuan input{max-width:110px}
+.puanOzet{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sekmeler.dinSekme{flex-wrap:wrap;overflow:visible;row-gap:4px}
+.sekmeler.dinSekme .besmele{flex:0 0 auto;margin-left:auto}
+
 /* iPhone: bildirim ayarı Ana Ekran uygulamasında desteklenmez */
 html.iphone label:has([data-ay=bildirim]),html.iphone label:has(#bSaat),html.iphone .ayarSatir:has([data-ay=bildirim]),html.iphone .ayarSatir:has(#bSaat){display:none!important}
 html.iphone,html.iphone body{overscroll-behavior:none;-webkit-text-size-adjust:100%}

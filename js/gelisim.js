@@ -1,7 +1,7 @@
 // ===== KAMPÜS — Gelişimim: öğrencinin kendi ilerlemesini ve eksiklerini analiz ettiği ayrıntılı raporlar =====
 // Bütün hesaplar telefondaki kayıtlardan yapılır; hiçbir bilgi dışarı gönderilmez.
 'use strict';
-const GL_SEKME=[['ozet','📊 Özet'],['ders','📚 Dersler'],['konu','📋 Konular'],['eksik','🎯 Eksiklerim'],['zaman','🕒 Zaman'],['deneme','📝 Denemeler']];
+const GL_SEKME=[['ozet','📊 Özet'],['ders','📚 Dersler'],['konu','📋 Konular'],['eksik','🎯 Eksiklerim'],['zaman','🕒 Zaman'],['deneme','📝 Denemeler'],['seviye','🏅 Seviyeler ve Yıldızlar']];
 const GL_GUN=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
 const AY_AD=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 function glYuzde(a,b){return b?Math.round(a/b*100):null}
@@ -46,7 +46,7 @@ function glYorumlar(V){const iyi=[],gel=[];
   const unut=V.konular.filter(k=>k.durum==='devam'&&glGunOnce(k.son)>=14);if(unut.length)gel.push(`Başlayıp 14 günden uzun süredir dönmediğin <b>${unut.length}</b> konu var; unutmadan devam et.`);
   if(V.yanlisAcik.length>=20)gel.push(`Tekrar bekleyen <b>${V.yanlisAcik.length}</b> yanlışın var. Her gün birkaç “Yanlış tekrarı” yapmak bunları kalıcı hâle getirir.`);
   if((D.seri||{}).gun>=3)iyi.push(`<b>${D.seri.gun}</b> gündür aralıksız çalışıyorsun. Serini koru!`);
-  const p=planOzet();if(p.y>=80)iyi.push(`Bu hafta planına %${p.y} uydun.`);else if(p.y<50&&p.t>0)gel.push(`Bu hafta plan uyumun %${p.y}. Müsait saatlerini gözden geçirmek planı daha gerçekçi yapabilir.`);
+  const p=planOzet();if(p.y>=80)iyi.push(`Bu hafta planına %${p.y} uydun.`);else if(p.y<50&&p.t>0)gel.push(`Bu hafta plan uyumun %${p.y}. Çalışma saatlerini gözden geçirmek planı daha gerçekçi yapabilir.`);
   const g=glGunluk(14);const s7=g.slice(7).reduce((a,x)=>a+x.soru,0),s14=g.slice(0,7).reduce((a,x)=>a+x.soru,0);
   if(s7>s14&&s14>0)iyi.push(`Son 7 günde önceki haftaya göre <b>%${Math.round((s7-s14)/s14*100)}</b> daha fazla soru çözdün.`);else if(s14>0&&s7<s14*.7)gel.push(`Son 7 günde çözdüğün soru sayısı önceki haftaya göre azaldı (${s14} → ${s7}).`);
   if(!iyi.length)iyi.push('Çalıştıkça güçlü yönlerin burada görünecek.');if(!gel.length)gel.push('Şu an belirgin bir eksiğin görünmüyor. Böyle devam!');
@@ -106,9 +106,10 @@ function glDeneme(V){const L=(D.denemeler||[]).filter(d=>d.netler);if(!L.length)
      <div class="tabloKutu" style="margin-top:8px"><table class="tablo dersTablo"><tr><th>Deneme</th><th>Tarih</th><th>Toplam net</th></tr>${T.slice().reverse().map(d=>`<tr><td>${esc(d.ad||d.tur)}</td><td>${d.tarih?new Date(d.tarih).toLocaleDateString('tr-TR'):'—'}</td><td><b>${toplam(d).toFixed(2)}</b></td></tr>`).join('')}</table></div></div>`}).join('')}
 
 EKRAN.gelisim={baslik:()=>'Gelişimim',ciz(e,a){a=a||{};const sek=a.sek||D.ayar.glSekme||'ozet';const V=glVeri();
-  const ic={ozet:glOzet,ders:glDers,konu:glKonu,eksik:glEksik,zaman:glZaman,deneme:glDeneme}[sek]||glOzet;
+  const ic={ozet:glOzet,ders:glDers,konu:glKonu,eksik:glEksik,zaman:glZaman,deneme:glDeneme,seviye:glSeviye}[sek]||glOzet;
   e.innerHTML=`<div class="sekmeler glSekmeler">${GL_SEKME.map(([k,t])=>`<button data-gs="${k}" class="${sek===k?'aktif':''}">${t}</button>`).join('')}</div>${ic(V,a)}
-   <div class="izgara2" style="margin-top:8px"><button class="btn ikincil" id="glPdf">🖨️ Ayrıntılı rapor (PDF / resim)</button><button class="btn ikincil" onclick="git('seviyeler')">🏅 Seviyelerim</button></div>`;
+   <div class="izgara2" style="margin-top:8px"><button class="btn ikincil" id="glPdf">🖨️ Ayrıntılı rapor (PDF / resim)</button><button class="btn ikincil" data-gs2="seviye">🏅 Seviyeler ve Yıldızlar</button></div>`;
+  $$('[data-gs2]',e).forEach(b=>b.onclick=()=>{D.ayar.glSekme='seviye';kaydet();git('gelisim',{sek:'seviye'},true);$('#ekran').scrollTop=0});
   $$('[data-gs]',e).forEach(b=>b.onclick=()=>{D.ayar.glSekme=b.dataset.gs;kaydet();git('gelisim',{sek:b.dataset.gs},true);$('#ekran').scrollTop=0});
   $('#glDers')&&($('#glDers').onchange=()=>git('gelisim',{sek:'konu',ders:$('#glDers').value,sira:$('#glSira').value},true));
   $('#glSira')&&($('#glSira').onchange=()=>git('gelisim',{sek:'konu',ders:$('#glDers').value,sira:$('#glSira').value},true));
@@ -124,3 +125,5 @@ function glRaporPdf(V){const p=D.profil;const b=V.b;const s=SEVIYELER[b.su-1]||{
   const cal=V.konular.filter(k=>k.durum!=='baslanmadi'&&k.durum!=='hazirlaniyor');
   const s2=`<h2 style="font-size:16px">Çalışılan konular (${cal.length})</h2><table class="tablo" ${st}><tr><th>Konu</th><th>Ders</th><th>Durum</th><th>Doğru</th><th>Yanlış</th><th>Doğruluk</th><th>Son çalışma</th></tr>${cal.map(k=>`<tr><td>${esc(k.ad)}</td><td>${esc(DERS[k.ders]?DERS[k.ders].ad:'')}</td><td>${k.durum==='tamam'?'Başarıldı':esc(OTURUM_AD[k.asama]||k.asama)}</td><td>${k.dg}</td><td>${k.yn}</td><td>${glYzd(k.dogruluk)}</td><td>${k.son?new Date(k.son).toLocaleDateString('tr-TR'):'—'}</td></tr>`).join('')||'<tr><td colspan="7">Henüz çalışılan konu yok.</td></tr>'}</table>`;
   onizlemeAc('Gelişim Raporu',[s1,s2],'Gelisim Raporu')}
+
+function glSeviye(){const d=document.createElement('div');EKRAN.seviyeler.ciz(d);return d.innerHTML}

@@ -1,21 +1,8 @@
 // ===== KAMPÜS — giriş şifresi, roller, yönetici paneli ve favoriler (tamamen çevrim dışı; hiçbir veri gönderilmez) =====
 'use strict';
-// ---------- Roller: öğrenci (İstanbul1453) / yönetici (M.Ç.1453) — şifreler uygulamada açık metin olarak tutulmaz ----------
-function sifreOzet(p){return hash('KAMPUS|'+p)+hash(p+'|1453|SUBAT')}
-const ROL_OZET={'r54k6nuiz6x2':'admin','swzgzs1nqhe7z':'ogrenci','gthni9d0jllk':'ogrenci','p9cpr5evhs8o':'ogrenci'};
+// ---------- Roller: sürüm türüne göre kendiliğinden belirlenir; hiçbir aşamada şifre sorulmaz ----------
 function rolKur(rol){D.rol=rol;if(AND&&AND.rolAyarla){try{AND.rolAyarla(rol)}catch(e){}}kaydet(true)}
-EKRAN.giris={tamEkran:1,ustYok:1,baslik:()=>'KAMPÜS',ciz(e){
-  e.innerHTML=`<div class="girisKutu"><div class="girisLogo">🏛️</div><h1>KAMPÜS</h1><p class="soluk">YKS ve okul yazılılarına hazırlık</p>
-   <div class="kart"><label class="alan">Kurulum şifresi<input type="password" id="gSifre" autocomplete="off" placeholder="Şifreyi yaz"></label>
-   <label class="satir kucuk"><input type="checkbox" id="gGoster"> Şifreyi göster</label>
-   <button class="btn tam" id="gTamam" style="margin-top:10px">Giriş yap</button><p class="kucuk kirmiziY" id="gHata"></p>
-   <p class="soluk kucuk">Şifreyi okulundan / öğretmeninden öğrenebilirsin. Doğru şifre girilmeden uygulama kullanılamaz.</p></div></div>`;
-  let hata=0;const dene=()=>{const p=$('#gSifre').value.trim();const rol=ROL_OZET[sifreOzet(p)];
-    if(!rol){hata++;$('#gHata').textContent='Şifre hatalı. Lütfen tekrar dene.'+(hata>=3?' (Büyük-küçük harf ve noktalara dikkat et.)':'');titret(80);return}
-    rolKur(rol);toast(rol==='admin'?'🛡️ Yönetici olarak giriş yapıldı. Bütün özellikler açık.':'Şifre doğru. Şimdi gizlilik metinlerini onayla.');
-    acilisYonlendir()};
-  $('#gTamam').onclick=dene;$('#gSifre').onkeydown=ev=>{if(ev.key==='Enter')dene()};$('#gGoster').onchange=ev=>{$('#gSifre').type=ev.target.checked?'text':'password'};
-  setTimeout(()=>{const x=$('#gSifre');if(x)x.focus()},100)}};
+EKRAN.giris={tamEkran:1,ustYok:1,baslik:()=>'KAMPÜS',ciz(e){e.innerHTML='';surumRolu();setTimeout(acilisYonlendir,0)}};
 
 
 // ---------- Çevrim dışı çalışma: uygulamanın internet izni yoktur; mesaj, rapor ya da veri hiçbir yere gönderilmez ----------

@@ -3,7 +3,7 @@
 const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
 const AND=window.Android||null;
 const HARF='ABCDE';
-const SURUM='2.7.0';
+const SURUM='2.8.0';
 const gun=(d=new Date())=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const satir=s=>esc(s).replace(/\n/g,'<br>');
@@ -215,7 +215,9 @@ const EKRAN={};let mevcut='ana',gecmis=[];
 function git(ad,arg,geriDegil){if(!EKRAN[ad])return;if(!geriDegil&&mevcut!==ad&&mevcut!=='oturum')gecmis.push([mevcut,window._ekranArg]);if(gecmis.length>30)gecmis.shift();
   if(mevcut==='yarismaOyun'&&ad!=='yarismaOyun'&&typeof yrTemizle==='function'){yrTemizle();yrSesDur()}mevcut=ad;window._ekranArg=arg;document.body.classList.toggle('yrMod',ad==='yarismaOyun');$$('#alt button').forEach(b=>b.classList.toggle('aktif',b.dataset.git===ad||EKRAN[ad].sekme===b.dataset.git));
   const e=$('#ekran');e.scrollTop=0;$('#alt').classList.toggle('gizli',!!EKRAN[ad].tamEkran);$('#ust').classList.toggle('gizli',!!EKRAN[ad].ustYok);
-  EKRAN[ad].ciz(e,arg);ustGuncelle(EKRAN[ad].baslik?EKRAN[ad].baslik(arg):null)}
+  EKRAN[ad].ciz(e,arg);ustGuncelle(EKRAN[ad].baslik?EKRAN[ad].baslik(arg):null);geriDugme()}
+const KOK_EKRAN=['ana','plan','dersler','yanlis','hedefler','yazililar'];
+function geriDugme(){const m=$('#menuBtn');if(!m)return;const kok=KOK_EKRAN.includes(mevcut)||!!(EKRAN[mevcut]&&EKRAN[mevcut].tamEkran);m.textContent=kok?'☰':'‹';m.classList.toggle('geriBtn',!kok);m.setAttribute('aria-label',kok?'Menü':'Geri')}
 function geri(){if(!$('#modal').classList.contains('gizli')){modalKapat();return true}if(!$('#cekmece').classList.contains('gizli')){$('#cekmece').classList.add('gizli');return true}
   if(mevcut==='oturum'){oturumCikis();return true}
   if(mevcut==='giris'&&!D.rol){return false}
@@ -227,8 +229,8 @@ function ustGuncelle(baslik){const b5=$('#alt button:last-child');if(b5){const o
 
 // ---------- Çekmece menüsü ----------
 function cekmeceAc(){const a=$('#cekmece aside');const b=seviyeBilgi();const s=SEVIYELER[b.su-1];
-  a.innerHTML=`<div class="seviye" style="padding:6px 8px 14px"><div class="lv" style="background:${s.ana};color:${kontrastYazi(s.ana)}">${s.ikon}</div><div><b>${D.rol==='admin'&&!D.ogrenciGibi?'Yönetici':esc(D.profil.ad||'Öğrenci')}</b><div class="soluk kucuk">Seviye ${s.no} · ${s.ad} ${yildizHtml(b.yildiz)}</div></div></div>`+
-  (D.rol==='admin'&&D.ogrenciGibi?[['_goz','🛡️','Yönetici görünümüne dön']]:[]).concat(yoneticiMi()?[['yonetim','🛡️','Yönetim Paneli']]:[]).concat([['yarisma','🏆','Genel Kültür Yarışması'],['favoriler','⭐','Favori Bilgilerim'],['gelisim','📈','Gelişimim'],['seviyeler','🏅','Seviyeler ve Yıldızlar'],['denemeler','📝','Deneme Netlerim'],['yontemler','🧠','Öğrenme Yöntemleri'],['notlar','🗒️','Notlarım'],['birlikte','💡','Önerilerim ve Hata Notlarım'],['profil','👤','Kayıt Bilgilerim ve Bölümüm'],['musait','🕒','Müsait Saatlerim'],['ayarlar','🎨','Temalar ve Ayarlar'],['yedek','💾','Yedek Al / Yedekten Aç'],['kvkkBelge','🔒','Gizlilik ve KVKK'],['hakkinda','ℹ️','Hakkında']]).map(x=>`<button data-c="${x[0]}"><i>${x[1]}</i>${x[2]}</button>`).join('');
+  a.innerHTML=`<div class="seviye" style="padding:6px 8px 14px"><div class="lv" style="background:${s.ana};color:${kontrastYazi(s.ana)}">${s.ikon}</div><div class="ckKimlik"><b>${esc((D.profil.ad||'').trim()||'Adını Bilgilerim’den yaz')}</b><div class="soluk kucuk">Seviye ${s.no} · ${s.ad} ${yildizHtml(b.yildiz)}</div></div></div>`+
+  (D.rol==='admin'&&D.ogrenciGibi?[['_goz','🛡️','Yönetici görünümüne dön']]:[]).concat([['yarisma','🏆','Genel Kültür Yarışması'],['favoriler','⭐','Favori Bilgilerim'],['gelisim','📈','Gelişimim'],['denemeler','📝','Deneme Netlerim'],['yontemler','🧠','Öğrenme Yöntemleri'],['notlar','🗒️','Notlarım'],['birlikte','💡','Öneriler'],['musait','🕒','Çalışma Saatlerim'],['profil','👤','Bilgilerim'],['yedek','💾','Yedekleme']]).concat(yoneticiMi()?[['yonetim','🛡️','Yönetim Paneli']]:[]).concat([['ayarlar','⚙️','Ayarlar'],['kvkkBelge','🔒','Gizlilik ve KVKK'],['hakkinda','ℹ️','Hakkında']]).map(x=>`<button data-c="${x[0]}"><i>${x[1]}</i>${x[2]}</button>`).join('');
   $('#cekmece').classList.remove('gizli');$$('button',a).forEach(b=>b.onclick=()=>{$('#cekmece').classList.add('gizli');if(b.dataset.c==='_goz'){ogrenciGozu(false);return}git(b.dataset.c)})}
 
 // ---------- Dışa aktarma ----------
@@ -259,7 +261,7 @@ function metinPaylas(ad,metin){if(AND&&AND.paylas){AND.paylas(ad,b64(metin),'tex
 // ---------- Başlangıç ----------
 function basla(){yukle();temaUygula();
   $$('#alt button').forEach(b=>b.onclick=()=>{titret(15);gecmis=[];git(b.dataset.git)});
-  $('#menuBtn').onclick=cekmeceAc;$('#sayac').onclick=sayacModal;$('#seviyeRozet').onclick=()=>git('seviyeler');
+  $('#menuBtn').onclick=()=>{if($('#menuBtn').classList.contains('geriBtn'))geri();else cekmeceAc()};$('#sayac').onclick=sayacModal;$('#seviyeRozet').onclick=()=>git('gelisim',{sek:'seviye'});
   $('#cekmece .perde').onclick=()=>$('#cekmece').classList.add('gizli');
   ustGuncelle();butonGuncelle();setInterval(yksSayac,60000);
   // 2.5.0: uygulama tamamen çevrim dışı. Eski sürümlerden kalan mesaj, rapor ve öğrenci kayıtları telefondan silinir.
@@ -279,5 +281,5 @@ function cekYenileKur(){const ek=$('#ekran');const g=document.createElement('div
 function sayfaYenile(){planGuncel();temaUygula();const sc=$('#ekran').scrollTop;git(mevcut,window._ekranArg,true);rozetGuncelle&&rozetGuncelle();toast('Sayfa yenilendi')}
 function widgetGuncelle(){if(AND&&AND.geriSayimAyarla){let t=sinavTarihi('TYT')||YKS_TARIH;if(t.length===16)t+=':00';try{AND.geriSayimAyarla('YKS (TYT)',t)}catch(e){}}}
 function yenilikler(){modal(`<h2>✨ KAMPÜS · Sürüm ${SURUM}</h2><p><b>Tüm kişisel kayıtların korundu.</b> (${D.denemeler.length} deneme · ${D.notlar.length} not · ${D.oneri.length} öneri)</p>
-  <ul class="kucuk" style="padding-left:18px;line-height:1.6"><li><b>Yeni ders: Coğrafya.</b> 9, 10, 11 ve 12. sınıfların 31 konusu YKS ve okul yazılıları için hazır: 1868 bilgi kartı, 599 özgün soru ve her konu için özet.</li><li>Coğrafya sorularında ve özetlerde bu uygulama için çizilmiş Türkiye haritaları, iklim grafikleri, nüfus piramitleri, eş yükselti eğrileri ve tablolar var.</li><li>Sorular ÖSYM 2027 kazanımlarına göre hazırlandı.</li><li>Uygulama her açılışta “M . Ç .” yazısıyla açılır.</li><li>Yarışmada jokerler: Eleme, Sınıf Anketi ve İkinci Hak. Güvenli basamaklar 6., 12. ve 21. sorularda.</li><li>“Fethet” ifadeleri “başarı” olarak değiştirildi; menüde artık “Hakkında” bölümü var.</li><li>Android 16 ve yeni telefonlarla tam uyum: tam ekran görünümü ve geri tuşu iyileştirildi.</li></ul><button class="btn tam" onclick="modalKapat()">Başlayalım</button>`)}
+  <ul class="kucuk" style="padding-left:18px;line-height:1.6"><li><b>Yazılılarım:</b> yazılıdan aldığın puanı ekleyebilirsin; ders ders ve genel ortalaman hesaplanır.</li><li><b>Coğrafya haritaları:</b> fiziki harita, akarsular ve göller, iklim bölgeleri, bitki örtüsü ve nüfus dağılışı haritaları; harita soruları eklendi.</li><li><b>Tarih haritaları:</b> Anadolu uygarlıkları, Selçuklu, Osmanlı kuruluş dönemi ve Millî Mücadele haritaları.</li><li>Her dersin başında o alanda iz bırakmış âlimlerimizin sözleri; Din Kültürü’nde besmele ve Necm Suresi 39. ayet.</li><li>Sol menü yeniden düzenlendi; Seviyeler artık Gelişimim içinde. Her sayfada üstte geri düğmesi var.</li><li>Üst ve alt boşluklar azaltıldı, ekran daha geniş.</li><li>Gizlilik ve kullanım koşulları ilk açılışta onaylanır; hiçbir aşamada şifre sorulmaz.</li></ul><button class="btn tam" onclick="modalKapat()">Başlayalım</button>`)}
 document.addEventListener('DOMContentLoaded',()=>setTimeout(basla,0));

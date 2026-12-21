@@ -1,4 +1,4 @@
-KAMPÜS 2.7.0 — iPhone ve iPad sürümü (Ana Ekran uygulaması)
+KAMPÜS 2.8.0 — iPhone ve iPad sürümü (Ana Ekran uygulaması)
 
 Bu klasör, KAMPÜS'ün iPhone/iPad'de Safari üzerinden “Ana Ekrana Ekle” ile kurulan sürümüdür.
 Bir kez internet adresinden açıldıktan sonra internetsiz çalışır. Öğrenci kayıtları yalnızca telefonda kalır;
