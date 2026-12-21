@@ -15,7 +15,7 @@ function kvkkAydinlatmaHtml(){return `<h3>GİZLİLİK BİLDİRİMİ VE AYDINLATM
 <h4>1. Kısaca</h4>
 <p><b>KAMPÜS hiçbir kişisel veriyi toplamaz, saklamaz, hiçbir yere göndermez ve kimseyle paylaşmaz.</b> Uygulamanın internet izni yoktur; Android işletim sistemi, uygulamanın internete bağlanmasına izin vermez. Uygulamaya yazdığın her şey yalnızca senin telefonunda durur ve yalnızca sen görürsün.</p>
 <h4>2. Uygulamayı hazırlayan</h4>
-<p>KAMPÜS, Murat ÇOLPAN tarafından hazırlanmıştır. Uygulamayı hazırlayan kişinin, okul yönetiminin, öğretmenlerin ya da herhangi bir kurum veya şirketin telefonundaki bilgilere erişimi yoktur. Bu bilgiler hiçbir şekilde onlara ulaşmaz.</p>
+<p>Uygulamayı hazırlayan kişinin, okul yönetiminin, öğretmenlerin ya da herhangi bir kurum veya şirketin telefonundaki bilgilere erişimi yoktur. Bu bilgiler hiçbir şekilde onlara ulaşmaz.</p>
 <h4>3. Telefonunda tutulan bilgiler</h4>
 <ul><li>İstersen yazdığın adın (zorunlu değildir),</li>
 <li>il, ilçe, okul, sınıf, alan ve hedef puan türü,</li>
@@ -54,7 +54,7 @@ function kosullarHtml(){return `<h3>KULLANIM KOŞULLARI</h3>
 <h4>4. Kayıtların sorumluluğu</h4>
 <p>Çalışma kayıtların yalnızca telefonunda tutulur ve başka bir yerde kopyası yoktur. Telefon değişikliği, arıza veya uygulamanın silinmesi gibi durumlarda kaybolmaması için <b>Menü → Yedek Al</b> bölümünü kullanmanı öneririz.</p>
 <h4>5. Fikrî mülkiyet</h4>
-<p>Uygulamanın tasarımı, yazılımı ve özgün içerikleri Murat ÇOLPAN’a aittir. İzinsiz çoğaltılamaz, satılamaz veya başka bir yerde yayımlanamaz. Kişisel çalışma amacıyla çıktı almak serbesttir.</p>
+<p>Uygulamanın tasarımı, yazılımı ve özgün içerikleri uygulamayı hazırlayana aittir. İzinsiz çoğaltılamaz, satılamaz veya başka bir yerde yayımlanamaz. Kişisel çalışma amacıyla çıktı almak serbesttir.</p>
 <h4>6. Sorumluluk</h4>
 <p>Uygulama olduğu gibi sunulur. Kanunen sorumluluğun sınırlanamayacağı hâller (kast ve ağır ihmal) saklı kalmak üzere; cihaz arızası veya kullanıcının kendi işlemlerinden doğan veri kayıplarından sorumluluk kabul edilmez.</p>
 <h4>7. Değişiklikler ve yürürlük</h4>
@@ -80,7 +80,10 @@ EKRAN.gizlilik={tamEkran:1,ustYok:1,baslik:()=>'Gizlilik ve KVKK',ciz(e){const t
     D.kvkk={s:KVKK_SURUM,tarih:Date.now()};D.taslak.kvkk=null;kaydet(true);acilisYonlendir()}}};
 function kvkkTamam(){return D.rol==='admin'||(D.kvkk&&D.kvkk.s>=KVKK_SURUM)}
 function kayitTamam(){return D.rol==='admin'||!!D.profil.okulAlan}
-function acilisYonlendir(){if(!D.rol){git('giris');return}if(!kvkkTamam()){git('gizlilik');return}
+function surumTuru(){return window.KAMPUS_TUR||'ogrenci'}
+// Sürüm türüne göre rol: özel sürüm her şeyi açar; öğrenci ve mağaza sürümlerinde öğrenci kuralları geçerlidir. Şifre sorulmaz.
+function surumRolu(){const t=surumTuru();const r=t==='ozel'?'admin':'ogrenci';if(D.rol!==r){rolKur(r);if(r==='ogrenci')D.ogrenciGibi=false}}
+function acilisYonlendir(){surumRolu();if(!D.rol){git('giris');return}if(!kvkkTamam()){git('gizlilik');return}
   if(D.profil.ilk){git('kurulum');return}if(!kayitTamam()){git('kayitGuncelle');return}planGuncel();git('ana');if(D.yenilikBekle){D.yenilikBekle=0;kaydet();setTimeout(yenilikler,700)}}
 
 // ---------- Kayıt formu: ad (isteğe bağlı), il, ilçe, okul, sınıf, alan — hepsi yalnızca telefonda kalır ----------

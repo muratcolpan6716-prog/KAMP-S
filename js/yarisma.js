@@ -8,7 +8,7 @@ const YR_BEKLE=i=>i<6?3:i<12?5:i<21?6:i<24?7:10; // cevap kilitlendikten sonra g
 const YR_SURE=i=>i<12?45:i<21?75:120; // soru başına düşünme süresi (sn)
 const YR_ZOR=i=>i<6?1:i<12?2:i<21?3:4;
 const YR_KAT={tar:'Tarih',cog:'Coğrafya',edb:'Edebiyat',fel:'Felsefe',din:'Din Kültürü',kim:'Kimya',biy:'Biyoloji'};
-const YR_JOKER={yari:['%50','İki yanlış şık silinir'],seyirci:['Seyirci','Seyircinin oyları gösterilir'],cift:['Çift Şık','Bir yanlışta ikinci hakkın olur']};
+const YR_JOKER={yari:['Eleme','İki yanlış şık silinir'],seyirci:['Sınıf Anketi','Sınıf arkadaşlarının tahminleri gösterilir'],cift:['İkinci Hak','Bir yanlışta ikinci hakkın olur']};
 const para=n=>tamsay(n)+' TL';
 function yrSayisal(){const p=D.profil;return p.okulAlan?p.okulAlan==='SAY':p.puanTuru==='SAY'}
 function yrKategoriler(){return ['tar','cog','edb','fel','din'].concat(yrSayisal()?['kim','biy']:[])}
@@ -50,9 +50,9 @@ EKRAN.yarisma={baslik:()=>'Genel Kültür Yarışması',ciz(e){const Y=yrVeri();
     <li>Kategoriler: ${kat.map(k=>YR_KAT[k]).join(', ')}.</li>
     <li>Şıkkı işaretleyince <b>Cevabımı kilitle</b> dersin. Sonrasında heyecanlı bir bekleyiş olur: 1-6. sorularda 3 sn, 7-12’de 5 sn, 13-21’de 6 sn, 22-24’te 7 sn, son soruda 10 sn.</li>
     <li>Düşünme süresi: 1-12. sorularda 45 sn, 13-21’de 75 sn, 22-25’te 120 sn. Süre biterse cevap yanlış sayılır.</li>
-    <li><b>Barajlar:</b> 6. soru (7.500 TL), 12. soru (75.000 TL) ve 21. soru (1.000.000 TL). Yanlış cevapta son geçtiğin barajın ödülünü alırsın.</li>
+    <li><b>Güvenli basamaklar:</b> 6. soru (7.500 TL), 12. soru (75.000 TL) ve 21. soru (1.000.000 TL). Yanlış cevapta son geçtiğin güvenli basamağın ödülünü alırsın.</li>
     <li>Cevap vermeden önce istediğin zaman <b>Çekil</b> diyerek kazandığın parayla oyundan ayrılabilirsin.</li>
-    <li><b>Jokerler</b> (her biri bir kez): %50, Seyirci ve Çift Şık. 1.000.000 TL’lik 21. soruyu bilirsen kullandığın jokerlerden <b>birini geri alırsın</b>.</li>
+    <li><b>Jokerler</b> (her biri bir kez): Eleme, Sınıf Anketi ve İkinci Hak. 1.000.000 TL’lik 21. soruyu bilirsen kullandığın jokerlerden <b>birini geri alırsın</b>.</li>
     <li>Ödüller tamamen kurgusaldır, eğlence amaçlı oyun parasıdır.</li></ul></div>
    ${(Y.gecmis||[]).length?`<div class="kart"><h3>🕒 Son oyunların</h3>${Y.gecmis.slice(0,8).map(g=>`<div class="satir arada kucuk" style="padding:4px 0;border-bottom:1px solid var(--line)"><span>${new Date(g.t).toLocaleDateString('tr-TR')} · ${g.son}/${g.n||21} soru${g.cekildi?' · çekildi':''}</span><b>${para(g.odul)}</b></div>`).join('')}</div>`:''}</div>`;
   $('#yrDevam')&&($('#yrDevam').onclick=()=>git('yarismaOyun'));
@@ -74,8 +74,8 @@ EKRAN.yarismaOyun={tamEkran:1,baslik:()=>'Genel Kültür Yarışması',ciz(e){yr
     <div class="yrSoru">${esc(S.q)}</div>
     <div class="yrSiklar">${S.o.map((t,j)=>{const gizli=G.gizli.includes(j);let c='';if(G.durum==='bekle'&&sec===j)c=' kilitli';if(G.durum==='dogru'||G.durum==='yanlis'||G.durum==='bitti'){if(j===S.a)c=' dogru';else if(sec===j)c=' yanlis'}if(G.ciftYanlis===j)c=' yanlis';if(G.durum==='soru'&&sec===j)c=' secili';
       return `<button class="yrSik${c}" data-sik="${j}" ${gizli||kilit||G.ciftYanlis===j?'disabled':''} ${gizli?'style="visibility:hidden"':''}><b>${'ABCD'[j]}</b><span>${esc(t)}</span></button>`}).join('')}</div>
-    ${G.seyirci?`<div class="yrSeyirci" aria-label="Seyirci oyları">${S.o.map((t,j)=>G.gizli.includes(j)?'':`<div><i style="height:${G.seyirci[j]}%"></i><b>${G.seyirci[j]}%</b><small>${'ABCD'[j]}</small></div>`).join('')}</div>`:''}
-    ${G.ciftAktif&&G.durum==='soru'?`<p class="kucuk yrNot">Çift Şık açık: ${G.ciftYanlis!=null?'ilk cevabın yanlıştı, ikinci hakkını kullan.':'ilk cevabın yanlışsa bir hakkın daha olacak.'}</p>`:''}
+    ${G.seyirci?`<div class="yrSeyirci" aria-label="Sınıf anketi sonuçları">${S.o.map((t,j)=>G.gizli.includes(j)?'':`<div><i style="height:${G.seyirci[j]}%"></i><b>${G.seyirci[j]}%</b><small>${'ABCD'[j]}</small></div>`).join('')}</div>`:''}
+    ${G.ciftAktif&&G.durum==='soru'?`<p class="kucuk yrNot">İkinci Hak açık: ${G.ciftYanlis!=null?'ilk cevabın yanlıştı, ikinci hakkını kullan.':'ilk cevabın yanlışsa bir hakkın daha olacak.'}</p>`:''}
     <div id="yrAlt">${G.durum==='soru'?`<button class="btn tam yrBuyuk" id="yrKilit" ${sec==null?'disabled':''}>🔒 Cevabımı kilitle</button>
       <div class="yrJokerler">${Object.entries(YR_JOKER).map(([k,[ad,ac]])=>`<button class="yrJoker" data-j="${k}" ${G.joker[k]&&!(k==='cift'&&G.ciftAktif)?'':'disabled'} title="${ac}" aria-label="${ad} jokeri: ${ac}">${ad}</button>`).join('')}</div>
       <button class="btn cizgi tam" id="yrCekil" ${G.i===0?'disabled':''}>🏳️ Çekil · ${para(yrKazanc(G))} Oyun Parası al</button>`
@@ -98,8 +98,8 @@ function yrKilitle(e){const G=D.yarismaOyun;if(G.secim==null)return;yrTemizle();
 function yrAcikla(e){const G=D.yarismaOyun;if(!G||G.durum!=='bekle')return;const S=G.sorular[G.i];const Y=yrVeri();Y.gorulen[S.i]=(Y.gorulen[S.i]||0)+1;
   if(G.secim===S.a){G.durum='dogru';yrDogruSes();setTimeout(()=>{konfeti(G.i>=16?260:150);titret(60)},80);
     let mesaj='';if(G.i===YR_JOKER_GERI&&!G.geriAlindi){const kul=Object.keys(G.joker).filter(k=>!G.joker[k]);if(kul.length){G.geriAlindi=true;kaydet(true);setTimeout(()=>{const p=modal(`<div class="yrUyari"><div class="kIkon">🎁</div><h2>1.000.000 TL Oyun Parası!</h2><p>Ödül olarak kullandığın jokerlerden birini geri alabilirsin. Hangisini istersin?</p></div><div class="izgara2">${kul.map(k=>`<button class="btn" data-geri="${k}">${YR_JOKER[k][0]}</button>`).join('')}</div>`);$$('[data-geri]',p).forEach(b=>b.onclick=()=>{G.joker[b.dataset.geri]=1;kaydet(true);modalKapat();toast(YR_JOKER[b.dataset.geri][0]+' jokeri geri verildi.')})},1200)}}
-    if(YR_BARAJ.includes(G.i))setTimeout(()=>toast('Baraj geçildi: '+para(YR_ODUL[G.i])+' Oyun Parası artık güvende.'),900)}
-  else if(G.ciftAktif&&G.ciftYanlis==null){G.ciftYanlis=G.secim;G.secim=null;G.durum='soru';G.bas=Date.now()-(G.gecen||0);yrSesDur();titret(120);toast('Yanlış! Çift Şık sayesinde bir hakkın daha var.')}
+    if(YR_BARAJ.includes(G.i))setTimeout(()=>toast('Güvenli basamak geçildi: '+para(YR_ODUL[G.i])+' Oyun Parası artık güvende.'),900)}
+  else if(G.ciftAktif&&G.ciftYanlis==null){G.ciftYanlis=G.secim;G.secim=null;G.durum='soru';G.bas=Date.now()-(G.gecen||0);yrSesDur();titret(120);toast('Yanlış! İkinci Hak sayesinde bir hakkın daha var.')}
   else{G.durum='yanlis';yrYanlisSes();titret(300)}
   kaydet(true);if(mevcut==='yarismaOyun')EKRAN.yarismaOyun.ciz(e||$('#ekran'))}
 function yrJoker(k,e){const G=D.yarismaOyun;if(!G||G.durum!=='soru'||!G.joker[k])return;const S=G.sorular[G.i];G.joker[k]=0;titret(25);
@@ -110,7 +110,7 @@ function yrJoker(k,e){const G=D.yarismaOyun;if(!G||G.durum!=='soru'||!G.joker[k]
     // zor sorularda seyirci bazen yanılabilir
     if(zor===4&&dig.length&&Math.random()<.25){const j=dig[0];const t=p[j];p[j]=p[S.a];p[S.a]=t}
     const r={};let top=0;acik.forEach(j=>{r[j]=Math.round(p[j]);top+=r[j]});r[S.a]+=100-top;G.seyirci=r}
-  else if(k==='cift'){G.ciftAktif=true;toast('Çift Şık açıldı: ilk cevabın yanlışsa ikinci hakkın olacak.')}
+  else if(k==='cift'){G.ciftAktif=true;toast('İkinci Hak açıldı: ilk cevabın yanlışsa ikinci hakkın olacak.')}
   kaydet(true);EKRAN.yarismaOyun.ciz(e)}
 function yrBitir(odul,cekildi){const G=D.yarismaOyun;yrTemizle();yrSesDur();const Y=yrVeri();const son=G.durum==='dogru'?G.i+1:G.i;
   Y.oyun=(Y.oyun||0)+1;Y.enIyi=Math.max(Y.enIyi||0,odul);Y.gecmis=Y.gecmis||[];Y.gecmis.unshift({t:Date.now(),odul,son,n:YR_N,cekildi:!!cekildi});if(Y.gecmis.length>50)Y.gecmis.length=50;

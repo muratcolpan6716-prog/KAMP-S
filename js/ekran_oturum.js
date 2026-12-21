@@ -64,7 +64,7 @@ function hataBildir(o,k){const metin=o.t==='mc'?duz(o.q):o.t==='dy'?o.s:(o.on||'
 EKRAN.sonuc={sekme:'dersler',baslik:()=>'Sonuç',ciz(e){const s=window._sonOturum;if(!s){git('ana');return}const k=s.konu;const esik=s.esik||70;const renk=s.gecti?'var(--iyi)':s.yuzde>=esik-15?'var(--orta)':'var(--kotu)';
   let baslik='',mesaj='',btn='';
   if(s.tur==='yanlis'){baslik='Yanlış tekrarı bitti';mesaj=`${s.d}/${s.top} doğru. Üst üste iki kez doğru cevapladığın yanlışlar “öğrenildi” sayılır.`;btn=`<button class="btn tam" onclick="git('yanlis')">Yanlışlarıma dön</button>`}
-  else if(s.fetih){baslik='🏆 Konu fethedildi!';mesaj=`“${esc(KONU[k].ad)}” artık senin. Üst Düzey Test’i %${s.yuzde} ile geçtin. Bu fetih seviye ilerlemene eklendi.`}
+  else if(s.fetih){baslik='🏆 Konu başarıyla tamamlandı!';mesaj=`“${esc(KONU[k].ad)}” artık senin. Üst Düzey Test’i %${s.yuzde} ile geçtin. Bu fetih seviye ilerlemene eklendi.`}
   else if(s.yeniAsama){baslik='🎖️ '+OTURUM_AD[s.tur]+' geçildi!';mesaj=s.tur==='kart'?`${s.d}/${s.top} kartı okudun. Sıradaki aşama: <b>${ASAMA_AD[s.yeniAsama]}</b>.`:`%${s.yuzde} başarı (baraj %${esik}). Sıradaki aşama: <b>${ASAMA_AD[s.yeniAsama]}</b>.`}
   else if(!s.gecti){baslik=OTURUM_AD[s.tur]+': %'+s.yuzde;mesaj=`Geçmek için %${esik} gerekiyor. Pes etmek yok: bu kısım <b>farklı sorularla</b> baştan başlayacak. Yanlışların ayrıca “Yanlışlarım”da öğretiliyor.`}
   else {baslik=OTURUM_AD[s.tur]+': %'+s.yuzde;mesaj='Tekrar çalışması kaydedildi.'}

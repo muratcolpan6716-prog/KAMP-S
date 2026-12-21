@@ -3,7 +3,7 @@
 const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
 const AND=window.Android||null;
 const HARF='ABCDE';
-const SURUM='2.6.1';
+const SURUM='2.7.0';
 const gun=(d=new Date())=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const satir=s=>esc(s).replace(/\n/g,'<br>');
@@ -23,7 +23,7 @@ const HAVUZ=[];
 const GEN_CESIT={};function genCesit(k){if(GEN_CESIT[k]==null)GEN_CESIT[k]=window.GEN&&GEN.byKonu(k).length?genSet(k,35,0).length:0;return GEN_CESIT[k]}
 function konuAkis(k){if((BILGI[k]||[]).length>=8)return 'tam';if(genCesit(k)>=30)return 'uretec';return 'yok'}
 const ASAMALAR={tam:['dy','sur','kart','komando','bordo','tamam'],uretec:['isinma','komando','bordo','tamam']};
-const ASAMA_AD={dy:'Doğru-Yanlış',sur:'Sürükle-Bırak',kart:'Kart Çevirme',komando:'Başarı Testi',bordo:'Üst Düzey Test',isinma:'Isınma Testi',tamam:'Fethedildi'};
+const ASAMA_AD={dy:'Doğru-Yanlış',sur:'Sürükle-Bırak',kart:'Kart Çevirme',komando:'Başarı Testi',bordo:'Üst Düzey Test',isinma:'Isınma Testi',tamam:'Başarıldı'};
 const ASAMA_IKON={dy:'✔️',sur:'🧲',kart:'🃏',komando:'🏅',bordo:'🎓',isinma:'🔥',tamam:'🏆'};
 const PARCALAR=[];
 const ESIK=70;
@@ -46,7 +46,7 @@ const SEVIYELER=[
  {no:14,ad:'Yıldırım',ikon:'⚡',ana:'#22d3ee',bg:'#06121f',kart:'#0d1f33',yazi:'#e0f7ff',soluk:'#8fb3c7',cizgi:'#1c3550',koyu:1},
  {no:15,ad:'Gök Börü',ikon:'🐺',ana:'#fbbf24',bg:'#0b0b14',kart:'#171724',yazi:'#f5f3ea',soluk:'#a8a29e',cizgi:'#2e2e40',koyu:1}];
 const SEVIYE_MESAJ=[
- 'Her büyük yolculuk tek bir adımla başlar. İlk konularını fethettin, tohum toprağa düştü!',
+ 'Her büyük yolculuk tek bir adımla başlar. İlk konularını başarıyla tamamladın, tohum toprağa düştü!',
  'Fidan oldun! Köklerin derinleşiyor. Düzenli çalışmak seni her gün biraz daha güçlendirecek.',
  'Artık bir kâşifsin. Bilinmeyen konular seni korkutmuyor, merak ettiriyor. İlk yıldızın da yolda!',
  'Yolcu seviyesindesin. Yol uzun ama sen artık yürümeyi biliyorsun. Yeni rengini Ayarlar’dan seçebilirsin.',
@@ -59,8 +59,8 @@ const SEVIYE_MESAJ=[
  'Bey seviyesine ulaştın. Kendi çalışma düzenini kurdun, şimdi sıra onu korumakta.',
  'Han! Konuların büyük bölümü artık senin hâkimiyetinde. Son düzlüğe yaklaşıyorsun.',
  'Kağan! Kudretli bir bilgi birikimine sahipsin. Gece temaların açıldı; zirve göründü.',
- 'Yıldırım! Hızın ve isabetin bir arada. Son seviyeye yalnızca birkaç fetih kaldı.',
- 'GÖK BÖRÜ! Bütün konuları fethettin. Sen artık efsanesin; bu kararlılık seni hedefine taşıyacak.'];
+ 'Yıldırım! Hızın ve isabetin bir arada. Son seviyeye yalnızca birkaç konu kaldı.',
+ 'GÖK BÖRÜ! Bütün konuları başarıyla tamamladın. Sen artık efsanesin; bu kararlılık seni hedefine taşıyacak.'];
 const YILDIZ_MESAJ=[
  'İlk yıldızın parlıyor! Üç seviyeyi geride bıraktın; düzenli çalışmanın meyvesini topluyorsun.',
  'İkinci yıldız! Artık sınava hazırlanan sıradan bir öğrenci değilsin; hedefi olan bir savaşçısın.',
@@ -100,7 +100,7 @@ function temaUygula(){
   set('--golge',t['shadow-card']);set('--on-success',kontrastYazi(t.success));set('--on-danger',kontrastYazi(t.danger));set('--iyiYazi',kontrastYazi(t.success));set('--golge2',t['shadow-pop']);
   const bar=D.ayar.bar||t.bar;const barYazi=D.ayar.bar?kontrastYazi(bar):t['on-bar'];set('--bar',bar);set('--barYazi',barYazi);set('--on-bar',barYazi);
   set('--fs',Math.min(25,Math.max(17,D.ayar.fs||17))+'px');document.body.classList.toggle('koyuTema',!!t.koyu);document.body.classList.toggle('yuksekKontrast',D.ayar.tema==='yuksek-kontrast');
-  if(AND&&AND.durumCubugu){try{AND.durumCubugu(bar,kontrastYazi(bar)==='#111827')}catch(e){}}
+  if(AND&&AND.durumCubugu){try{if(document.getElementById('mcGiris'))AND.durumCubugu('#000000',false);else AND.durumCubugu(bar,kontrastYazi(bar)==='#111827')}catch(e){}}
 }
 
 // ---------- Durum / kayıt ----------
@@ -206,7 +206,7 @@ function seviyeKontrol(){const b=seviyeBilgi();const once=D.enYuksekSeviye||1;co
       modal(`<div class="kutlamaKutu" style="--c:${s.ana}"><div class="kIkon">${s.ikon}</div><h2>Seviye ${s.no}: ${s.ad}</h2><p>${esc(seviyeMesaj(b.su,b.tam))}</p>${b.su>=2?`<p class="soluk kucuk">Yeni tema açıldı: <b>${s.ikon} ${s.ad}</b>${D.ayar.otoTema?' (uygulandı)':''}</p>`:''}</div><button class="btn tam" id="kTamam">Harika!</button>`,()=>{git(mevcut,window._ekranArg,true);yildizKontrol()});$('#kTamam').onclick=modalKapat},500);
     return true}
   yildizKontrol();return false}
-function seviyeMesaj(su,tam){return tam>=15?SEVIYE_MESAJ[14]:su===15?'Gök Börü seviyesine ulaştın! Son konuları da fethet ve efsane ol.':SEVIYE_MESAJ[su-1]}
+function seviyeMesaj(su,tam){return tam>=15?SEVIYE_MESAJ[14]:su===15?'Gök Börü seviyesine ulaştın! Son konuları da başar ve efsane ol.':SEVIYE_MESAJ[su-1]}
 function yildizKontrol(){const b=seviyeBilgi();if(b.yildiz>(D.yildizGor||0)){D.yildizGor=b.yildiz;kaydet(true);
   setTimeout(()=>{konfeti(180);ses('kutlama');modal(`<div class="kutlamaKutu" style="--c:#f59e0b"><div class="kIkon">⭐</div><h2>${b.yildiz}. yıldız!</h2>${yildizHtml(b.yildiz,1)}<p>${esc(YILDIZ_MESAJ[b.yildiz-1])}</p></div><button class="btn tam" onclick="modalKapat()">Devam</button>`)},400)}}
 
@@ -228,7 +228,7 @@ function ustGuncelle(baslik){const b5=$('#alt button:last-child');if(b5){const o
 // ---------- Çekmece menüsü ----------
 function cekmeceAc(){const a=$('#cekmece aside');const b=seviyeBilgi();const s=SEVIYELER[b.su-1];
   a.innerHTML=`<div class="seviye" style="padding:6px 8px 14px"><div class="lv" style="background:${s.ana};color:${kontrastYazi(s.ana)}">${s.ikon}</div><div><b>${D.rol==='admin'&&!D.ogrenciGibi?'Yönetici':esc(D.profil.ad||'Öğrenci')}</b><div class="soluk kucuk">Seviye ${s.no} · ${s.ad} ${yildizHtml(b.yildiz)}</div></div></div>`+
-  (D.rol==='admin'&&D.ogrenciGibi?[['_goz','🛡️','Yönetici görünümüne dön']]:[]).concat(yoneticiMi()?[['yonetim','🛡️','Yönetim Paneli']]:[]).concat([['yarisma','🏆','Genel Kültür Yarışması'],['favoriler','⭐','Favori Bilgilerim'],['gelisim','📈','Gelişimim'],['seviyeler','🏅','Seviyeler ve Yıldızlar'],['denemeler','📝','Deneme Netlerim'],['yontemler','🧠','Öğrenme Yöntemleri'],['notlar','🗒️','Notlarım'],['birlikte','💡','Önerilerim ve Hata Notlarım'],['profil','👤','Kayıt Bilgilerim ve Bölümüm'],['musait','🕒','Müsait Saatlerim'],['ayarlar','🎨','Temalar ve Ayarlar'],['yedek','💾','Yedek Al / Yedekten Aç'],['kvkkBelge','🔒','Gizlilik ve KVKK'],['hakkinda','ℹ️','Yardım ve Hakkında']]).map(x=>`<button data-c="${x[0]}"><i>${x[1]}</i>${x[2]}</button>`).join('');
+  (D.rol==='admin'&&D.ogrenciGibi?[['_goz','🛡️','Yönetici görünümüne dön']]:[]).concat(yoneticiMi()?[['yonetim','🛡️','Yönetim Paneli']]:[]).concat([['yarisma','🏆','Genel Kültür Yarışması'],['favoriler','⭐','Favori Bilgilerim'],['gelisim','📈','Gelişimim'],['seviyeler','🏅','Seviyeler ve Yıldızlar'],['denemeler','📝','Deneme Netlerim'],['yontemler','🧠','Öğrenme Yöntemleri'],['notlar','🗒️','Notlarım'],['birlikte','💡','Önerilerim ve Hata Notlarım'],['profil','👤','Kayıt Bilgilerim ve Bölümüm'],['musait','🕒','Müsait Saatlerim'],['ayarlar','🎨','Temalar ve Ayarlar'],['yedek','💾','Yedek Al / Yedekten Aç'],['kvkkBelge','🔒','Gizlilik ve KVKK'],['hakkinda','ℹ️','Hakkında']]).map(x=>`<button data-c="${x[0]}"><i>${x[1]}</i>${x[2]}</button>`).join('');
   $('#cekmece').classList.remove('gizli');$$('button',a).forEach(b=>b.onclick=()=>{$('#cekmece').classList.add('gizli');if(b.dataset.c==='_goz'){ogrenciGozu(false);return}git(b.dataset.c)})}
 
 // ---------- Dışa aktarma ----------
@@ -279,5 +279,5 @@ function cekYenileKur(){const ek=$('#ekran');const g=document.createElement('div
 function sayfaYenile(){planGuncel();temaUygula();const sc=$('#ekran').scrollTop;git(mevcut,window._ekranArg,true);rozetGuncelle&&rozetGuncelle();toast('Sayfa yenilendi')}
 function widgetGuncelle(){if(AND&&AND.geriSayimAyarla){let t=sinavTarihi('TYT')||YKS_TARIH;if(t.length===16)t+=':00';try{AND.geriSayimAyarla('YKS (TYT)',t)}catch(e){}}}
 function yenilikler(){modal(`<h2>✨ KAMPÜS · Sürüm ${SURUM}</h2><p><b>Tüm kişisel kayıtların korundu.</b> (${D.denemeler.length} deneme · ${D.notlar.length} not · ${D.oneri.length} öneri)</p>
-  <ul class="kucuk" style="padding-left:18px;line-height:1.6"><li><b>Gelişimim yenilendi:</b> Özet, Dersler, Konular, Eksiklerim, Zaman ve Denemeler sekmeleriyle ayrıntılı tablolar; doğruluğu düşük konuların, takıldığın aşamaların ve uzun süredir dönmediğin konuların listesi; aylık çalışma takvimi ve deneme net grafikleri.</li><li>Güçlü yanlarını ve geliştirmen gerekenleri uygulama senin için yorumlar. Hepsini PDF ya da resim olarak alabilirsin.</li><li><b>Genel Kültür Yarışması artık 25 soru:</b> araya yeni ödül basamakları eklendi, büyük ödül yine 5.000.000 TL. Barajlar 6., 12. ve 21. sorularda.</li><li>Yarışmanın soru havuzu 535 özgün soruya çıktı.</li><li>Sağ üstte kayıtlı adın ve soyadın alt alta görünür.</li><li>Tablet ve bilgisayar ekranlarında daha düzenli görünüm; KAMPÜS artık Windows bilgisayarlarda da çalışıyor.</li></ul><button class="btn tam" onclick="modalKapat()">Başlayalım</button>`)}
+  <ul class="kucuk" style="padding-left:18px;line-height:1.6"><li><b>Yeni ders: Coğrafya.</b> 9, 10, 11 ve 12. sınıfların 31 konusu YKS ve okul yazılıları için hazır: 1868 bilgi kartı, 599 özgün soru ve her konu için özet.</li><li>Coğrafya sorularında ve özetlerde bu uygulama için çizilmiş Türkiye haritaları, iklim grafikleri, nüfus piramitleri, eş yükselti eğrileri ve tablolar var.</li><li>Sorular ÖSYM 2027 kazanımlarına göre hazırlandı.</li><li>Uygulama her açılışta “M . Ç .” yazısıyla açılır.</li><li>Yarışmada jokerler: Eleme, Sınıf Anketi ve İkinci Hak. Güvenli basamaklar 6., 12. ve 21. sorularda.</li><li>“Fethet” ifadeleri “başarı” olarak değiştirildi; menüde artık “Hakkında” bölümü var.</li><li>Android 16 ve yeni telefonlarla tam uyum: tam ekran görünümü ve geri tuşu iyileştirildi.</li></ul><button class="btn tam" onclick="modalKapat()">Başlayalım</button>`)}
 document.addEventListener('DOMContentLoaded',()=>setTimeout(basla,0));

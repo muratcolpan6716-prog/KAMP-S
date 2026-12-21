@@ -4,8 +4,6 @@
 @font-face{font-family:Nunito;font-weight:700;src:url(../fonts/nunito-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
 @font-face{font-family:Nunito;font-weight:800;src:url(../fonts/nunito-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
 @font-face{font-family:Nunito;font-weight:800;src:url(../fonts/nunito-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
-@font-face{font-family:Pinyon;src:url(../fonts/pinyon-script-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-024F}
-@font-face{font-family:Pinyon;src:url(../fonts/pinyon-script-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
 :root{--bg:#f4f6fb;--kart:#ffffff;--yazi:#1f2937;--soluk:#6b7280;--cizgi:#e5e7eb;--ana:#1d4ed8;--ana2:#dbe5ff;--iyi:#16a34a;--iyi2:#dcfce7;--orta:#d97706;--orta2:#fef3c7;--kotu:#dc2626;--kotu2:#fee2e2;--bar:#eceef2;--barYazi:#1f2937;--golge:0 2px 10px rgba(15,23,42,.07);--fs:16px;--r:16px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--yazi);font-family:Nunito,Roboto,system-ui,sans-serif;font-size:var(--fs);overscroll-behavior:none}
@@ -533,6 +531,33 @@ tr[data-git]{cursor:pointer}
  #imzaKisi{display:inline}
 }
 @media (min-width:600px) and (max-width:899px){.planIzgara{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* ===== Açılış: siyah zeminde kılıç parlamasıyla “M . Ç .” ===== */
+@font-face{font-family:McGiris;font-style:italic;font-weight:600;font-display:block;src:url(../fonts/playfair-display-latin-600-italic.woff2) format('woff2')}
+#mcGiris{position:fixed;inset:0;z-index:99999;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;animation:mcKapan .55s ease-in 2.75s forwards}
+#mcGiris .mcYazi{position:relative;font-family:McGiris,'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(64px,21vw,190px);line-height:1;letter-spacing:.05em;white-space:nowrap;
+ color:transparent;background:linear-gradient(100deg,#9aa2ad 0%,#b9c0ca 34%,#eef2f7 45%,#ffffff 50%,#eef2f7 55%,#b9c0ca 66%,#9aa2ad 100%);background-size:260% 100%;background-position:140% 0;-webkit-background-clip:text;background-clip:text;
+ filter:drop-shadow(0 0 16px rgba(190,205,230,.22));opacity:0;transform:scale(.94);animation:mcBelir .7s cubic-bezier(.2,.7,.2,1) .15s forwards,mcParla 1.15s cubic-bezier(.45,0,.2,1) .75s forwards}
+#mcGiris .mcCizgi{position:absolute;left:-30%;top:50%;width:160%;height:2px;margin-top:-1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.0) 35%,rgba(255,255,255,.95) 50%,rgba(255,255,255,0) 65%,transparent);transform:translateX(-60%) rotate(-8deg);opacity:0;animation:mcKes .8s cubic-bezier(.5,0,.2,1) .85s forwards}
+#mcGiris .mcYildiz{position:absolute;width:54px;height:54px;right:6%;top:18%;opacity:0;background:radial-gradient(circle,#fff 0 2px,rgba(255,255,255,.75) 3px,rgba(200,220,255,0) 14px),linear-gradient(90deg,transparent 45%,rgba(255,255,255,.9) 50%,transparent 55%),linear-gradient(0deg,transparent 45%,rgba(255,255,255,.9) 50%,transparent 55%);animation:mcPirilti .9s ease-out 1.75s forwards}
+#mcGiris .mcKutu{position:relative;padding:0 .2em}
+@keyframes mcBelir{to{opacity:1;transform:scale(1)}}
+@keyframes mcParla{from{background-position:140% 0}to{background-position:-40% 0}}
+@keyframes mcKes{0%{opacity:0;transform:translateX(-60%) rotate(-8deg)}25%{opacity:1}100%{opacity:0;transform:translateX(60%) rotate(-8deg)}}
+@keyframes mcPirilti{0%{opacity:0;transform:scale(.2) rotate(0)}35%{opacity:1;transform:scale(1.15) rotate(45deg)}100%{opacity:0;transform:scale(.6) rotate(90deg)}}
+@keyframes mcKapan{to{opacity:0;visibility:hidden}}
+#mcGiris.kapat{animation:mcKapan .3s ease-in forwards}
+@media (prefers-reduced-motion:reduce){#mcGiris .mcYazi{animation:mcBelir .3s forwards;background-position:50% 0}#mcGiris .mcCizgi,#mcGiris .mcYildiz{display:none}#mcGiris{animation:mcKapan .4s ease-in 1.4s forwards}}
+/* Hakkında: öğrencilere not */
+.hakkindaSon .mcNot{font-family:McGiris,'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;font-size:17px;line-height:1.55;color:var(--ink);margin:12px 0 0}
+.hakkindaSon .mcImza{text-align:right;font-size:19px;letter-spacing:.05em;color:var(--ink-muted);margin-top:4px}
+.lisansPre{white-space:pre-wrap;font-size:12px;line-height:1.45;max-height:60vh;overflow:auto;background:var(--surface-raised);padding:10px;border-radius:8px}
+/* Coğrafya çizimleri */
+.czHarita{display:block;width:100%;max-width:560px;height:auto;margin:8px auto;border-radius:8px;border:1px solid var(--line)}
+.czGrafik{display:block;width:100%;max-width:400px;height:auto;margin:8px auto;color:var(--ink)}
+.czTablo{border-collapse:collapse;margin:8px auto;font-size:13px;min-width:60%}
+.czTablo th,.czTablo td{border:1px solid var(--line-strong);padding:4px 8px;text-align:center}
+.czTablo th{background:var(--surface-raised)}
+.ozetCizim{margin:10px 0}.ozetCizim figcaption{font-size:12px;color:var(--ink-muted);text-align:center}
 
 /* iPhone: bildirim ayarı Ana Ekran uygulamasında desteklenmez */
 html.iphone label:has([data-ay=bildirim]),html.iphone label:has(#bSaat),html.iphone .ayarSatir:has([data-ay=bildirim]),html.iphone .ayarSatir:has(#bSaat){display:none!important}
