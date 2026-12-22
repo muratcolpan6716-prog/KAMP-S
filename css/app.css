@@ -591,6 +591,10 @@ body.koyuTema .besmele{color:var(--yazi)}
 .puanOzet{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .sekmeler.dinSekme{flex-wrap:wrap;overflow:visible;row-gap:4px}
 .sekmeler.dinSekme .besmele{flex:0 0 auto;margin-left:auto}
+/* Edebiyat: şiir ve metin alıntıları */
+q.klasik,.siir{display:block;quotes:none;font-style:italic;margin:6px 0 8px;padding:6px 10px;border-left:3px solid var(--primary,var(--ana));background:rgba(127,127,127,.07);border-radius:0 8px 8px 0;line-height:1.55}
+q.klasik::before,q.klasik::after{content:none}
+.siir small,q.klasik small{display:block;font-style:normal;opacity:.7;margin-top:3px;font-size:.85em}
 
 /* iPhone: bildirim ayarı Ana Ekran uygulamasında desteklenmez */
 html.iphone label:has([data-ay=bildirim]),html.iphone label:has(#bSaat),html.iphone .ayarSatir:has([data-ay=bildirim]),html.iphone .ayarSatir:has(#bSaat){display:none!important}

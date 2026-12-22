@@ -3,7 +3,7 @@
 const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
 const AND=window.Android||null;
 const HARF='ABCDE';
-const SURUM='2.8.0';
+const SURUM='2.9.0';
 const gun=(d=new Date())=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const satir=s=>esc(s).replace(/\n/g,'<br>');
@@ -281,5 +281,5 @@ function cekYenileKur(){const ek=$('#ekran');const g=document.createElement('div
 function sayfaYenile(){planGuncel();temaUygula();const sc=$('#ekran').scrollTop;git(mevcut,window._ekranArg,true);rozetGuncelle&&rozetGuncelle();toast('Sayfa yenilendi')}
 function widgetGuncelle(){if(AND&&AND.geriSayimAyarla){let t=sinavTarihi('TYT')||YKS_TARIH;if(t.length===16)t+=':00';try{AND.geriSayimAyarla('YKS (TYT)',t)}catch(e){}}}
 function yenilikler(){modal(`<h2>✨ KAMPÜS · Sürüm ${SURUM}</h2><p><b>Tüm kişisel kayıtların korundu.</b> (${D.denemeler.length} deneme · ${D.notlar.length} not · ${D.oneri.length} öneri)</p>
-  <ul class="kucuk" style="padding-left:18px;line-height:1.6"><li><b>Yazılılarım:</b> yazılıdan aldığın puanı ekleyebilirsin; ders ders ve genel ortalaman hesaplanır.</li><li><b>Coğrafya haritaları:</b> fiziki harita, akarsular ve göller, iklim bölgeleri, bitki örtüsü ve nüfus dağılışı haritaları; harita soruları eklendi.</li><li><b>Tarih haritaları:</b> Anadolu uygarlıkları, Selçuklu, Osmanlı kuruluş dönemi ve Millî Mücadele haritaları.</li><li>Her dersin başında o alanda iz bırakmış âlimlerimizin sözleri; Din Kültürü’nde besmele ve Necm Suresi 39. ayet.</li><li>Sol menü yeniden düzenlendi; Seviyeler artık Gelişimim içinde. Her sayfada üstte geri düğmesi var.</li><li>Üst ve alt boşluklar azaltıldı, ekran daha geniş.</li><li>Gizlilik ve kullanım koşulları ilk açılışta onaylanır; hiçbir aşamada şifre sorulmaz.</li></ul><button class="btn tam" onclick="modalKapat()">Başlayalım</button>`)}
+  <ul class="kucuk" style="padding-left:18px;line-height:1.6"><li><b>Türk Dili ve Edebiyatı baştan hazırlandı:</b> 9-12. sınıf 30 konu, 1.686 bilgi kartı, 573 özgün soru (Başarı ve Üst Düzey), her konuya özet ve karşılaştırma tablosu.</li><li>Sorular ÖSYM kazanım tarzında: öncüllü (I-II-III), olumsuz köklü, metin ve şiir parçalı sorular; tüm şiir ve metin parçaları uygulamaya özel yazıldı.</li><li>Konular: şiir bilgisi, söz sanatları, türler, İslamiyet öncesi, Geçiş Dönemi, halk ve Divan edebiyatı, Tanzimat, Servetifünun, Fecriati, Millî Edebiyat, Cumhuriyet şiiri-hikâyesi-romanı-tiyatrosu, edebî akımlar, dünya edebiyatı.</li><li>Önceki sürümdeki tüm yenilikler (yazılı puanları, haritalar, yeni menü) korunuyor.</li></ul><button class="btn tam" onclick="modalKapat()">Başlayalım</button>`)}
 document.addEventListener('DOMContentLoaded',()=>setTimeout(basla,0));
