@@ -7,11 +7,11 @@ const YR_JOKER_GERI=20; // 1.000.000 basamağında joker geri verilir
 const YR_BEKLE=i=>i<6?3:i<12?5:i<21?6:i<24?7:10; // cevap kilitlendikten sonra gerilim süresi (sn)
 const YR_SURE=i=>i<12?45:i<21?75:120; // soru başına düşünme süresi (sn)
 const YR_ZOR=i=>i<6?1:i<12?2:i<21?3:4;
-const YR_KAT={mat:'Matematik',geo:'Geometri',tar:'Tarih',cog:'Coğrafya',edb:'Edebiyat',fel:'Felsefe',din:'Din Kültürü',kim:'Kimya',biy:'Biyoloji'};
+const YR_KAT={mat:'Matematik',geo:'Geometri',tar:'Tarih',cog:'Coğrafya',edb:'Edebiyat',fel:'Felsefe',din:'Din Kültürü',kim:'Kimya',biy:'Biyoloji',fiz:'Fizik'};
 const YR_JOKER={yari:['Eleme','İki yanlış şık silinir'],seyirci:['Sınıf Anketi','Sınıf arkadaşlarının tahminleri gösterilir'],cift:['İkinci Hak','Bir yanlışta ikinci hakkın olur']};
 const para=n=>tamsay(n)+' TL';
 function yrSayisal(){const p=D.profil;return p.okulAlan?p.okulAlan==='SAY':p.puanTuru==='SAY'}
-function yrKategoriler(){return ['mat','geo','tar','cog','edb','fel','din'].concat(yrSayisal()?['kim','biy']:[])}
+function yrKategoriler(){return ['mat','geo','tar','cog','edb','fel','din'].concat(yrSayisal()?['kim','biy','fiz']:[])}
 function yrEskiOyun(){if(D.yarismaOyun&&(D.yarismaOyun.sorular||[]).length!==YR_N)D.yarismaOyun=null}
 function yrVeri(){yrEskiOyun();return D.yarisma=D.yarisma||{enIyi:0,oyun:0,gorulen:{},gecmis:[]}}
 function yrSoruSec(){const Y=yrVeri();const kat=yrKategoriler();const L=(window.YARISMA_SORU||[]).map((x,i)=>({i,x})).filter(o=>kat.includes(o.x[0]));const sec=[];const kullanilan=new Set();

@@ -158,13 +158,6 @@ window.TSORU.push(
 ['pa10',8,'Yarı ömrü 3 gün olan radyoaktif maddenin 9 gün sonra başlangıçtaki miktarının kaçta kaçı bozunmadan kalır?',['1/8','1/3','1/4','1/9','1/2'],0,'9 gün = 3 yarı ömür; kalan = (1/2)³ = 1/8.']
 );
 window.OZET.push(
-['pt1','Fizik Bilimi ve Nicelikler',['Temel nicelikler: uzunluk, kütle, zaman, sıcaklık, akım, madde miktarı, ışık şiddeti.','Skaler: kütle, zaman, enerji · Vektörel: kuvvet, hız, ivme.','Özkütle d = m/V; ayırt edici özellik.','Temel kuvvetler: kütle çekim (en zayıf), elektromanyetik, zayıf ve güçlü nükleer.'],'Ağırlık vektörel, kütle skalerdir.'],
-['pt2','Hareket ve Kuvvet',['Hız: yer değiştirme/zaman · İvme: hız değişimi/zaman.','Konum-zaman eğimi = hız; hız-zaman eğimi = ivme, alanı = yer değiştirme.','Newton: eylemsizlik, F = m·a, etki-tepki.','Sürtünme harekete zıttır; ağırlık G = m·g.'],'Net kuvvet sıfırsa cisim durabilir de sabit hızla gidebilir de.'],
-['pt3','İş, Güç ve Enerji',['W = F·x (J) · P = W/t (W).','Ek = ½mv² · Ep = mgh.','Sürtünmesiz ortamda mekanik enerji korunur.','Verim = yararlı enerji / verilen enerji; yenilenebilir kaynaklar: güneş, rüzgâr, su, jeotermal.'],'Kuvvete dik yer değiştirmede iş yapılmaz.'],
-['pt4','Isı, Sıcaklık ve Genleşme',['Sıcaklık ortalama kinetik enerji, ısı aktarılan enerji.','Q = m·c·ΔT; hâl değişiminde sıcaklık sabit.','Isı aktarımı: iletim, konveksiyon, ışıma (boşlukta).','Su 0–4 °C arasında ısınınca büzülür.'],'Isı ile sıcaklık aynı şey değildir.'],
-['pt5','Basınç ve Kaldırma Kuvveti',['Katı: P = F/A · Sıvı: P = h·d·g (kabın şeklinden bağımsız).','Pascal: kapalı kapta basınç her yöne iletilir.','Arşimet: kaldırma kuvveti = yer değiştiren sıvının ağırlığı.','Bernoulli: hız artınca basınç azalır; yükseldikçe açık hava basıncı azalır.'],'Yüzen cisimde kaldırma kuvveti ağırlığa eşittir.'],
-['pt6','Elektrik ve Manyetizma',['V = I·R (Ohm).','Seri: R toplanır, akım aynı · Paralel: gerilim aynı.','Direnç boyla doğru, kesitle ters orantılı.','Akım taşıyan tel çevresinde manyetik alan; topraklama çarpılmayı önler.'],'Paralel bağlı lambalar seri bağlıdan parlak yanar.'],
-['pt7','Dalgalar ve Optik',['Enine (ip, ışık) ve boyuna (ses) dalgalar.','v = λ·f; hızı ortam belirler.','Yansımada gelme açısı = yansıma açısı; düz aynada görüntü eşit boyda ve sanal.','Az yoğundan çok yoğuna geçen ışık normale yaklaşır.'],'Ses boşlukta yayılmaz.'],
 ['pa4','İş-Enerji ve Momentum',['p = m·v · İtme = F·Δt = Δp.','Dış kuvvet yoksa momentum korunur.'],'Esnek olmayan çarpışmada kinetik enerji korunmaz.'],
 ['pa10','Modern Fizik',['Fotoelektrik olay ışığın tanecik yapısını gösterir.','Radyoaktivite; yarı ömür.','Fisyon: parçalanma · Füzyon: birleşme.'],'n yarı ömür sonra kalan = (1/2)ⁿ.']
 );
