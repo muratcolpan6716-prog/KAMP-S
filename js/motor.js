@@ -81,6 +81,8 @@ const KOMANDO_PLAN={toplam:25,el:[8,4,7],uretim:[[L=>g4Dogru(L,true),4],[L=>oncu
 const BORDO_PLAN={toplam:35,el:[10,8,10],uretim:[[L=>oncullu(L,5),7],[L=>oncullu(L,5,true),5],[L=>sayma(L,5),5],[L=>kronoloji(L,5),5],[L=>g4Dogru(L,true),3]]};
 const MAT_KOMANDO={toplam:25,el:[8,4,7],gen:12,uretim:[[L=>g4Dogru(L,true),2],[L=>oncullu(L,4),3]]};
 const MAT_BORDO={toplam:35,el:[10,8,10],gen:18,zor:2,uretim:[[L=>oncullu(L,5),4],[L=>oncullu(L,5,true),3]]};
+// Üreticisi olan sözel/fen konularında testlere üretilmiş sorular da katılır
+function genPlan(plan,k,n){return window.GEN&&matGenler(k).length?Object.assign({},plan,{gen:n}):plan}
 function matKonu(k){return KONU[k]&&KONU[k].ders==='mat'}
 // Matematik ve fen üreticileri
 function matGenler(k){const L=GEN.byKonu(k).slice();((window.MAT_GEN||{})[k]||[]).forEach(e=>L.push(...GEN.byKonu(e)));return L}
@@ -115,8 +117,8 @@ function oturumBaslat(tur,k){let ogeler=[];const A=ASAMALAR[konuAkis(k)]||[];
   if(tur==='dy')ogeler=karistir(bilgiIdle(k,turBilgileri(k,'dy'))).map(dyOge);
   else if(tur==='kart')ogeler=karistir(bilgiIdle(k,turBilgileri(k,'kart'))).map(kartOge);
   else if(tur==='sur'){const sec=karistir(bilgiIdle(k,turBilgileri(k,'sur')));for(let i=0;i+5<=sec.length;i+=5)ogeler.push(surGrubu(sec.slice(i,i+5)))}
-  else if(tur==='komando')ogeler=konuAkis(k)==='uretec'?genSet(k,25,2):testSet(k,matKonu(k)?MAT_KOMANDO:KOMANDO_PLAN);
-  else if(tur==='bordo')ogeler=konuAkis(k)==='uretec'?genSet(k,35,2):testSet(k,matKonu(k)?MAT_BORDO:BORDO_PLAN);
+  else if(tur==='komando')ogeler=konuAkis(k)==='uretec'?genSet(k,25,2):testSet(k,matKonu(k)?MAT_KOMANDO:genPlan(KOMANDO_PLAN,k,6));
+  else if(tur==='bordo')ogeler=konuAkis(k)==='uretec'?genSet(k,35,2):testSet(k,matKonu(k)?MAT_BORDO:genPlan(BORDO_PLAN,k,8));
   else if(tur==='isinma')ogeler=genSet(k,15,0);
   else if(tur==='pratik')ogeler=genSet(k,20,0);
   if(!ogeler.length){toast('Bu bölüm için içerik hazırlanıyor.');return}

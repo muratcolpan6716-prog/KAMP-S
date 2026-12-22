@@ -52,7 +52,7 @@ TSORU.push(
 ['g17',9,'Kenarı 10 cm olan küp biçimli bir kaptaki su yüksekliği 6 cm’dir. Kaba kenarı 4 cm olan küp biçimli bir taş bırakılırsa su yüksekliği kaç cm olur?',['6,4','6,64','7','7,6','8'],1,'Taş hacmi 64 cm³ ⇒ yükseklik artışı 64/100 = 0,64 ⇒ 6,64.',6.64],
 ['g17',9,'Taban kenarı 6 cm olan düzgün kare piramidin yan ayrıtı 5 cm’dir. Yüksekliği kaç cm’dir?',['√7','3','4','√17','5'],0,'Tabandaki yarım köşegen 3√2; h² = 25 − 18 = 7 ⇒ √7.'],
 ['g17',9,'Bir çokyüzlünün 12 köşesi ve 30 ayrıtı vardır. Yüz sayısı kaçtır?',['16','18','20','22','24'],2,'K − A + Y = 2 ⇒ 12 − 30 + Y = 2 ⇒ 20.',20],
-['g17',10,'Bir kare piramit, tabanına paralel ve tepeden itibaren yüksekliğin yarısında bir düzlemle kesiliyor. Üstteki küçük piramidin hacmi, büyük piramidin hacminin kaçta kaçıdır?',['1/2','1/4','1/6','1/8','1/9'],3,'Benzerlik 1/2 ⇒ hacim 1/8.',1/8],
+['g17',10,'Bir kare piramit, tabanına paralel ve tepeden itibaren yüksekliğin yarısında bir düzlemle kesiliyor. Üstteki küçük piramidin hacmi, büyük piramidin hacminin kaçta kaçıdır?',['1/8','1/4','1/2','1/6','1/9'],0,'Benzerlik 1/2 ⇒ hacim 1/8.',1/8],
 ['g17',10,'Bir dikdörtgenler prizmasının boyutları 2 : 3 : 6 oranında ve cisim köşegeni 21 cm’dir. Hacmi kaç cm³’tür?',['324','648','972','1296','2592'],2,'Boyutlar 2k, 3k, 6k ⇒ köşegen 7k = 21 ⇒ k = 3 ⇒ 6, 9, 18 ⇒ hacim 6·9·18 = 972.',972],
 ['g17',10,'Kenarı 3 cm olan 27 küçük küp birleştirilerek büyük bir küp oluşturuluyor. Büyük küpün dış yüzeyi boyanırsa hiç boyanmamış küçük küp sayısı kaçtır?',['0','1','6','8','12'],1,'Yalnız merkezdeki 1 küp boyanmaz.',1]
 );

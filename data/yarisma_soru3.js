@@ -105,4 +105,20 @@ YARISMA_SORU.push(
 ['edb',4,'İki dizeden oluşan ve Divan şiirinin temel birimi olan yapı hangisidir?',['Beyit','Dörtlük','Bent','Kıta'],'Beyit iki dizeden oluşan birimdir.'],
 ['edb',4,'Bir edebî akım olarak “Romantizm” hangi öğeyi ön plana çıkarır?',['Duygu ve hayal gücünü','Akıl ve kuralları','Bilimsel gözlemi','Biçim mükemmelliğini'],'Romantizm klasisizmin kurallarına tepki olarak duyguyu öne çıkardı.'],
 ['edb',4,'Gerçekçilik (realizm) akımının temel ilkesi nedir?',['Gözleme dayalı, yansız anlatım','Olağanüstü olaylar','Yalnız şiir yazımı','Antik mitolojiye dönüş'],'Realist yazar olayları gözleme dayanarak nesnel biçimde anlatır.']
+
+,['edb',2,'“Kaldırımlar” şiiri hangi şairimize aittir?',['Necip Fazıl Kısakürek','Orhan Veli Kanık','Faruk Nafiz Çamlıbel','Cahit Sıtkı Tarancı'],'Kaldırımlar, Necip Fazıl’ın şehirdeki yalnız insanı anlatan ünlü şiiridir.']
+,['edb',2,'Şeyhî’nin eşeğin başından geçenleri anlattığı mizahi mesnevisi hangisidir?',['Harnâme','Hüsn ü Aşk','Hayriyye','Leyla ile Mecnun'],'Harnâme, Şeyhî’nin toplumu eleştiren mizahi mesnevisidir.']
+,['edb',1,'Dede Korkut Hikâyelerinde her bir hikâyeye ne ad verilir?',['Boy','Bap','Fasıl','Bent'],'Dede Korkut hikâyelerinin her birine boy denir.']
+,['edb',2,'Namık Kemal’in özgürlük düşüncesini işlediği ünlü kasidesi hangisidir?',['Hürriyet Kasîdesi','Su Kasidesi','Makber','Terkib-i Bent'],'Hürriyet Kasîdesi, Tanzimat’ın yeni düşüncelerini eski bir biçimle anlatır.']
+,['edb',1,'Çalıkuşu romanının yazarı kimdir?',['Reşat Nuri Güntekin','Halide Edip Adıvar','Yakup Kadri Karaosmanoğlu','Peyami Safa'],'Çalıkuşu, Reşat Nuri Güntekin’in Feride’yi anlatan romanıdır.']
+,['edb',3,'Birkaç cümleden oluşan çok kısa ve yoğun hikâyelere ne ad verilir?',['Küçürek hikâye','Novella','Destan','Fabl'],'Küçürek hikâye, kısa kısa öykü olarak da bilinir.']
+,['edb',3,'Gazelde şairin mahlasının geçtiği son beyte ne ad verilir?',['Makta','Matla','Beytü’l-gazel','Hüsn-i matla'],'Gazelin son beyti makta, ilk beyti matladır.']
+,['edb',3,'İslamiyet öncesi dönemde sığır törenlerinde söylenen, doğa ve aşk konulu şiirlere ne denir?',['Koşuk','Sagu','Sav','Gazel'],'Koşuk; sagu ise yas törenlerinde söylenir.']
+,['edb',2,'Mevlana’nın “Aslan ve Av Hayvanları” hikâyesi hangi türe girer?',['Fabl','Destan','Gazel','Roman'],'Hayvanların konuştuğu ve ders veren hikâyeler fabldır.']
+,['edb',3,'Yalnızca seslerle dinleyiciye ulaşan tiyatroya ne ad verilir?',['Radyo tiyatrosu','Pandomim','Orta oyunu','Opera'],'Radyo tiyatrosunda dekor ve görüntü yoktur.']
+,['edb',2,'“Huzur” romanı hangi yazarımıza aittir?',['Ahmet Hamdi Tanpınar','Sait Faik Abasıyanık','Sabahattin Ali','Oğuz Atay'],'Huzur, Ahmet Hamdi Tanpınar’ın İstanbul’da geçen romanıdır.']
+,['edb',3,'Falih Rıfkı Atay’ın gezi yazısı türündeki eseri hangisidir?',['Bizim Akdeniz','Beş Şehir','Bir Devrin Romanı','Kuyucaklı Yusuf'],'Bizim Akdeniz, Falih Rıfkı Atay’ın gezi yazılarıdır.']
+,['edb',4,'Cengiz Aytmatov hangi Türk boyundan bir yazardır?',['Kırgız','Kazak','Özbek','Azerbaycan Türkü'],'Cengiz Aytmatov Kırgız Türküdür; Beyaz Gemi onun eseridir.']
+,['edb',3,'Halk edebiyatında mani kaçlı hece ölçüsüyle söylenir?',['7’li','8’li','11’li','14’lü'],'Mani 7’li hece ölçüsüyle söylenen dörtlüktür.']
+,['edb',4,'Aşağıdakilerden hangisi Beş Hececiler’den biri değildir?',['Necip Fazıl Kısakürek','Faruk Nafiz Çamlıbel','Halit Fahri Ozansoy','Enis Behiç Koryürek'],'Beş Hececiler: Faruk Nafiz, Enis Behiç, Halit Fahri, Yusuf Ziya, Orhan Seyfi.']
 );
