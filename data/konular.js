@@ -78,7 +78,7 @@ window.DERSLER = [
   ['g16','Dönüşüm Geometrisi: Öteleme, Yansıma, Dönme',9,'T'],
   ['g17','Katı Cisimler: Prizma ve Piramit',12,'T'],
   ['g18','Katı Cisimler: Silindir, Koni ve Küre',12,'T']]},
- {id:'fiz', ad:'Fizik', renk:'#0891b2', ikon:'⚡', akis:'uretec', gen:/^(pt|pa)/, konular:[]},
+ {id:'fiz', ad:'Fizik', renk:'#0891b2', ikon:'⚡', akis:'tam', gen:/^(pt|pa)/, konular:[]},
  {id:'kim', ad:'Kimya', renk:'#7c3aed', ikon:'⚗️', akis:'tam', gen:/^(kt|ka)/, konular:[]},
  {id:'biy', ad:'Biyoloji', renk:'#16a34a', ikon:'🧬', akis:'tam', gen:/^(bt|ba)/, konular:[]},
  {id:'edb', ad:'Türk Dili ve Edebiyatı', renk:'#be185d', ikon:'✒️', akis:'tam', konular:[
