@@ -1,3 +1,4 @@
+function kartBitti(x){return x===true||!!(x&&typeof x==='object'&&x.bil!==undefined)}
 // ===== KAMPÜS — etkinlik oturumu, sonuç ve yanlışlarım =====
 'use strict';
 // Favori (yıldız) düğmesi: soru veya bilgiyi “Favori Bilgilerim”e kaydeder
@@ -26,9 +27,10 @@ EKRAN.oturum={tamEkran:1,baslik:()=>D.oturum?OTURUM_AD[D.oturum.tur]:'Etkinlik',
     const banka=cevapli?'':`<div class="cipBank ust">${o.havuz.map(h=>kullanilan.includes(h)?`<span class="surCip bos">${esc(h)}</span>`:`<button class="surCip" data-cip="${esc(h)}" draggable="true">${esc(h)}</button>`).join('')}</div>`;
     ic=`<div class="soruKart"><div class="no">Üstteki kelimeleri doğru boşluklara sürükle ya da önce kelimeye, sonra boşluğa dokun</div>${banka}${o.grup.map((g,j)=>`<div class="surCumle">${favDugme(o,j)} ${g.on}<span class="surSlot${yer[j]?' dolu':''}${cevapli?(yer[j]===g.c?' dogru':' yanlis'):''}" data-slot="${j}">${yer[j]?esc(yer[j]):'&nbsp;'}</span>${g.son}${cevapli&&yer[j]!==g.c?` <small class="yesilY">→ ${esc(g.c)}</small>`:''}</div>`).join('')}</div>
     ${cevapli?`<div class="cozum">${o.grup.filter((g,j)=>yer[j]===g.c).length}/${o.grup.length} doğru yerleştirdin.</div>`:`<button class="btn tam" id="surKontrol" ${yer.every(Boolean)?'':'disabled'}>Kontrol et</button>`}`}
-  else if(o.t==='kart'){const acik=!!c;const okunan=O.cevap.filter(Boolean).length;
+  else if(o.t==='kart'){const acik=!!c;const bilindi=c===true?true:(c&&typeof c==='object'?c.bil:undefined);const okunan=O.cevap.filter(kartBitti).length;
     ic=`<div class="cevirKart${acik?' cevrik':''}" id="kart"><div class="yuz on"><small>Bilgi kartı ${O.i+1}</small><div>${o.on}<span class="bosYer">……</span>${o.son}</div><small class="soluk">Düşün, sonra kartı çevirmek için dokun</small></div><div class="yuz arka"><small>Cevap</small><div class="buyukCevap">${esc(o.c)}</div><div class="kucuk">${o.on}<b>${esc(o.c)}</b>${o.son}</div>${(o.y||[]).length?`<div class="kucuk karisan">⚠️ Karıştırılmaması gerekenler: ${o.y.map(esc).join(', ')}</div>`:''}</div></div>
-    <div class="satir arada"><small class="soluk">Okunan kart: ${okunan}/${n} · Hepsini çevirince sıradaki aşama açılır</small>${favDugme(o)}</div>
+    ${acik?(bilindi===undefined?`<div class="izgara2 dyBtnlar" style="margin-top:10px"><button class="dyBtn d" data-kb="1">✔ Doğru bildim</button><button class="dyBtn y" data-kb="0">✖ Bilemedim</button></div>`:`<div class="cozum ${bilindi?'iyi':'kotu'}">${bilindi?'✅ Doğru bildin.':'📌 Bilemedin. Bu bilgi <b>Yanlışlarım</b> bölümüne eklendi; tekrarlarda karşına çıkacak.'} <button class="link kucuk" data-kb="${bilindi?0:1}">Değiştir</button></div>`):''}
+    <div class="satir arada"><small class="soluk">İşaretlenen kart: ${okunan}/${n} · Kartı çevir, sonra “Doğru bildim” ya da “Bilemedim” seç</small>${favDugme(o)}</div>
     <div class="izgara2" style="margin-top:8px"><button class="btn cizgi" id="kOnceki" ${O.i?'':'disabled'}>‹ Önceki</button><button class="btn" id="kSonraki">${O.i<n-1?'Sonraki ›':'Bitir'}</button></div>`;ileriYazi=null}
   else if(o.t==='mc'){ic=`<div class="soruKart"><div class="satir arada"><div class="no">Soru ${O.i+1}</div>${favDugme(o)}</div><div class="soruMetin">${o.q}</div></div>
     ${o.o.map((x,j)=>`<button class="secenek${cevapli?(j===o.a?' dogru':j===c.v?' yanlis':''):''}" data-s="${j}" ${cevapli?'disabled':''}><span class="harf">${HARF[j]}</span><span class="metin">${x}</span>${cevapli&&j===o.a?'<em class="etiket">Doğru</em>':cevapli&&j===c.v?'<em class="etiket">Senin cevabın</em>':''}</button>`).join('')}
@@ -47,9 +49,14 @@ EKRAN.oturum={tamEkran:1,baslik:()=>D.oturum?OTURUM_AD[D.oturum.tur]:'Etkinlik',
     $$('[data-slot]',e).forEach(sl=>{sl.onclick=()=>{const j=+sl.dataset.slot;if(secili){yerlestir(j,secili);secili=null}else if(yer[j]){yer[j]=null;EKRAN.oturum.ciz(e)}};
       sl.ondragover=ev=>ev.preventDefault();sl.ondrop=ev=>{ev.preventDefault();yerlestir(+sl.dataset.slot,ev.dataTransfer.getData('text/plain'))}});
     $('#surKontrol').onclick=()=>{const v=yer.slice();if(v.some(x=>!x)){toast('Önce bütün boşlukları doldur.');return}O._sur=null;const tam=o.grup.every((g,j)=>v[j]===g.c);O.cevap[O.i]=v;kaydet(true);ses(tam?'dogru':'yanlis');EKRAN.oturum.ciz(e)}}
-  if(o.t==='kart'){$('#kart').onclick=()=>{if(!c){O.cevap[O.i]=true;kaydet();EKRAN.oturum.ciz(e);if(O.cevap.filter(Boolean).length===n){toast('🎉 30 kartın hepsini okudun! Sıradaki aşamaya geçiliyor…');setTimeout(()=>{if(D.oturum===O)oturumBitir()},1600)}}};
+  if(o.t==='kart'){$('#kart').onclick=()=>{if(!c){O.cevap[O.i]={acik:1};kaydet();EKRAN.oturum.ciz(e)}};
+    $$('[data-kb]',e).forEach(bt=>bt.onclick=()=>{const bil=bt.dataset.kb==='1';const kk=o.k||O.konu;const b=(BILGI[kk]||[]).find(x=>x.id===o.f);const yo=b?bosOge(b):o;const an=(yo.f||'')+yo.t;
+      if(bil){D.yanlis=D.yanlis.filter(w=>!(w.anahtar===an&&!w.ogrenildi&&w.kaynak==='kart'))}else{yanlisEkle(yo,kk,null);const w=D.yanlis.find(x=>x.anahtar===an&&!x.ogrenildi);if(w&&!w.kaynak&&Date.now()-w.tarih<5000)w.kaynak='kart'}
+      O.cevap[O.i]={acik:1,bil};kaydet(true);ses(bil?'dogru':'yanlis');titret(bil?15:40);if(!bil)toast('📌 Yanlışlarım’a eklendi');
+      if(O.cevap.filter(kartBitti).length===n){toast('🎉 '+n+' kartın hepsini tamamladın! Sıradaki aşamaya geçiliyor…');EKRAN.oturum.ciz(e);setTimeout(()=>{if(D.oturum===O)oturumBitir()},1600);return}
+      let sonraki=-1;for(let j=O.i+1;j<n;j++)if(!kartBitti(O.cevap[j])){sonraki=j;break}EKRAN.oturum.ciz(e);if(sonraki>=0)setTimeout(()=>{if(D.oturum===O&&O.i<n){O.i=sonraki;kaydet();EKRAN.oturum.ciz(e)}},bil?450:1200)});
     $('#kOnceki').onclick=()=>{if(O.i){O.i--;EKRAN.oturum.ciz(e)}};
-    $('#kSonraki').onclick=()=>{if(O.i<n-1){O.i++;kaydet();EKRAN.oturum.ciz(e)}else{const ok=O.cevap.filter(Boolean).length;if(ok<n){const ilk=O.cevap.findIndex(x=>!x);toast('Sıradaki aşamaya geçmek için bütün kartları çevirmelisin. Okunmayan: '+(n-ok)+' kart.');O.i=ilk;kaydet();EKRAN.oturum.ciz(e);return}oturumBitir()}}}
+    $('#kSonraki').onclick=()=>{if(O.i<n-1){O.i++;kaydet();EKRAN.oturum.ciz(e)}else{const ok=O.cevap.filter(kartBitti).length;if(ok<n){let ilk=-1;for(let j=0;j<n;j++)if(!kartBitti(O.cevap[j])){ilk=j;break}toast('Sıradaki aşamaya geçmek için bütün kartları çevirip işaretlemelisin. Kalan: '+(n-ok)+' kart.');O.i=ilk;kaydet();EKRAN.oturum.ciz(e);return}oturumBitir()}}}
   $$('[data-s]',e).forEach(b=>b.onclick=()=>{const v=+b.dataset.s;kaydetCevap({v,ok:v===o.a})});
   $('#hataBildir')&&($('#hataBildir').onclick=()=>hataBildir(o,O.konu));
   $('#ileri')&&($('#ileri').onclick=()=>{if(O.i<n-1){O.i++;kaydet(true);EKRAN.oturum.ciz(e);$('#ekran').scrollTop=0}else oturumBitir()})}};

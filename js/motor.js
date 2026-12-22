@@ -74,15 +74,20 @@ function testSet(k,plan){ // plan: {el:[n,svMin,svMax], uretim:[[fonksiyon,adet]
   KUL=new Set();KULSAY={};const L=BILGI[k]||[];const out=[];
   if(plan.el)out.push(...elSec(k,plan.el[0],plan.el[1],plan.el[2]));
   plan.uretim.forEach(([fn,adet])=>out.push(...uretVar(()=>fn(L),adet)));
+  if(plan.gen&&window.GEN&&matGenler(k).length)out.push(...genSet(k,plan.gen,plan.zor||0));
   const hedef=plan.toplam;let t=0;while(out.length<hedef&&t<80){t++;const q=[()=>oncullu(L,4),()=>g4Dogru(L,true),()=>sayma(L,4),()=>oncullu(L,5,true)][t%4]();if(q&&!out.some(x=>x.q===q.q))out.push(q)}
   return karistir(out).slice(0,hedef)}
 const KOMANDO_PLAN={toplam:25,el:[8,4,7],uretim:[[L=>g4Dogru(L,true),4],[L=>oncullu(L,4),5],[L=>kronoloji(L,4),3],[L=>sayma(L,4),3],[L=>oncullu(L,4,true),2]]};
 const BORDO_PLAN={toplam:35,el:[10,8,10],uretim:[[L=>oncullu(L,5),7],[L=>oncullu(L,5,true),5],[L=>sayma(L,5),5],[L=>kronoloji(L,5),5],[L=>g4Dogru(L,true),3]]};
+const MAT_KOMANDO={toplam:25,el:[8,4,7],gen:12,uretim:[[L=>g4Dogru(L,true),2],[L=>oncullu(L,4),3]]};
+const MAT_BORDO={toplam:35,el:[10,8,10],gen:18,zor:2,uretim:[[L=>oncullu(L,5),4],[L=>oncullu(L,5,true),3]]};
+function matKonu(k){return KONU[k]&&KONU[k].ders==='mat'}
 // Matematik ve fen üreticileri
-function genSet(k,n,zorMin){const gens=GEN.byKonu(k);const out=[];let t=0;while(out.length<n&&gens.length&&t<n*40){t++;const g=gens[Math.floor(Math.random()*gens.length)];const q=GEN.make(g.n);if(!q)continue;if(zorMin&&(q.z||1)<zorMin&&t<n*8)continue;if(out.some(x=>x.q===q.q))continue;out.push(Object.assign(q,{t:'mc',d:KONU[k].ders,kay:'gen',id:'u'+hash(q.q+q.o.join('|'))}))}return out}
+function matGenler(k){const L=GEN.byKonu(k).slice();((window.MAT_GEN||{})[k]||[]).forEach(e=>L.push(...GEN.byKonu(e)));return L}
+function genSet(k,n,zorMin){const gens=window.GEN?matGenler(k):[];const out=[];let t=0;while(out.length<n&&gens.length&&t<n*40){t++;const g=gens[Math.floor(Math.random()*gens.length)];const q=GEN.make(g.n);if(!q)continue;if(zorMin&&(q.z||1)<zorMin&&t<n*8)continue;if(out.some(x=>x.q===q.q))continue;out.push(Object.assign(q,{k,t:'mc',d:(KONU[k]||{ders:'mat'}).ders,kay:'gen',id:'u'+hash(q.q+q.o.join('|'))}))}return out}
 
 // ---------- Konu durumu ----------
-const ESIKLER={dy:70,sur:70,kart:100,komando:70,isinma:70,bordo:80};
+const ESIKLER={pratik:70,dy:70,sur:70,kart:100,komando:70,isinma:70,bordo:80};
 const ESKI_ASAMA={temel:'dy',kar:'dy',bos:'dy'};
 function konuDurum(k){const akis=konuAkis(k);let s=D.konu[k];if(!s||!s.asama){s=D.konu[k]=Object.assign({asama:ASAMALAR[akis]?ASAMALAR[akis][0]:'yok',tur:1,deneme:{},en:{},d:0,y:0},s||{})}
   if(ESKI_ASAMA[s.asama])s.asama=ESKI_ASAMA[s.asama];
@@ -92,7 +97,7 @@ function konuIlerleme(k){const a=ASAMALAR[konuAkis(k)];if(!a)return 0;const s=ko
 function siradakiIs(k){const s=konuDurum(k);return ASAMA_AD[s.asama]||''}
 
 // ---------- Oturum başlatma ----------
-const OTURUM_AD={dy:'Doğru-Yanlış',sur:'Sürükle-Bırak',kart:'Kart Çevirme',komando:'Başarı Testi',bordo:'Üst Düzey Test',isinma:'Isınma Testi',yanlis:'Yanlış Tekrarı',bos:'Boşluk Doldurma'};
+const OTURUM_AD={dy:'Doğru-Yanlış',sur:'Sürükle-Bırak',kart:'Kart Çevirme',komando:'Başarı Testi',bordo:'Üst Düzey Test',isinma:'Isınma Testi',pratik:'Sınırsız Pratik',yanlis:'Yanlış Tekrarı',bos:'Boşluk Doldurma'};
 const ADET={dy:20,sur:15,kart:30};
 function turBilgileri(k,tur){const s=konuDurum(k);const L=BILGI[k]||[];s.fakt=s.fakt||{};const ids=new Set(L.map(b=>b.id));
   const kayit=s.fakt[tur];if(kayit&&kayit.tur===(s.deneme[tur]||0)&&kayit.ids.every(id=>ids.has(id)))return kayit.ids;
@@ -110,9 +115,10 @@ function oturumBaslat(tur,k){let ogeler=[];const A=ASAMALAR[konuAkis(k)]||[];
   if(tur==='dy')ogeler=karistir(bilgiIdle(k,turBilgileri(k,'dy'))).map(dyOge);
   else if(tur==='kart')ogeler=karistir(bilgiIdle(k,turBilgileri(k,'kart'))).map(kartOge);
   else if(tur==='sur'){const sec=karistir(bilgiIdle(k,turBilgileri(k,'sur')));for(let i=0;i+5<=sec.length;i+=5)ogeler.push(surGrubu(sec.slice(i,i+5)))}
-  else if(tur==='komando')ogeler=konuAkis(k)==='uretec'?genSet(k,25,2):testSet(k,KOMANDO_PLAN);
-  else if(tur==='bordo')ogeler=konuAkis(k)==='uretec'?genSet(k,35,2):testSet(k,BORDO_PLAN);
+  else if(tur==='komando')ogeler=konuAkis(k)==='uretec'?genSet(k,25,2):testSet(k,matKonu(k)?MAT_KOMANDO:KOMANDO_PLAN);
+  else if(tur==='bordo')ogeler=konuAkis(k)==='uretec'?genSet(k,35,2):testSet(k,matKonu(k)?MAT_BORDO:BORDO_PLAN);
   else if(tur==='isinma')ogeler=genSet(k,15,0);
+  else if(tur==='pratik')ogeler=genSet(k,20,0);
   if(!ogeler.length){toast('Bu bölüm için içerik hazırlanıyor.');return}
   ogeler.forEach(o=>{if(o.id)gor(o.id);if(o.f)gor(o.f);if(o.grup)o.grup.forEach(g=>gor(g.f))});
   D.sonKonu=k;D.oturum={id:Date.now(),tur,konu:k,ogeler,cevap:ogeler.map(()=>null),i:0,bas:Date.now()};kaydet(true);git('oturum')}

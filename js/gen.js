@@ -8,14 +8,15 @@ const fmt=x=>{ if(typeof x==='string')return x; if(Number.isInteger(x))return St
 const pf=t=>{let o='';t.forEach(([c,v])=>{if(!c)return;const ab=Math.abs(c);const cs=(ab===1&&v)?'':String(ab);o+=(o?(c<0?' − ':' + '):(c<0?'−':''))+cs+v;});return o||'0'};
 const fr=(n,d)=>{ if(d<0){n=-n;d=-d} const g=gcd(n,d)||1; n/=g; d/=g; return d===1?fmt(n):`${n<0?'−':''}${Math.abs(n)}/${d}`; };
 // 5 farklı seçenek: doğru + çeldiriciler (eksikse yakın değerlerle doldurulur)
+function eksi(t){if(typeof t!=='string')return t;return t.split(/(<[^>]*>)/).map(p=>p.startsWith('<')?p:p.replace(/(^|[(\s,=\[{;:])-(\d)/g,'$1−$2').replace(/^-(?=[\dx(√π])/,'−')).join('')}
 function S(dogru, celd, k, z, q, c, birim){
   birim=birim||'';
-  const d=fmt(dogru)+birim; const set=[d];
-  for(const x of celd){ const v=fmt(x)+birim; if(!set.includes(v)&&set.length<5) set.push(v); }
-  let t=1; while(set.length<5 && t<60){ const base=typeof dogru==='number'?dogru:0; const v=fmt(base+(t%2?1:-1)*Math.ceil(t/2)*(Number.isInteger(base)?1:0.5))+birim; if(!set.includes(v)) set.push(v); t++; }
+  const d=eksi(fmt(dogru)+birim); const set=[d];
+  for(const x of celd){ const v=eksi(fmt(x)+birim); if(!set.includes(v)&&set.length<5) set.push(v); }
+  let t=1; while(set.length<5 && t<60){ const base=typeof dogru==='number'?dogru:0; const v=eksi(fmt(base+(t%2?1:-1)*Math.ceil(t/2)*(Number.isInteger(base)?1:0.5))+birim); if(!set.includes(v)) set.push(v); t++; }
   // karıştır
   const o=set.slice(); for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}
-  return {k,z,q,o,a:o.indexOf(d),c,gen:1};
+  return {k,z,q:eksi(q),o,a:o.indexOf(d),c:eksi(c),gen:1};
 }
 const G={};
 // ---------- TYT MATEMATİK ----------
@@ -114,6 +115,9 @@ G.kt1=()=>{const el=P([['Na',11,23],['Cl',17,35],['Ca',20,40],['Al',13,27],['Fe'
 // Kaydı dışa aç
 const list=Object.keys(G).map(n=>{let k=null;for(let i=0;i<5&&!k;i++){try{const q=G[n]();if(q)k=q.k}catch(e){}}return {n,k};});
 window.GEN={ list, byKonu(k){ return list.filter(x=>x.k===k); },
-  make(name){ for(let i=0;i<8;i++){ try{ const q=G[name](); if(q && q.o && q.o.length===5 && q.a>=0) { q.id='g_'+name+'_'+Math.random().toString(36).slice(2,8); return q; } }catch(e){} } return null; },
-  konulari(){ return [...new Set(list.map(x=>x.k))]; } };
+  make(name){ for(let i=0;i<40;i++){ try{ const q=G[name](); if(q && q.o && q.o.length===5 && q.a>=0) { q.id='g_'+name+'_'+Math.random().toString(36).slice(2,8); return q; } }catch(e){} } return null; },
+  konulari(){ return [...new Set(list.map(x=>x.k))]; },
+  ekle(obj){ Object.keys(obj).forEach(n=>{ G[n]=obj[n]; let k=null; for(let i=0;i<60&&!k;i++){ try{ const q=obj[n](); if(q)k=q.k }catch(e){} } if(k) list.push({n,k}); }); } };
+const SN=(v,...r)=>Object.assign(S(v,...r),{kontrol:v});
+window.GENH={R,P,S,SN,fmt,fr,gcd,lcm,pf};
 })();

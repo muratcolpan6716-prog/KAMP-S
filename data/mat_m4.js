@@ -1,0 +1,82 @@
+// Matematik m4 — Rasyonel Sayılar ve Ondalık Gösterim. Bu uygulama için özgün olarak yazılmıştır.
+window.TBILGI=window.TBILGI||[];window.TSORU=window.TSORU||[];window.OZET=window.OZET||[];
+(function(){const {R,P,S,SN,fmt,fr,gcd,lcm}=GENH;const dv=t=>`<span style="text-decoration:overline">${t}</span>`;
+TBILGI.push(
+['m4','a/b kesrinde a’ya pay, b’ye [[payda]] denir.',['bölüm','kesir çizgisi','çarpan'],['payda']],
+['m4','Payı paydasından küçük olan pozitif kesre [[basit kesir]] denir.',['bileşik kesir','tam sayılı kesir','ondalık kesir'],['basit']],
+['m4','Payı paydasına eşit ya da paydasından büyük olan kesre [[bileşik kesir]] denir.',['basit kesir','denk kesir','devirli kesir'],['bileşik']],
+['m4','Bir kesrin payı ve paydası aynı sıfırdan farklı sayıyla çarpılırsa kesrin değeri [[değişmez]].',['iki katına çıkar','yarıya iner','tersine döner'],['aynı kalır']],
+['m4','Kesirlerde toplama ve çıkarma yapmak için önce [[paydalar eşitlenir]].',['paylar eşitlenir','paydalar çarpılır','paylar toplanır'],['paydalar eşitlenmelidir']],
+['m4','Kesirlerde çarpma yapılırken paylar çarpılıp paya, paydalar çarpılıp [[paydaya]] yazılır.',['paya','sonuca eklenir','sadeleştirilmez'],['paydaya']],
+['m4','Bir kesre bölmek, o kesrin [[ters çevrilmiş]] hâliyle çarpmak demektir.',['karesiyle','iki katıyla','yarısıyla'],['tersiyle']],
+['m4','Paydaları eşit pozitif kesirlerden payı büyük olan [[daha büyüktür]].',['daha küçüktür','eşittir','negatiftir'],['büyüktür']],
+['m4','Payları eşit pozitif kesirlerden paydası büyük olan [[daha küçüktür]].',['daha büyüktür','eşittir','tanımsızdır'],['küçüktür']],
+['m4','Pay ile payda arasındaki farkları eşit olan basit kesirlerden payı büyük olan [[daha büyüktür]].',['daha küçüktür','eşittir','bileşiktir'],['büyüktür']],
+['m4','n/(n+1) biçimindeki kesirlerde n arttıkça kesirler giderek [[büyür]] ve 1’e yaklaşır.',['küçülür','sabit kalır','sıfıra yaklaşır'],['artar']],
+['m4','Paydası 10’un kuvveti olan kesirler [[ondalık kesir]] olarak adlandırılır.',['devirli kesir','bileşik kesir','denk kesir'],['ondalık']],
+['m4','0,25 ondalık gösterimi kesir olarak [[1/4]]e eşittir.',['1/5','2/5','1/25'],['25/100']],
+['m4','0,125 ondalık gösterimi [[1/8]] kesrine eşittir.',['1/6','1/12','1/5'],['125/1000']],
+['m4','Ondalık sayılarda toplama ve çıkarmada [[virgüller alt alta]] gelecek şekilde yazılır.',['son basamaklar','ilk basamaklar','tam kısımlar ayrı'],['virgüller hizalanarak']],
+['m4','İki ondalık sayının çarpımında sonucun virgülden sonraki basamak sayısı, çarpanlardakilerin [[toplamıdır]].',['farkıdır','çarpımıdır','büyüğüdür'],['toplamı kadardır']],
+['m4','Ondalık sayılarda bölme yapılırken bölen [[tam sayı]] yapılacak şekilde iki sayı aynı 10’un kuvvetiyle çarpılır.',['sıfır','kesir','negatif'],['tam sayıya']],
+['m4','Virgülden sonra belirli bir rakam grubunun sonsuza kadar tekrar ettiği sayılara [[devirli ondalık]] sayı denir.',['sonlu ondalık','irrasyonel','tam sayı'],['devirli']],
+['m4','Devirli ondalık sayıların tamamı [[rasyonel]] sayıdır.',['irrasyonel','tam','doğal'],['rasyonel sayı']],
+['m4','0,3 devirli sayısının kesir karşılığı [[1/3]]tür.',['3/10','3/100','1/30'],['3/9']],
+['m4','0,9 devirli sayısı [[1]]e eşittir.',['0,99','9/10','0'],['bir']],
+['m4','Devirli sayıyı kesre çevirirken pay, (sayının tamamı − devretmeyen kısım) farkıyla [[bulunur]].',['silinir','iki katına çıkar','paydaya yazılır'],['hesaplanır']],
+['m4','Devirli sayıyı kesre çevirirken paydaya, devreden basamak sayısı kadar [[9]], devretmeyen ondalık basamak sayısı kadar 0 yazılır.',['1','5','0'],['dokuz']],
+['m4','0,1̄2̄ (12 devirli) sayısının kesir karşılığı [[12/99]]dur.',['12/100','12/90','1/12'],['4/33']],
+['m4','Bir kesir sadeleştirildiğinde paydası yalnız 2 ve 5 çarpanlarından oluşuyorsa kesir [[sonlu ondalık]] gösterilir.',['devirli ondalık','irrasyonel','tam sayı'],['sonlu ondalık sayı']],
+['m4','Sadeleştirilmiş paydasında 2 ve 5 dışında asal çarpan bulunan kesirler [[devirli ondalık]] biçimde gösterilir.',['sonlu ondalık','tam sayı','irrasyonel'],['devirli']],
+['m4','İki farklı rasyonel sayı arasında [[sonsuz]] sayıda rasyonel sayı vardır.',['hiç','tek','sonlu'],['sayısız']],
+['m4','Kesir problemlerinde “kalanın 1/3’ü” ifadesi, ilk işlemden sonra [[geriye kalan]] miktarın 1/3’üdür.',['başlangıçtaki','toplam','ilk harcanan'],['kalan']],
+['m4','Bir bütünün önce 1/3’ü, sonra kalanın 1/2’si harcanırsa geriye bütünün [[1/3]]ü kalır.',['1/6','1/2','2/3'],['üçte biri']],
+['m4','1/(n·(n+1)) kesri [[1/n − 1/(n+1)]] biçiminde ayrılabilir.',['1/n + 1/(n+1)','n − (n+1)','1/(n+1) − 1/n'],['1/n − 1/(n+1)']],
+['m4','Bir sayının tersi ile toplamı x + 1/x biçimindedir; x > 0 için bu toplam en az [[2]]dir.',['1','0','4'],['iki']],
+['m4','Basit kesrin payına ve paydasına aynı pozitif sayı eklenirse kesrin değeri [[artar]].',['azalır','değişmez','sıfır olur'],['büyür']],
+['m4','Bileşik kesrin (değeri 1’den büyük) payına ve paydasına aynı pozitif sayı eklenirse kesrin değeri [[azalır]].',['artar','değişmez','iki katına çıkar'],['küçülür']],
+['m4','0,5 sayısının çarpma işlemine göre tersi [[2]]dir.',['−0,5','0,2','5'],['iki']]
+);
+TSORU.push(
+['m4',5,'(2/3 + 1/6) : 5/4 işleminin sonucu kaçtır?',['1/2','2/3','3/4','5/6','25/24'],1,'2/3 + 1/6 = 4/6 + 1/6 = 5/6. 5/6 : 5/4 = 5/6 · 4/5 = 4/6 = 2/3.',2/3],
+['m4',5,'0,48 : 0,06 + 1,2 · 5 işleminin sonucu kaçtır?',['8,6','10','12','14','20'],3,'0,48 : 0,06 = 48 : 6 = 8. 1,2 · 5 = 6. Toplam 8 + 6 = 14.',14],
+['m4',5,`0,${dv('2')} + 0,${dv('7')} toplamı kaçtır?`,['0,9','0,99','1','10/9','9/10'],2,'0,2 devirli = 2/9, 0,7 devirli = 7/9. Toplam 9/9 = 1.',1],
+['m4',6,`0,${dv('12')} sayısının kesir olarak gösterimi aşağıdakilerden hangisidir?`,['3/25','4/33','2/15','12/90','1/8'],1,'İki basamak devrettiği için payda 99: 12/99 = 4/33.',4/33],
+['m4',6,'a = 3/4, b = 5/7, c = 7/9 olduğuna göre aşağıdaki sıralamalardan hangisi doğrudur?',['a < b < c','b < a < c','c < a < b','b < c < a','a < c < b'],1,'Kesirler 1’den 1/4, 2/7, 2/9 kadar eksik. 2/7 > 1/4 > 2/9 ⇒ en küçük b, sonra a, en büyük c: b < a < c.'],
+['m4',6,'1 + 1 / (1 + 1/2) işleminin sonucu kaçtır?',['3/2','5/3','7/4','2','5/2'],1,'1 + 1/2 = 3/2 ⇒ 1 / (3/2) = 2/3 ⇒ 1 + 2/3 = 5/3.',5/3],
+['m4',7,'(1 − 1/2)·(1 − 1/3)·(1 − 1/4)· … ·(1 − 1/10) çarpımının sonucu kaçtır?',['1/20','1/11','1/10','1/9','1/2'],2,'Her çarpan (n − 1)/n: 1/2 · 2/3 · 3/4 · … · 9/10 = 1/10 (ardışık sadeleşme).',0.1],
+['m4',7,'2/5 ile 3/4 arasında bulunan ve paydası 20 olan kaç tane kesir vardır?',['5','6','7','8','9'],1,'2/5 = 8/20, 3/4 = 15/20. Arasında 9/20, 10/20, …, 14/20 ⇒ 6 kesir.',6],
+['m4',8,'1/(1·2) + 1/(2·3) + 1/(3·4) + … + 1/(9·10) toplamı kaçtır?',['1/2','4/5','9/10','10/11','1'],2,'1/(n(n+1)) = 1/n − 1/(n+1). Toplam 1 − 1/10 = 9/10 (aradaki terimler birbirini götürür).',0.9],
+['m4',8,'Bir ipin önce 1/3’ü, ardından kalan kısmın 2/5’i kesiliyor. Geriye 12 metre ip kaldığına göre ipin tamamı kaç metredir?',['24','27','30','36','45'],2,'İlk kesimden sonra 2/3 kalır; kalanın 2/5’i kesilince 2/3 · 3/5 = 2/5 kalır. 2/5 · x = 12 ⇒ x = 30.',30],
+['m4',8,`2,${dv('1')} · 9 işleminin sonucu kaçtır?`,['18,9','19','19,9','20','21'],1,'2,1 devirli = (21 − 2)/9 = 19/9. 19/9 · 9 = 19.',19],
+['m4',8,'a = 7/8, b = 8/9, c = 9/10 olduğuna göre aşağıdakilerden hangisi doğrudur?',['a < b < c','c < b < a','b < a < c','a < c < b','c < a < b'],0,'Kesirler 1’den 1/8, 1/9, 1/10 kadar eksik. Eksik ne kadar azsa kesir o kadar büyük ⇒ a < b < c.'],
+['m4',8,`a = 0,${dv('5')} ve b = 0,${dv('3')} olduğuna göre (a + b)/(a − b) kaçtır?`,['2','3','4','6','8'],2,'a = 5/9, b = 3/9. (8/9)/(2/9) = 4.',4],
+['m4',9,'Sayı doğrusunda 1/3 ile 1/2 arasındaki uzaklık 5 eşit parçaya bölünmüştür. 1/3’ten itibaren ikinci bölme noktasındaki sayı kaçtır?',['3/8','2/5','5/12','7/15','9/20'],1,'Aralık uzunluğu 1/2 − 1/3 = 1/6; her parça 1/30. İkinci nokta 1/3 + 2/30 = 10/30 + 2/30 = 12/30 = 2/5.',0.4],
+['m4',9,'x ve y pozitif sayılardır.<br>x / y = 0,375<br>x + y = 22<br>olduğuna göre y − x farkı kaçtır?',['6','8','10','12','14'],2,'0,375 = 3/8 ⇒ x = 3k, y = 8k ⇒ 11k = 22 ⇒ k = 2. y − x = 5k = 10.',10],
+['m4',9,`1 / 0,${dv('09')} işleminin sonucu kaçtır?`,['9','10','11','99','100'],2,'0,09 devirli (09 devreden) = 9/99 = 1/11. 1 / (1/11) = 11.',11],
+['m4',10,`a ve b birbirinden farklı rakamlardır.<br>0,${dv('ab')} + 0,${dv('ba')} = 1<br>olduğuna göre a · b çarpımının alabileceği en büyük değer kaçtır?`,['14','18','20','24','25'],2,'(10a + b)/99 + (10b + a)/99 = 11(a + b)/99 = (a + b)/9 = 1 ⇒ a + b = 9. a ≠ b ⇒ en büyük çarpım 4 · 5 = 20.',20],
+['m4',10,'x pozitif bir sayıdır.<br>x + 1/x = 2,5<br>olduğuna göre x’in alabileceği değerlerin çarpımı kaçtır?',['1/2','1','2','5/2','4'],1,'x + 1/x = 5/2 ⇒ 2x² − 5x + 2 = 0 ⇒ x = 2 veya x = 1/2. Çarpım 1.',1]
+);
+OZET.push(['m4','Rasyonel Sayılar ve Ondalık Gösterim',[
+ 'Kesir: a/b (b ≠ 0). Basit (pay < payda), bileşik (pay ≥ payda), tam sayılı kesir. Pay ve payda aynı sayıyla çarpılırsa değer değişmez.',
+ 'İşlemler: toplama-çıkarmada paydalar eşitlenir; çarpmada pay·pay / payda·payda; bölmede ikinci kesir ters çevrilip çarpılır.',
+ 'Sıralama: paydaları eşitle; ya da 1’e olan uzaklığa bak (1 − 1/n biçimindeki kesirlerde n büyüdükçe kesir büyür).',
+ 'Ondalık: virgüller hizalanır; çarpımda virgülden sonraki basamaklar toplanır; bölmede bölen tam sayı yapılır.',
+ 'Devirli sayı → kesir: (tamamı − devretmeyen) / (devreden kadar 9, devretmeyen ondalık kadar 0). 0,9 devirli = 1.',
+ 'Sonlu ondalık: sadeleşmiş paydada yalnız 2 ve 5; aksi hâlde devirli.',
+ 'Teleskopik toplam: 1/(n(n+1)) = 1/n − 1/(n+1). “Kalanın” ifadesine dikkat: önce kalan bulunur.'],
+ 'Kesir problemlerinde “kalanın …’i” ifadesi her zaman bir önceki adımdan sonra kalan miktara göre hesaplanır.',
+ [[SK.tablo(['Ondalık','Kesir'],[['0,5','1/2'],['0,25','1/4'],['0,125','1/8'],['0,2','1/5'],['0,3 devirli','1/3'],['0,6 devirli','2/3'],['0,375','3/8']]),'Sık kullanılan ondalık-kesir eşleşmeleri']]]);
+GEN.ekle({
+ m4a:()=>{const a=R(1,5),b=R(2,9),c=R(1,5),d=R(2,9),e=R(1,5),f=R(2,6);if(b===d)return null;const n=(a*d+c*b)*f,dd=b*d*e;return SN(n/dd,[(a*d+c*b)*e/(b*d*f),(a+c)*f/((b+d)*e),(a*d-c*b)*f/(b*d*e),n/dd+1].map(x=>x),'m4',1,`(${a}/${b} + ${c}/${d}) : ${e}/${f} işleminin sonucu kaçtır?`,`Önce parantez: ${fr(a*d+c*b,b*d)}. Bölme ⇒ ters çevirip çarp: ${fr(a*d+c*b,b*d)} · ${f}/${e} = <b>${fr(n,dd)}</b>.`)},
+ m4b:()=>{const q=R(2,25),bb=P([2,4,5,6,8,12,15,25]);const v=q;return SN(v,[q*10,q/10,q+1,q*bb/100],'m4',1,`${fmt(q*bb/100)} : ${fmt(bb/100)} işleminin sonucu kaçtır?`,`Bölenden virgülü atmak için iki sayı 100 ile çarpılır: ${q*bb} : ${bb} = <b>${v}</b>.`)},
+ m4c:()=>{const d=R(1,8);return Object.assign(S(fr(d,9),[fr(d,10),fr(d+1,9),fr(d,99),fr(10*d,9)],'m4',1,`0,${dv(d)} devirli ondalık sayısının kesir karşılığı aşağıdakilerden hangisidir?`,`Bir basamak devrediyor, devretmeyen basamak yok ⇒ payda 9: <b>${fr(d,9)}</b>.`),{kontrol:d/9})},
+ m4d:()=>{const t=R(1,4),a=R(0,9),b=R(1,9);if(a===b)return null;const pay=(t*100+a*10+b)-(t*10+a),pyd=90;return S(fr(pay,pyd),[fr(t*100+a*10+b,99),fr(pay,99),fr(t*100+a*10+b-t,90),fr(pay+9,90)],'m4',2,`${t},${a}${dv(b)} devirli sayısının kesir karşılığı hangisidir?`,`Pay = ${t}${a}${b} − ${t}${a} = ${pay}; payda: bir 9 ve bir 0 ⇒ 90. ${pay}/90 = <b>${fr(pay,pyd)}</b>.`)},
+ m4e:()=>{const n=R(5,30);return S(fr(n,n+1),[fr(n-1,n),fr(1,n+1),fr(n+1,n+2),fr(n,n+2)],'m4',2,`1/(1·2) + 1/(2·3) + … + 1/(${n}·${n+1}) toplamı kaçtır?`,`Her terim 1/k − 1/(k+1). Toplam 1 − 1/${n+1} = <b>${fr(n,n+1)}</b>.`)},
+ m4f:()=>{const a=P([2,3,4,5]),b=P([2,3,4,5]);const x1=1-1/a,x2=1-1/b;const k=R(2,9);const kal=x1*x2;const top=k*a*b;const kalan=top*kal;if(!Number.isInteger(kalan))return null;return SN(top,[kalan/x1,top/2,top+a*b,kalan*a],'m4',2,`Bir öğrenci kitabının önce 1/${a}’ini, sonra kalan sayfaların 1/${b}’ini okuyor. Okumadığı ${kalan} sayfa kaldığına göre kitap kaç sayfadır?`,`Kalan oran: (1 − 1/${a})(1 − 1/${b}) = ${fr((a-1)*(b-1),a*b)}. ${fr((a-1)*(b-1),a*b)}·x = ${kalan} ⇒ x = <b>${top}</b>.`)},
+ m4g:()=>{const p=[[1,3],[2,5],[1,4],[3,8],[2,7],[3,10]],q=[[1,2],[3,4],[2,3],[4,5],[5,6]];const A=P(p),B=P(q);if(A[0]/A[1]>=B[0]/B[1])return null;const D=P([12,20,24,30,40,60]);const lo=A[0]*D/A[1],hi=B[0]*D/B[1];if(!Number.isInteger(lo)||!Number.isInteger(hi))return null;const v=hi-lo-1;if(v<2)return null;return SN(v,[v+1,v+2,v-1,hi-lo+1],'m4',2,`${A[0]}/${A[1]} ile ${B[0]}/${B[1]} arasında paydası ${D} olan kaç tane kesir vardır?`,`${A[0]}/${A[1]} = ${lo}/${D}, ${B[0]}/${B[1]} = ${hi}/${D}. Arasında ${lo+1}/${D} … ${hi-1}/${D} ⇒ <b>${v}</b> kesir.`)},
+ m4h:()=>{const x=P([2,3,4,5]);const top=x+1/x;return SN(1,[x,1/x,x+1/x,2],'m4',3,`x pozitif bir sayıdır. x + 1/x = ${fr(x*x+1,x)} olduğuna göre x’in alabileceği değerlerin çarpımı kaçtır?`,`x = ${x} ve x = 1/${x} denklemi sağlar; bu iki değer birbirinin tersidir ⇒ çarpım <b>1</b>.`)},
+ m4i:()=>{const n=R(5,20);return S(fr(1,n),[fr(1,n-1),fr(1,n+1),fr(n-1,n),fr(1,2)],'m4',2,`(1 − 1/2)·(1 − 1/3)· … ·(1 − 1/${n}) çarpımının sonucu kaçtır?`,`Çarpanlar 1/2 · 2/3 · … · ${n-1}/${n}; ardışık sadeleşmeyle <b>${fr(1,n)}</b>.`)},
+ m4j:()=>{const a=P([[2,3],[3,4],[4,5],[5,6],[6,7],[7,8]]),b=P([[3,5],[5,7],[7,9],[5,8]]);const L=[['a',a[0]/a[1]],['b',b[0]/b[1]]];const c=[a[0]+1,a[1]+1];L.push(['c',c[0]/c[1]]);if(new Set(L.map(x=>x[1])).size<3)return null;const s=L.slice().sort((x,y)=>x[1]-y[1]).map(x=>x[0]).join(' < ');const yanlis=['a < b < c','a < c < b','b < a < c','b < c < a','c < a < b','c < b < a'].filter(x=>x!==s);return S(s,yanlis.slice(0,4),'m4',2,`a = ${a[0]}/${a[1]}, b = ${b[0]}/${b[1]}, c = ${c[0]}/${c[1]} olduğuna göre aşağıdakilerden hangisi doğrudur?`,`Ondalık değerler: a ≈ ${fmt(a[0]/a[1])}, b ≈ ${fmt(b[0]/b[1])}, c ≈ ${fmt(c[0]/c[1])} ⇒ <b>${s}</b>.`)}
+});
+})();

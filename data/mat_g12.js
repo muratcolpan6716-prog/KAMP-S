@@ -1,0 +1,80 @@
+// Geometri g12 — Çemberde Açılar ve Uzunluklar. Bu uygulama için özgün olarak yazılmıştır.
+window.TBILGI=window.TBILGI||[];window.TSORU=window.TSORU||[];window.OZET=window.OZET||[];
+(function(){const {R,P,S,SN,fmt,fr}=GENH;
+TBILGI.push(
+['g12','Köşesi çemberin merkezinde olan açıya [[merkez açı]] denir.',['çevre açı','teğet-kiriş açı','iç açı'],['merkez açı']],
+['g12','Merkez açının ölçüsü, gördüğü yayın ölçüsüne [[eşittir]].',['yarısına eşittir','iki katına eşittir','bütünlerine eşittir'],['aynıdır']],
+['g12','Köşesi çember üzerinde, kenarları kiriş olan açıya [[çevre açı]] denir.',['merkez açı','iç açı','dış açı'],['çevre açı']],
+['g12','Çevre açının ölçüsü, gördüğü yayın ölçüsünün [[yarısıdır]].',['iki katıdır','kendisidir','dörtte biridir'],['yarısı']],
+['g12','Aynı yayı gören çevre açılar [[eşittir]].',['bütünlerdir','tümlerdir','farklıdır'],['eş']],
+['g12','Aynı yayı gören merkez açı, çevre açının [[2 katıdır]].',['yarısıdır','kendisidir','3 katıdır'],['iki katı']],
+['g12','Çapı gören çevre açı [[90°]]dir.',['45°','180°','60°'],['dik açı']],
+['g12','Teğet-kiriş açının ölçüsü, gördüğü yayın [[yarısıdır]].',['kendisidir','iki katıdır','bütünleridir'],['yarısı']],
+['g12','Çemberin içinde kesişen iki kirişin oluşturduğu iç açı, gördüğü yayların [[toplamının yarısıdır]].',['farkının yarısıdır','toplamıdır','çarpımıdır'],['(a + b)/2']],
+['g12','Çemberin dışındaki bir noktadan çizilen iki kesenin oluşturduğu dış açı, gördüğü yayların [[farkının yarısıdır]].',['toplamının yarısıdır','farkıdır','toplamıdır'],['(a − b)/2']],
+['g12','Teğet, değme noktasındaki yarıçapa [[diktir]].',['paraleldir','eşittir','çakışıktır'],['dik']],
+['g12','Çemberin dışındaki bir noktadan çizilen iki teğet parçasının uzunlukları [[eşittir]].',['farklıdır','orantılıdır','toplamı çaptır'],['eş']],
+['g12','Merkezden bir kirişe indirilen dikme kirişi [[ortalar]].',['ikiye bölmez','üçe böler','teğet olur'],['iki eş parçaya ayırır']],
+['g12','Merkeze eşit uzaklıktaki kirişlerin uzunlukları [[eşittir]].',['farklıdır','orantılıdır','diktir'],['eş']],
+['g12','Uzun kiriş merkeze [[daha yakındır]].',['daha uzaktır','eşit uzaklıktadır','teğettir'],['yakın']],
+['g12','Çemberin en uzun kirişi [[çaptır]].',['yarıçaptır','teğettir','yaydır'],['çap']],
+['g12','Kesişen iki kirişte parçaların çarpımları [[eşittir]] (AE·EB = CE·ED).',['toplamları eşittir','farkları eşittir','oranları 1’dir'],['çarpımlar eşit']],
+['g12','Dıştaki noktadan çizilen teğet ve kesen için PT² = [[PA·PB]]dir.',['PA + PB','PA·AB','PB²'],['kuvvet bağıntısı']],
+['g12','Dıştaki noktadan çizilen iki kesen için PA·PB = [[PC·PD]]dir.',['PA·PC','PB·PD','PA + PB'],['kuvvet eşitliği']],
+['g12','Kirişler dörtgeninde karşılıklı açıların toplamı [[180°]]dir.',['90°','360°','120°'],['bütünler']],
+['g12','Bir dörtgenin köşelerinden çember geçebilmesi için karşılıklı açılar [[bütünler]] olmalıdır.',['tümler','eşit','dik'],['toplamı 180°']],
+['g12','Teğetler dörtgeninde karşılıklı kenarların toplamları [[eşittir]] (Pitot).',['çarpımları eşittir','farkları eşittir','oranları eşittir'],['toplamlar eşit']],
+['g12','Paralel iki kiriş arasında kalan yaylar [[eşittir]].',['farklıdır','tümlerdir','toplamı 180°’dir'],['eş yaylar']],
+['g12','Yarıçapı r olan çemberde merkeze d uzaklıktaki kirişin uzunluğu [[2√(r² − d²)]]dir.',['√(r² − d²)','2(r − d)','r + d'],['iki kök (r² − d²)']],
+['g12','Çemberin dışındaki P noktasından çizilen teğet uzunluğu PT = [[√(d² − r²)]]dir (d: P’nin merkeze uzaklığı).',['d − r','√(d² + r²)','d + r'],['kök (d² − r²)']],
+['g12','Bir yayın ölçüsü derece ile, uzunluğu ise [[uzunluk birimiyle]] ifade edilir.',['derece ile','radyan karesiyle','alan birimiyle'],['cm, m gibi']],
+['g12','Çemberde birbirini kesmeyen iki kirişin uçlarının oluşturduğu dörtgen [[kirişler dörtgenidir]].',['teğetler dörtgenidir','yamuk değildir','paralelkenardır'],['kirişler dörtgeni']],
+['g12','Teğet ile kiriş arasındaki açı, aynı yayı gören çevre açıya [[eşittir]].',['yarısına eşittir','iki katına eşittir','bütünlerdir'],['eş']],
+['g12','Çemberin dışındaki bir noktadan çizilen iki teğet arasındaki açı ile merkez açı [[bütünlerdir]].',['eşittir','tümlerdir','farkı 90°dir'],['toplamı 180°']],
+['g12','Bir çemberde eş kirişlerin gördüğü yaylar [[eşittir]].',['farklıdır','tümlerdir','bütünlerdir'],['eş']]
+);
+TSORU.push(
+['g12',5,'Bir çemberde 140° lik yayı gören çevre açı kaç derecedir?',['35','70','110','140','280'],1,'140/2 = 70.',70],
+['g12',5,'Aşağıdaki çemberde O merkez ve AOB merkez açısı 110°’dir.'+SK.cember({nokta:{A:200,B:310,C:80,O:'M'},dogru:[['O','A'],['O','B'],['C','A'],['C','B']],aci:[['O','A','B','110°'],['C','A','B','x']]})+'ACB çevre açısı x kaç derecedir?',['45','55','65','110','220'],1,'Aynı yayı gören çevre açı merkez açının yarısı: 55°.',55],
+['g12',5,'Yarıçapı 10 cm olan çemberde merkeze 6 cm uzaklıktaki kirişin uzunluğu kaç cm’dir?',['8','12','16','18','20'],2,'2√(100 − 36) = 16.',16],
+['g12',6,'Çemberin dışındaki P noktasından çizilen teğetin uzunluğu PT = 8 cm’dir. P’den geçen bir kesen çemberi A ve B’de kesiyor. PA = 4 cm ise AB kaç cm’dir?',['8','10','12','14','16'],2,'PT² = PA·PB ⇒ 64 = 4·PB ⇒ PB = 16 ⇒ AB = 12.',12],
+['g12',6,'Çemberde AB ve CD kirişleri E noktasında kesişiyor. AE = 6, EB = 4 ve CE = 3 ise ED kaçtır?',['2','4','6','8','12'],3,'6·4 = 3·ED ⇒ ED = 8.',8],
+['g12',6,'ABCD kirişler dörtgeninde A = 75° olduğuna göre C açısı kaç derecedir?',['75','95','105','115','125'],2,'A + C = 180 ⇒ 105.',105],
+['g12',7,'Çemberin içinde kesişen iki kirişin gördüğü karşılıklı yaylar 80° ve 120°’dir. Kirişler arasındaki açı (bu yayları gören) kaç derecedir?',['20','40','80','100','200'],3,'(80 + 120)/2 = 100.',100],
+['g12',7,'Çemberin dışındaki bir noktadan çizilen iki kesenin arasında kalan yaylar 130° ve 40°’dir. Kesenler arasındaki açı kaç derecedir?',['40','45','85','90','170'],1,'(130 − 40)/2 = 45.',45],
+['g12',8,'Çemberin dışındaki P noktasından çizilen iki teğet arasındaki açı 50°’dir. Değme noktalarını merkeze birleştiren yarıçaplar arasındaki açı kaç derecedir?',['50','100','115','130','140'],3,'180 − 50 = 130.',130],
+['g12',8,'Bir ABCD teğetler dörtgeninde AB = 9, BC = 7, CD = 6’dır. DA kaçtır?',['4','6','8','10','12'],2,'AB + CD = BC + DA ⇒ 15 = 7 + DA ⇒ 8.',8],
+['g12',8,'Yarıçapı 13 cm olan bir çemberde uzunluğu 24 cm olan bir kirişin merkeze uzaklığı kaç cm’dir?',['4','5','6','7','12'],1,'√(169 − 144) = 5.',5],
+['g12',8,'Merkezine uzaklığı 17 cm olan bir noktadan yarıçapı 8 cm olan çembere çizilen teğetin uzunluğu kaç cm’dir?',['9','12','15','16','25'],2,'√(289 − 64) = 15.',15],
+['g12',9,'AB çap, C çember üzerinde bir nokta olup AC = 6 ve BC = 8 cm’dir. Çemberin yarıçapı kaç cm’dir?',['4','5','6','7','10'],1,'ACB = 90° ⇒ AB = 10 ⇒ r = 5.',5],
+['g12',9,'Çemberin dışındaki P noktasından çizilen iki kesen için PA = 3, AB = 9 ve PC = 4’tür (A, B birinci kesende; C, D ikinci kesende). CD kaçtır?',['4','5','6','8','9'],1,'PA·PB = PC·PD ⇒ 3·12 = 4·PD ⇒ PD = 9 ⇒ CD = 5.',5],
+['g12',9,'Bir çemberde teğet ile kiriş arasındaki açı 64°’dir. Bu açının gördüğü yayı gören merkez açı kaç derecedir?',['32','64','116','128','232'],3,'Yay 128° ⇒ merkez açı 128°.',128],
+['g12',9,'ABCD kirişler dörtgeninde A = 2x + 10, C = 3x − 30 ve B = x + 40’tır. D açısı kaç derecedir?',['60','70','80','100','120'],3,'A + C = 180 ⇒ 5x − 20 = 180 ⇒ x = 40 ⇒ B = 80 ⇒ D = 100.',100],
+['g12',10,'Yarıçapı 5 cm olan çemberde birbirine paralel ve merkezin farklı taraflarında olan iki kirişin uzunlukları 6 ve 8 cm’dir. Kirişler arasındaki uzaklık kaç cm’dir?',['1','5','6','7','9'],3,'Merkeze uzaklıklar 4 ve 3 ⇒ 7.',7],
+['g12',10,'Bir çembere dışındaki P noktasından çizilen PT teğeti 6 cm, P’nin merkeze uzaklığı 10 cm’dir. Çemberin çapı kaç cm’dir?',['8','12','14','16','20'],3,'r = √(100 − 36) = 8 ⇒ çap 16.',16],
+['g12',10,'Bir çemberde AB kirişi ile C noktasındaki teğet paraleldir. ACB açısı 40° olduğuna göre CAB açısı kaç derecedir?',['40','50','60','70','80'],3,'Teğet ∥ AB ⇒ CA = CB (C yayın ortası) ⇒ CAB = (180 − 40)/2 = 70.',70]
+);
+OZET.push(['g12','Çemberde Açılar ve Uzunluklar',[
+ 'Merkez açı = yay; çevre açı = yay/2; teğet-kiriş açı = yay/2; çapı gören çevre açı 90°.',
+ 'İç açı (kesişen kirişler) = (yay₁ + yay₂)/2; dış açı (kesen/teğet) = (büyük yay − küçük yay)/2.',
+ 'Teğet yarıçapa dik; dıştaki noktadan çizilen teğet parçaları eşit; iki teğet arası açı ile merkez açı bütünler.',
+ 'Merkezden kirişe dikme kirişi ortalar: kiriş = 2√(r² − d²); teğet uzunluğu √(d² − r²).',
+ 'Kuvvet: kesişen kirişlerde AE·EB = CE·ED; dışta PT² = PA·PB = PC·PD.',
+ 'Kirişler dörtgeni: karşı açılar bütünler. Teğetler dörtgeni: karşı kenar toplamları eşit.'],
+ 'Açı sorularında önce yay ölçülerini yaz; çevre ve teğet-kiriş açılar yayın yarısıdır.',
+ [[SK.cember({nokta:{A:200,B:320,C:90,O:'M'},dogru:[['O','A'],['O','B'],['C','A'],['C','B']],aci:[['O','A','B','2α'],['C','A','B','α']]}),'Aynı yayı gören merkez açı çevre açının iki katıdır']]]);
+GEN.ekle({
+ g12a:()=>{const y=2*R(20,170);const tip=P(['çevre','merkez','teğet-kiriş']);const v=tip==='merkez'?y:y/2;return SN(v,[tip==='merkez'?y/2:y,180-v,2*y>360?v+20:2*y,v+10].filter((x,i,a)=>x!==v&&a.indexOf(x)===i),'g12',1,`Bir çemberde ${y}° lik yayı gören ${tip} açı kaç derecedir?`,`${tip==='merkez'?'Merkez açı yaya eşit':'Yayın yarısı'} ⇒ <b>${v}°</b>.`)},
+ g12b:()=>{const m=2*R(20,85);const a1=R(190,230),a2=a1+m;const c=a1-R(100,150);return SN(m/2,[m,180-m/2,m/4,90-m/2>0?90-m/2:m/2+10].filter((x,i,ar)=>x!==m/2&&ar.indexOf(x)===i),'g12',1,`Aşağıdaki çemberde O merkez ve AOB merkez açısı ${m}°’dir.${SK.cember({nokta:{A:a1,B:a2,C:c,O:'M'},dogru:[['O','A'],['O','B'],['C','A'],['C','B']],aci:[['O','A','B',m+'°'],['C','A','B','x']]})}ACB çevre açısı x kaç derecedir?`,`Aynı yayı gören çevre açı merkez açının yarısı ⇒ <b>${m/2}°</b>.`)},
+ g12c:()=>{const [p,q,r]=P([[3,4,5],[6,8,10],[5,12,13],[8,6,10],[12,5,13],[8,15,17],[15,8,17],[9,12,15]]);const ask=P(['kiriş','uzaklık']);const v=ask==='kiriş'?2*q:p;return SN(v,[ask==='kiriş'?q:2*p,r,v+2,2*r].filter((x,i,a)=>x!==v&&a.indexOf(x)===i),'g12',1,ask==='kiriş'?`Yarıçapı ${r} cm olan çemberde merkeze ${p} cm uzaklıktaki kirişin uzunluğu kaç cm’dir?`:`Yarıçapı ${r} cm olan bir çemberde uzunluğu ${2*q} cm olan bir kirişin merkeze uzaklığı kaç cm’dir?`,ask==='kiriş'?`2√(${r*r} − ${p*p}) = <b>${2*q}</b>.`:`√(${r*r} − ${q*q}) = <b>${p}</b>.`)},
+ g12d:()=>{const pa=R(1,6),k=R(2,5);const pb=pa*k*k;const pt=pa*k;const ab=pb-pa;return SN(ab,[pb,pt,ab+pa,pt*2].filter((x,i,a)=>x!==ab&&a.indexOf(x)===i),'g12',2,`Çemberin dışındaki P noktasından çizilen teğetin uzunluğu PT = ${pt} cm’dir. P’den geçen bir kesen çemberi A ve B’de kesiyor. PA = ${pa} cm ise AB kaç cm’dir?`,`PT² = PA·PB ⇒ ${pt*pt} = ${pa}·PB ⇒ PB = ${pb} ⇒ <b>AB = ${ab}</b>.`)},
+ g12e:()=>{const a=R(2,12),b=R(2,12),c=R(2,12);if((a*b)%c)return null;const d=a*b/c;return SN(d,[a+b-c,d+1,c*a/b|0||d+2,a*c/b|0||d+3].filter((x,i,ar)=>x!==d&&x>0&&ar.indexOf(x)===i),'g12',1,`Çemberde AB ve CD kirişleri E noktasında kesişiyor. AE = ${a}, EB = ${b} ve CE = ${c} ise ED kaçtır?`,`AE·EB = CE·ED ⇒ ${a*b} = ${c}·ED ⇒ <b>ED = ${d}</b>.`)},
+ g12f:()=>{const A=R(40,140);const v=180-A;return SN(v,[A,90-A>0?90-A:v+10,360-A,v-10].filter((x,i,a)=>x!==v&&a.indexOf(x)===i),'g12',1,`ABCD kirişler dörtgeninde ${P(['A','B'])} = ${A}° olduğuna göre karşısındaki açı kaç derecedir?`,`Karşı açılar bütünler ⇒ 180 − ${A} = <b>${v}°</b>.`)},
+ g12g:()=>{const y1=2*R(20,90),y2=2*R(10,80);const tip=P(['iç','dış']);if(tip==='dış'&&y1<=y2)return null;const v=tip==='iç'?(y1+y2)/2:(y1-y2)/2;return SN(v,[tip==='iç'?(y1-y2)/2||v+5:(y1+y2)/2,y1+y2,Math.abs(y1-y2),v+10].filter((x,i,a)=>x!==v&&x>0&&a.indexOf(x)===i),'g12',2,tip==='iç'?`Çemberin içinde kesişen iki kirişin oluşturduğu açının gördüğü karşılıklı yaylar ${y1}° ve ${y2}°’dir. Bu açı kaç derecedir?`:`Çemberin dışındaki bir noktadan çizilen iki kesenin arasında kalan yaylar ${y1}° ve ${y2}°’dir. Kesenler arasındaki açı kaç derecedir?`,tip==='iç'?`(${y1} + ${y2})/2 = <b>${v}°</b>.`:`(${y1} − ${y2})/2 = <b>${v}°</b>.`)},
+ g12h:()=>{const a=R(20,140);const v=180-a;return SN(v,[a,360-a,90+a/2,v/2].filter((x,i,ar)=>x!==v&&ar.indexOf(x)===i),'g12',2,`Çemberin dışındaki P noktasından çizilen iki teğet arasındaki açı ${a}°’dir. Değme noktalarını merkeze birleştiren yarıçaplar arasındaki açı kaç derecedir?`,`Dörtgende iki dik açı var ⇒ 180 − ${a} = <b>${v}°</b>.`)},
+ g12i:()=>{const ab=R(4,14),bc=R(4,14),cd=R(4,14);const da=ab+cd-bc;if(da<=1)return null;return SN(da,[ab+bc-cd,bc+cd-ab,da+1,(ab+bc+cd)/3|0].filter((x,i,a)=>x!==da&&x>0&&a.indexOf(x)===i),'g12',2,`Bir ABCD teğetler dörtgeninde AB = ${ab}, BC = ${bc}, CD = ${cd}’dir. DA kaçtır?`.replace(/(\d+)’dir/,'$1 birimdir'),`AB + CD = BC + DA ⇒ ${ab+cd} = ${bc} + DA ⇒ <b>DA = ${da}</b>.`)},
+ g12j:()=>{const [p,q,r]=P([[8,15,17],[6,8,10],[5,12,13],[9,12,15],[12,16,20],[7,24,25]]);const ask=P(['teğet','r']);const v=ask==='teğet'?q:p;return SN(v,[r-p,r,v+2,Math.round((r+p)/2)].filter((x,i,a)=>x!==v&&a.indexOf(x)===i),'g12',2,ask==='teğet'?`Merkezine uzaklığı ${r} cm olan bir noktadan yarıçapı ${p} cm olan çembere çizilen teğetin uzunluğu kaç cm’dir?`:`Bir çembere dışındaki P noktasından çizilen PT teğeti ${q} cm, P’nin merkeze uzaklığı ${r} cm’dir. Çemberin yarıçapı kaç cm’dir?`,ask==='teğet'?`√(${r*r} − ${p*p}) = <b>${q}</b>.`:`r = √(${r*r} − ${q*q}) = <b>${p}</b>.`)},
+ g12k:()=>{const [p,q,r]=P([[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15]]);const v=r/2;return SN(v,[r,p,q/2,v+1].filter((x,i,a)=>x!==v&&a.indexOf(x)===i),'g12',2,`AB çap, C çember üzerinde bir nokta olup AC = ${p} ve BC = ${q} cm’dir. Çemberin yarıçapı kaç cm’dir?`,`ACB = 90° ⇒ AB = ${r} ⇒ <b>r = ${fmt(v)}</b>.`)},
+ g12l:()=>{const T={5:[[3,4],[4,3]],10:[[6,8],[8,6]],13:[[5,12],[12,5]],25:[[7,24],[24,7],[15,20],[20,15]],15:[[9,12],[12,9]]};const r=+P(Object.keys(T));const L=T[r].slice().sort(()=>Math.random()-.5);const [d1,h1]=L[0],[d2,h2]=L[1];const ayni=P([true,false]);const v=ayni?Math.abs(d1-d2):d1+d2;return SN(v,[ayni?d1+d2:Math.abs(d1-d2),r,v+1,Math.abs(h1-h2)===v?v+2:Math.abs(h1-h2)].filter((x,i,a)=>x!==v&&x>0&&a.indexOf(x)===i),'g12',3,`Yarıçapı ${r} cm olan çemberde birbirine paralel ve merkezin ${ayni?'aynı':'farklı'} tarafında olan iki kirişin uzunlukları ${2*h1} ve ${2*h2} cm’dir. Kirişler arasındaki uzaklık kaç cm’dir?`,`Merkeze uzaklıklar √(${r*r} − ${h1*h1}) = ${d1} ve √(${r*r} − ${h2*h2}) = ${d2} ⇒ ${ayni?'fark':'toplam'} <b>${v}</b>.`)}
+});
+})();
