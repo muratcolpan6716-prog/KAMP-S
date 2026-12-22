@@ -140,7 +140,7 @@ function oturumBitir(){const O=D.oturum;if(!O)return;const log=bugunLog();let d=
     if(o.id)gor(o.id);if(o.f)gor(o.f);if(o.grup)o.grup.forEach(g=>gor(g.f));
     if(o.t!=='kart'){log.soru+=p;log.dogru+=dd}
     const k=o.k||O.konu;if(k&&D.konu[k]&&o.t!=='kart'){D.konu[k].d+=dd;D.konu[k].y+=p-dd}
-    if(O.tur==='yanlis'){const w=D.yanlis.find(x=>x.id===o._yid);if(w){if(dd===p){w.kutu++;w.vade=Date.now()+[3,7,14][Math.min(w.kutu-1,2)]*864e5;if(w.kutu>=2){w.ogrenildi=true;w.ogrenmeT=Date.now()}}else{w.kutu=0;w.vade=Date.now()+864e5}}}
+    if(O.tur==='yanlis'){const w=D.yanlis.find(x=>x.id===o._yid);if(w){if(dd===p){w.kutu++;w.vade=Date.now()+[3,7][Math.min(w.kutu-1,1)]*864e5;if(w.kutu>=3){w.ogrenildi=true;w.ogrenmeT=Date.now()}}else{w.kutu=0;w.vade=Date.now()+864e5}}}
     else if(o.t==='sur'){o.grup.forEach((g,j)=>{if(c&&c[j]!==g.c){const b=(BILGI[k]||[]).find(x=>x.id===g.f);if(b)yanlisEkle(dyOge(Object.assign({},b,{y:[]})),k,c[j])}})}
     else if(o.t!=='kart'&&dd<p)yanlisEkle(o,k,c&&c.v)});
   const yuzde=top?Math.round(d/top*100):0;const sure=Math.round((Date.now()-O.bas)/1000);const esik=ESIKLER[O.tur]||70;

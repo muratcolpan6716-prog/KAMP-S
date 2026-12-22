@@ -120,9 +120,10 @@ window.DERSLER = [
   ['f12','Psikoloji Bilimini Tanıma',11,'SÖZ'],['f13','Psikolojinin Temel Süreçleri',11,'SÖZ'],['f14','Ruh Sağlığının Temelleri',11,'SÖZ'],
   ['f15','Sosyolojiye Giriş ve Birey-Toplum',11,'SÖZ'],['f16','Toplumsal Yapı, Değişme ve Kurumlar',11,'SÖZ']]},
  {id:'din', ad:'Din Kültürü ve Ahlak Bilgisi', renk:'#3a86ff', ikon:'🕌', akis:'tam', konular:[
-  ['d1','Bilgi ve İnanç',9,'T'],['d2','Din ve İslam',9,'T'],['d3','İslam ve İbadet',9,'T'],['d4','Ahlak ve Değerler',9,'T'],
-  ['d5','Hz. Muhammed ve Gençlik',10,'T'],['d6','Allah-İnsan İlişkisi',10,'T'],['d7','Kur’an’a Göre Hz. Muhammed',11,'T'],['d8','İslam Düşüncesinde Yorumlar',11,'T'],
-  ['d9','Kur’an’da Bazı Kavramlar',11,'SÖZ'],['d10','Anadolu’da İslam',11,'SÖZ'],['d11','Dünya ve Ahiret',11,'SÖZ'],['d12','Yaşayan Dinler',12,'SÖZ']]},
+  ['d1','Bilgi, İnanç ve İslam’da Bilgi Kaynakları',9,'T'],['d2','Din, İman ve İslam’ın İnanç Esasları',9,'T'],['d3','İslam’da İbadetler',9,'T'],['d4','İslam’da Ahlak ve Değerler',9,'T'],
+  ['d6','Allah-İnsan İlişkisi ve Allah’ı Tanımak',10,'T'],['d17','İslam’ın Evrensel Mesajları: Adalet, Barış, Çevre ve Teknoloji',10,'T'],['d5','Hz. Muhammed, Gençlik ve Sahabe',10,'T'],['d8','İslam Düşüncesinde İtikadi, Siyasi ve Fıkhi Yorumlar',10,'T'],
+  ['d7','Kur’an’a Göre Hz. Muhammed',11,'T'],['d13','Kader, İrade ve Sorumluluk',11,'T'],['d14','Din, Felsefe, Bilim, Sanat ve İslam Medeniyeti',11,'T'],['d15','İnançla İlgili Meseleler ve Güncel Dinî Meseleler',11,'T'],
+  ['d9','Kur’an’da Bazı Kavramlar',11,'T'],['d11','Dünya ve Ahiret',11,'T'],['d10','Anadolu’da İslam',12,'T'],['d16','İslam Düşüncesinde Tasavvufi Yorumlar',12,'T'],['d12','Yaşayan Dinler: Yahudilik, Hristiyanlık, Hint ve Çin Dinleri',12,'T']]},
  {id:'ydl', ad:'Yabancı Dil (YDT)', renk:'#0f766e', ikon:'🌐', akis:'tam', konular:[
   ['y1','Kelime Bilgisi',12,'DİL'],['y2','Dil Bilgisi',12,'DİL'],['y3','Cloze Test',12,'DİL'],['y4','Cümle Tamamlama',12,'DİL'],
   ['y5','Çeviri (Yabancı Dil → Türkçe)',12,'DİL'],['y6','Çeviri (Türkçe → Yabancı Dil)',12,'DİL'],['y7','Okuma Parçası',12,'DİL'],['y8','Diyalog Tamamlama',12,'DİL'],

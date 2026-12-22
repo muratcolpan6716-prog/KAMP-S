@@ -3,7 +3,7 @@
 const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
 const AND=window.Android||null;
 const HARF='ABCDE';
-const SURUM='3.1.0';
+const SURUM='3.2.0';
 const gun=(d=new Date())=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const satir=s=>esc(s).replace(/\n/g,'<br>');
@@ -281,5 +281,5 @@ function cekYenileKur(){const ek=$('#ekran');const g=document.createElement('div
 function sayfaYenile(){planGuncel();temaUygula();const sc=$('#ekran').scrollTop;git(mevcut,window._ekranArg,true);rozetGuncelle&&rozetGuncelle();toast('Sayfa yenilendi')}
 function widgetGuncelle(){if(AND&&AND.geriSayimAyarla){let t=sinavTarihi('TYT')||YKS_TARIH;if(t.length===16)t+=':00';try{AND.geriSayimAyarla('YKS (TYT)',t)}catch(e){}}}
 function yenilikler(){modal(`<h2>✨ KAMPÜS · Sürüm ${SURUM}</h2><p><b>Tüm kişisel kayıtların korundu.</b> (${D.denemeler.length} deneme · ${D.notlar.length} not · ${D.oneri.length} öneri)</p>
-  <ul class="kucuk" style="padding-left:18px;line-height:1.6"><li><b>Sınırsız Pratik artık Tarih, Coğrafya ve Edebiyat’ta da var:</b> her açılışta yeniden kurulan sorular. Tarihte kronoloji, sıralama ve yüzyıl hesabı; Coğrafyada ölçek, yerel saat, eğim, sıcaklık, nem ve nüfus yoğunluğu; Edebiyatta eser-sanatçı ve nazım biçimi soruları.</li><li>Bu derslerin Başarı ve Üst Düzey testlerine de üretilmiş sorular eklendi.</li><li><b>Edebiyat:</b> 9, 10 ve 11. sınıf yeni ders kitaplarında işlenen eser ve türlere göre 53 yeni bilgi kartı ve 20 yeni soru (koşuk, Harnâme, Hürriyet Kasîdesi, Kaldırımlar, küçürek hikâye, radyo tiyatrosu…).</li><li><b>Matematik:</b> 9. sınıf 2. kitaba göre niceleyiciler, deneysel olasılık, yanıltıcı grafikler ve benzerlik konularına ekler.</li><li>Yarışma soru havuzu 650 soruya çıktı.</li></ul><button class="btn tam" onclick="modalKapat()">Başlayalım</button>`)}
+  <ul class="kucuk" style="padding-left:18px;line-height:1.6"><li><b>Din Kültürü hazırlandı:</b> yeni 9, 10, 11 ve 12. sınıf kitaplarına göre 17 konu; 253 bilgi kartı, 60 özgün soru, her konuda özet ve 48 soru üretici ile Sınırsız Pratik.</li><li><b>Yeni: Etkinlikler</b> (isteğe bağlı): süreli <b>Eşleştir</b>, Tarihte <b>Zaman Şeridi</b> (olayı yüzyılına yerleştir) ve 4 kartı <b>Sıraya Diz</b>. Konu ekranının altında.</li><li><b>Kırmızı halka:</b> yanlışların 1, 3 ve 7 gün sonra geri gelir; ana sayfada kaç soru beklediğini gösterir.</li><li>Yarışma soru havuzu 680 soruya çıktı.</li></ul><button class="btn tam" onclick="modalKapat()">Başlayalım</button>`)}
 document.addEventListener('DOMContentLoaded',()=>setTimeout(basla,0));

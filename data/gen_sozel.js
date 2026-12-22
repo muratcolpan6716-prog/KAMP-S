@@ -28,6 +28,7 @@ const OLAY=[
 ['tb18','Truman Doktrini',1947],['tb18','Marshall Planı',1948],['tb18','Kore Savaşı’nın başlaması',1950],['tb18','Türkiye’nin NATO’ya girmesi',1952],
 ['tb19','Küba Füze Krizi',1962],['tb19','Kıbrıs Barış Harekâtı',1974],['tb19','Berlin Duvarı’nın yıkılması',1989],
 ['tb20','Sovyetler Birliği’nin dağılması',1991],['tb20','Türkiye ile AB arasında Gümrük Birliği’nin yürürlüğe girmesi',1996]];
+window.TARIH_OLAY=OLAY;
 const konOlay=k=>OLAY.filter(x=>x[0]===k);
 const tarihGen={};
 const TK=[...new Set(OLAY.map(x=>x[0]))];
@@ -83,6 +84,7 @@ const ESER=[
 ['Çile','Necip Fazıl Kısakürek','e22','şiir'],['Han Duvarları','Faruk Nafiz Çamlıbel','e22','şiir'],['Garip','Orhan Veli Kanık','e22','şiir'],['Ömrümde Sükût','Cahit Sıtkı Tarancı','e22','şiir'],
 ['Beş Şehir','Ahmet Hamdi Tanpınar','e29','deneme'],['Bizim Akdeniz','Falih Rıfkı Atay','e18','gezi'],['Bir Devrin Romanı','Halide Nusret Zorlutuna','e18','anı'],
 ['Tutunamayanlar','Oğuz Atay','e28','roman'],['Anayurt Oteli','Yusuf Atılgan','e28','roman'],['Hakkâri’de Bir Mevsim','Ferit Edgü','e28','roman']];
+window.EDB_ESER=ESER;
 const edbGen={};
 [...new Set(ESER.map(x=>x[2]))].forEach(k=>{
  edbGen[k+'_yazar']=()=>{const L=ESER.filter(x=>x[2]===k);const x=P(L);const yz=[...new Set(ESER.filter(y=>y[1]!==x[1]&&(y[2]===k||Math.random()<.35)).map(y=>y[1]))];if(yz.length<4)return null;return S(x[1],sec(yz,4),k,1,`“${x[0]}” adlı eser aşağıdaki sanatçılardan hangisine aittir?`,`“${x[0]}” <b>${ILGI(x[1])}</b> ${x[3]} türündeki eseridir.`)};
