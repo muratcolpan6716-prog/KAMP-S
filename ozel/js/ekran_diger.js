@@ -135,12 +135,12 @@ EKRAN.yazililar={baslik:()=>'Yazılılarım',ciz(e){if(!okulModu()){alanDegistir
      <details><summary class="kucuk">📋 Yazılı konuları (${(y.konular||[]).length} seçili)</summary>${kon.map(k=>`<label class="satir kucuk" style="padding:4px 0"><input type="checkbox" data-yk="${k[0]}" ${(y.konular||[]).includes(k[0])?'checked':''}> ${esc(k[1])} ${asamaRozet(k[0])}</label>`).join('')||'<p class="soluk kucuk">Bu ders için konu yok.</p>'}</details>
      <div class="izgara2"><label class="alan yaziliPuan">Aldığım puan<input type="number" inputmode="decimal" min="0" max="100" step="0.5" data-yf="puan" value="${y.puan!=null&&y.puan!==''?esc(String(y.puan)):''}" placeholder="0-100"></label><label class="alan">Not<input type="text" data-yf="not" value="${esc(y.not||'')}" placeholder="Örnek: 2. dönem 1. yazılı"></label></div>
      <div class="satir" style="gap:14px"><button class="link kucuk" data-ycalis="${y.id}">▶️ Konulara çalış</button><button class="link kucuk" data-ysil="${y.id}">🗑️ Sil</button></div></div>`};
-  e.innerHTML=alanSecici()+`<div class="kart kucuk"><b>📝 Yazılı tarihlerin</b><p class="soluk" style="margin:4px 0 0">Yazılı tarihini ve konularını ekle. Haftalık planın yaklaşan yazılıların derslerine daha çok zaman ayırır ve seçtiğin konuları öne alır. Üst çubuktaki sayaç en yakın yazılıyı gösterir.</p></div>
+  e.innerHTML=`<div class="kart kucuk"><b>📝 Yazılı tarihlerin</b><p class="soluk" style="margin:4px 0 0">Yazılı tarihini ve konularını ekle. Haftalık planın yaklaşan yazılıların derslerine daha çok zaman ayırır ve seçtiğin konuları öne alır. Üst çubuktaki sayaç en yakın yazılıyı gösterir.</p></div>
    ${puanOzetHtml(L)}
    <button class="btn tam" id="yEkle">➕ Yazılı ekle</button>
    ${L.length?L.map(kart).join(''):bosKart('📝','Henüz yazılı eklemedin','Okulunun yazılı takvimini buraya gir.')}
    ${L.length?`<button class="btn cizgi tam" id="yPlan">🔄 Planımı yazılılara göre güncelle</button>`:''}`;
-  alanSeciciBagla(e);
+
   $('#yEkle').onclick=()=>{anlik();D.yazililar.unshift({id:'z'+Date.now(),ders:(ds[0]||{}).id||'',tarih:gun(Date.now()+7*864e5),konular:[],not:'',sinif:okulSinif()});kaydet();EKRAN.yazililar.ciz(e);setTimeout(()=>{const k=$('.yaziliKart',e);k&&k.classList.add('vurgu')},30)};
   $$('.yaziliKart',e).forEach(k=>{const y=D.yazililar.find(x=>x.id===k.dataset.y);
     $$('[data-yf]',k).forEach(i=>i.onchange=i.oninput=()=>{const f=i.dataset.yf;if(f==='ders'&&y.ders!==i.value){y.ders=i.value;y.konular=[];kaydet();EKRAN.yazililar.ciz(e);return}if(f==='puan'){if(i.value===''){delete y.puan}else{let v=parseFloat(String(i.value).replace(',','.'));if(isNaN(v))return;v=Math.max(0,Math.min(100,v));y.puan=v}kaydet();if(ev_puanZaman)clearTimeout(ev_puanZaman);ev_puanZaman=setTimeout(()=>{if(mevcut==='yazililar'&&document.activeElement!==i)EKRAN.yazililar.ciz(e)},900);return}y[f]=i.value;kaydet();yksSayac()});

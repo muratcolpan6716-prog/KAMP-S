@@ -83,7 +83,7 @@ function surumTuru(){return window.KAMPUS_TUR||'ogrenci'}
 // Sürüm türüne göre rol: özel sürüm her şeyi açar; öğrenci ve mağaza sürümlerinde öğrenci kuralları geçerlidir. Şifre sorulmaz.
 function surumRolu(){const t=surumTuru();const r=t==='ozel'?'admin':'ogrenci';if(D.rol!==r){rolKur(r);if(r==='ogrenci')D.ogrenciGibi=false}}
 function acilisYonlendir(){surumRolu();if(!D.rol){git('giris');return}if(!kvkkTamam()){git('gizlilik');return}
-  if(D.profil.ilk){git('kurulum');return}if(!kayitTamam()){git('kayitGuncelle');return}planGuncel();git(yoneticiMi()?'odalar':'ana');if(D.yenilikBekle){D.yenilikBekle=0;kaydet();setTimeout(yenilikler,700)}}
+  if(D.profil.ilk){git('kurulum');return}if(!kayitTamam()){git('kayitGuncelle');return}planGuncel();git('odalar');if(D.yenilikBekle){D.yenilikBekle=0;kaydet();setTimeout(yenilikler,700)}}
 
 // ---------- Kayıt formu: ad (isteğe bağlı), il, ilçe, okul, sınıf, alan — hepsi yalnızca telefonda kalır ----------
 function kayitFormu(p){const iller=trSirala(Object.keys(window.ILLER||{}));const ilceler=p.il&&ILLER[p.il]?trSirala(ILLER[p.il]):[];

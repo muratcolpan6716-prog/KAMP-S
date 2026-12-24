@@ -3,7 +3,7 @@
 const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
 const AND=window.Android||null;
 const HARF='ABCDE';
-const SURUM='4.9.0';
+const SURUM='4.9.1';
 const gun=(d=new Date())=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const satir=s=>esc(s).replace(/\n/g,'<br>');
@@ -95,7 +95,7 @@ function temaUygula(){
   set('--bg',t.surface);set('--kart',t['surface-raised']);set('--batik',t['surface-sunken']);set('--yazi',t.ink);set('--soluk',t['ink-muted']);set('--cizgi',t.line);set('--cizgi2',t['line-strong']);
   set('--ana',t.primary);set('--anaYazi',t['on-primary']);set('--ana2',t['primary-soft']);
   set('--iyi',t.success);set('--iyi2',t['success-soft']);set('--kotu',t.danger);set('--kotu2',t['danger-soft']);set('--orta',t['accent-ink']);set('--orta2',t['accent-soft']);
-  set('--golge',t['shadow-card']);set('--on-success',kontrastYazi(t.success));set('--on-danger',kontrastYazi(t.danger));set('--iyiYazi',kontrastYazi(t.success));set('--golge2',t['shadow-pop']);
+  document.body.classList.toggle('odaOkul',okulModu());set('--golge',t['shadow-card']);set('--on-success',kontrastYazi(t.success));set('--on-danger',kontrastYazi(t.danger));set('--iyiYazi',kontrastYazi(t.success));set('--golge2',t['shadow-pop']);
   const bar=D.ayar.bar||t.bar;const barYazi=D.ayar.bar?kontrastYazi(bar):t['on-bar'];set('--bar',bar);set('--barYazi',barYazi);set('--on-bar',barYazi);
   set('--fs',Math.min(25,Math.max(17,D.ayar.fs||17))+'px');document.body.classList.toggle('koyuTema',!!t.koyu);document.body.classList.toggle('yuksekKontrast',D.ayar.tema==='yuksek-kontrast');
   if(AND&&AND.durumCubugu){try{if(document.getElementById('mcGiris'))AND.durumCubugu('#000000',false);else AND.durumCubugu(bar,kontrastYazi(bar)==='#111827')}catch(e){}}
@@ -234,14 +234,14 @@ function geri(){if(!$('#modal').classList.contains('gizli')){modalKapat();return
   if(mevcut==='giris'&&!D.rol){return false}
   if(mevcut==='kurulum'&&D.profil.ilk){return false}
   if(gecmis.length){const [a,arg]=gecmis.pop();git(a,arg,true);return true}
-  if(mevcut==='odalar')return false;if(mevcut!=='ana'){git('ana',null,true);return true}if(yoneticiMi()){git('odalar',null,true);return true}return false}
+  if(mevcut==='odalar')return false;if(mevcut!=='ana'){git('ana',null,true);return true}git('odalar',null,true);return true}
 window.onAndroidBack=()=>geri()?'handled':'exit';
 function ustGuncelle(baslik){const ub=$('#ust');if(ub)ub.classList.toggle('dar',mevcut!=='ana');const b5=$('#alt button:last-child');if(b5){const ok=okulModu();b5.dataset.git=ok?'yazililar':'hedefler';b5.innerHTML=ok?'<i>📝</i><span>Yazılılarım</span>':'<i>🎯</i><span>'+(yoneticiMi()?'YÖK Atlas':'Hedefim')+'</span>'}if(baslik!=null)$('#baslik').textContent=baslik;const p=D.profil;const sb=$('#seviyeRozet');if(sb){const ad=yoneticiMi()?'':p.ad||'';const L=ad.trim().split(/\s+/).filter(Boolean);if(L.length){const soy=L.length>1?L.pop():'';sb.classList.add('adRozet');sb.dataset.harf=((L[0]||soy)[0]+(L.length&&soy?soy[0]:'')).toLocaleUpperCase('tr');sb.setAttribute('aria-label','Profilim ve seviyem');sb.innerHTML=`<span>${esc(L.join(' '))}</span>${soy?`<span>${esc(soy)}</span>`:''}`;sb.title='Seviye '+seviyeBilgi().su+' · Seviyelerim'}else{sb.classList.remove('adRozet');sb.textContent=yoneticiMi()?'Öğretmen':'Seviye '+seviyeBilgi().su;sb.title=yoneticiMi()?'Öğretmen Paneli':'Seviyem'}}$('#imzaKisi').textContent=yoneticiMi()?(p.yonAd||p.ad||''):p.ad?(p.ad+(p.sinif?' · '+(p.sinif==='Mezun'?'Mezun':p.sinif+'. sınıf'):'')):'';yksSayac()}
 
 // ---------- Çekmece menüsü ----------
 function cekmeceAc(){const a=$('#cekmece aside');const b=seviyeBilgi();const s=SEVIYELER[b.su-1];
   a.innerHTML=`<div class="seviye" style="padding:6px 8px 14px"><div class="lv" style="background:${s.ana};color:${kontrastYazi(s.ana)}">${s.ikon}</div><div class="ckKimlik"><b>${esc(((yoneticiMi()&&D.profil.yonAd)||D.profil.ad||'').trim()||'Adını Bilgilerim’den yaz')}</b><div class="soluk kucuk">${yoneticiMi()?'Öğretmen':`Seviye ${s.no} · ${s.ad} ${yildizHtml(b.yildiz)}`}</div></div></div>`+
-  (D.rol==='admin'&&D.ogrenciGibi?[['_goz','🛡️','Öğretmen görünümüne dön']]:[]).concat(yoneticiMi()?[['kocluk','👥','Koçluk Sistemi'],['odalar','🚪','Odalar (YKS / Okul)']]:[]).concat(window.simgeEkle?[['_simge','📲','Ekrana Simge Ekle']]:[]).concat([['yarisma','🏆','Genel Kültür Yarışması'],['favoriler','⭐','Favori Bilgilerim'],['gelisim','📈','Gelişimim'],['denemeler','📝','Deneme Netlerim'],['yontemler','🧠','Öğrenme Yöntemleri'],['notlar','🗒️','Notlarım'],['birlikte','💡','Öneriler'],['musait','🕒','Çalışma Saatlerim'],['profil','👤','Bilgilerim'],['yedek','💾','Yedekleme']]).concat(yoneticiMi()?[['yonetim','🎓','Öğretmen Paneli']]:[]).concat([['ayarlar','⚙️','Ayarlar'],['kvkkBelge','🔒','Gizlilik ve KVKK'],['hakkinda','ℹ️','Hakkında']]).map(x=>`<button data-c="${x[0]}"><i>${x[1]}</i>${x[2]}</button>`).join('');
+  (D.rol==='admin'&&D.ogrenciGibi?[['_goz','🛡️','Öğretmen görünümüne dön']]:[]).concat((yoneticiMi()?[['kocluk','👥','Koçluk Sistemi']]:[]).concat([['odalar','🚪','Odalar (YKS / Okul)']])).concat(window.simgeEkle?[['_simge','📲','Ekrana Simge Ekle']]:[]).concat([['yarisma','🏆','Genel Kültür Yarışması'],['favoriler','⭐','Favori Bilgilerim'],['gelisim','📈','Gelişimim'],['denemeler','📝','Deneme Netlerim'],['yontemler','🧠','Öğrenme Yöntemleri'],['notlar','🗒️','Notlarım'],['birlikte','💡','Öneriler'],['musait','🕒','Çalışma Saatlerim'],['profil','👤','Bilgilerim'],['yedek','💾','Yedekleme']]).concat(yoneticiMi()?[['yonetim','🎓','Öğretmen Paneli']]:[]).concat([['ayarlar','⚙️','Ayarlar'],['kvkkBelge','🔒','Gizlilik ve KVKK'],['hakkinda','ℹ️','Hakkında']]).map(x=>`<button data-c="${x[0]}"><i>${x[1]}</i>${x[2]}</button>`).join('');
   $('#cekmece').classList.remove('gizli');$$('button',a).forEach(b=>b.onclick=()=>{$('#cekmece').classList.add('gizli');if(b.dataset.c==='_goz'){ogrenciGozu(false);return}if(b.dataset.c==='_simge'){simgeEkle();return}git(b.dataset.c)})}
 
 // ---------- Dışa aktarma ----------
@@ -291,5 +291,5 @@ function cekYenileKur(){const ek=$('#ekran');const g=document.createElement('div
 function sayfaYenile(){planGuncel();temaUygula();git(mevcut,window._ekranArg,true);rozetGuncelle&&rozetGuncelle();toast('Sayfa yenilendi')}
 function widgetGuncelle(){if(AND&&AND.geriSayimAyarla){let t=sinavTarihi('TYT')||YKS_TARIH;if(t.length===16)t+=':00';try{AND.geriSayimAyarla('YKS (TYT)',t)}catch(e){}}}
 function yenilikler(){modal(`<h2>✨ KAMPÜS · Sürüm ${SURUM}</h2><p><b>Tüm kişisel kayıtların korundu.</b> (${D.denemeler.length} deneme · ${D.notlar.length} not · ${D.oneri.length} öneri)</p>
-  <ul class="kucuk" style="padding-left:18px;line-height:1.6">${surumTuru()==='ozel'?ogYenilikler():''}<li><b>Hedef bölüm yenilendi:</b> şehir, üniversite ve bölümü listeden seç; son 3 yılın taban puanı ve başarı sırası kendiliğinden gelsin. Birden çok bölüm ekleyip karşılaştırabilirsin.</li><li><b>Dersler:</b> kutular yan yana üçlü dizildi.</li></ul><button class="btn tam" onclick="modalKapat()">Başlayalım</button>`)}
+  <ul class="kucuk" style="padding-left:18px;line-height:1.6">${surumTuru()==='ozel'?ogYenilikler():'<li><b>İki oda:</b> girişte YKS Hazırlık ya da Okul Yazılıları odasını seçersin. Odanı ana sayfadaki renkli karttan ya da menüden değiştirebilirsin; her odanın ilerlemesi ayrı durur.</li>'}<li><b>Hedef bölüm yenilendi:</b> şehir, üniversite ve bölümü listeden seç; son 3 yılın taban puanı ve başarı sırası kendiliğinden gelsin. Birden çok bölüm ekleyip karşılaştırabilirsin.</li><li><b>Dersler:</b> kutular yan yana üçlü dizildi.</li></ul><button class="btn tam" onclick="modalKapat()">Başlayalım</button>`)}
 document.addEventListener('DOMContentLoaded',()=>setTimeout(basla,0));

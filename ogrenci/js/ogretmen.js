@@ -1,8 +1,6 @@
-// ===== KAMPÜS Öğretmen — kurulum, iki oda, 20 tema, gizlilik metni ekleri (yalnız öğretmen sürümünde çalışır) =====
+// ===== KAMPÜS Öğretmen — kurulum, 20 tema, gizlilik metni ekleri (yalnız öğretmen sürümünde çalışır) =====
 'use strict';
 const OG=surumTuru()==='ozel';
-function ogAd(){return (D.profil.yonAd||D.profil.ad||'').trim()}
-function odaHero(b){const o=okulModu();const ad=ogAd().split(' ')[0];return `<div class="odaHero" id="heroKart" role="button" tabindex="0"><i>${o?'🏫':'🎓'}</i><div class="orta"><small>Merhaba${ad?' '+esc(ad):''}</small><b>${o?'OKUL YAZILILARI':'YKS HAZIRLIK'}</b><small>${o?okulSinif()+'. sınıf':'TYT - AYT - YDT'} · ${b.T} konu</small></div><span>🚪 Oda değiştir</span></div>`}
 function ogYenilikler(){return `<li><b>Öğretmen sürümü:</b> uygulama artık “Öğretmen” adıyla açılır; kurulumda sınıf, alan, puan türü ve çalışma saati sorulmaz.</li><li><b>İki oda:</b> girişte YKS Hazırlık ya da Okul Yazılıları odasını seçersin.</li><li><b>Koçluk Sistemi (sol menü):</b> öğrenci bilgileri, denemeler, yazılılar, görevler, görüşmeler, çalışma ve konu takibi, hedef bölüm, ayrıntılı rapor.</li><li><b>20 tema rengi</b> yuvarlak düğmelerle seçilir.</li>`}
 
 if(OG){
@@ -31,13 +29,6 @@ EKRAN.kurulum.ciz=function(e){if(!OG)return ogKurulumEski.call(this,e);const p=D
   $('#kIleri').onclick=()=>{if(!a){p.adim=1;kaydet();EKRAN.kurulum.ciz(e);$('#ekran').scrollTop=0;return}
     p.ilk=false;p.adim=0;p.unvan='Öğretmen';D.plan=null;planGuncel(true);kaydet(true);ustGuncelle();widgetGuncelle();gecmis=[];git('odalar',null,true);if(D.goc)setTimeout(yenilikler,900)}};
 
-// ---------- İki oda ----------
-EKRAN.odalar={tamEkran:1,ustYok:1,baslik:()=>'KAMPÜS',ciz(e){if(!yoneticiMi()){git('ana',null,true);return}
-  e.innerHTML=`<div class="odalar"><header><b>KAMPÜS</b><small>${ogAd()?'Hoş geldin, '+esc(ogAd()):'Öğretmen'}</small></header>
-   <button class="oda yks" data-oda="yks"><i>🎓</i><b>YKS HAZIRLIK</b><span>TYT - AYT - YDT</span></button>
-   <button class="oda okul" data-oda="okul"><i>🏫</i><b>OKUL YAZILILARI</b><span>9 - 10 - 11 - 12. sınıf</span></button></div>`;
-  $$('[data-oda]',e).forEach(b=>b.onclick=()=>{titret(20);const o=b.dataset.oda;gecmis=[];if((o==='okul')!==okulModu())alanDegistir(o);else git('ana',null,true)})}};
-
 // ---------- Çıktılar: imza alanında öğretmen, varsa öğrenci ----------
 const ogImzaEski=imzaAlani;
 imzaAlani=function(){if(!yoneticiMi())return ogImzaEski();const o=window._kcImza;
@@ -63,7 +54,7 @@ acilisYonlendir=function(){if(D.kvkk&&D.ogOnay&&!D.kvkk.og){D.kvkk.og=D.ogOnay;k
 // ---------- Okunurluk: çubuk rengi temayla çakışırsa seçili sekme ve kayıt yazısı çubuğun yazı rengini alır ----------
 const ogTemaEski=temaUygula;
 temaUygula=function(){ogTemaEski();const r=document.documentElement.style,t=aktifTema(),bar=D.ayar.bar||t.bar;const L=h=>{const c=String(h).replace('#','');const f=i=>{const v=parseInt(c.substr(i,2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(0)+.7152*f(2)+.0722*f(4)};const k=(a,b)=>{const x=L(a),y=L(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
-  const y=D.ayar.bar?kontrastYazi(bar):t['on-bar'];r.setProperty('--bar-aktif',k(t.primary,bar)>=4.5?t.primary:y);r.setProperty('--bar-soluk',k(t['ink-muted'],bar)>=4.5?t['ink-muted']:y);document.body.classList.toggle('ogretmen',yoneticiMi());document.body.classList.toggle('odaOkul',yoneticiMi()&&okulModu())};
+  const y=D.ayar.bar?kontrastYazi(bar):t['on-bar'];r.setProperty('--bar-aktif',k(t.primary,bar)>=4.5?t.primary:y);r.setProperty('--bar-soluk',k(t['ink-muted'],bar)>=4.5?t['ink-muted']:y);document.body.classList.toggle('ogretmen',yoneticiMi())};
 
 // ---------- Ayarlar: 20 tema, orta boy yuvarlak düğmeler ----------
 const ogAyarEski=EKRAN.ayarlar.ciz;
