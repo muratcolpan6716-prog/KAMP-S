@@ -54,7 +54,7 @@ EKRAN.oturum={tamEkran:1,baslik:()=>D.oturum?OTURUM_AD[D.oturum.tur]:'Etkinlik',
     ${cevapli?`<div class="cozum ${c.ok?'iyi':'kotu'}">${c.ok?'✅ Doğru!':`❌ Doğru cevap: <b>${HARF[o.a]}) ${o.o[o.a]}</b>`}${o.c?'<br>'+o.c:''}${ilgiliBilgi(o)}${sikAciklama(o,c)}</div>${!c.ok&&konuOzeti(o.k||O.konu)?'<button class="btn cizgi tam" id="ozetGor" style="margin-top:8px">📖 Bu konunun özetine bak</button>':''}<button class="link kucuk" id="hataBildir">Bu soruda hata mı var? Bildir</button>`:''}`}
   const geriBtn=O.i>0?`<button class="btn cizgi" id="geri">‹ Önceki</button>`:'';
   const nav=ileriYazi===null?'':(geriBtn||cevapli)?`<div class="${geriBtn&&cevapli?'izgara2':''}" style="margin-top:12px">${geriBtn}${cevapli?`<button class="btn${geriBtn?'':' tam'}" id="ileri">${ileriYazi}</button>`:''}</div>`:'';
-  e.innerHTML=`<div class="oturum">${ust}${ic}${nav}</div>`;
+  e.innerHTML=`<div class="oturum">${ust}${ic}${nav}${o.t==='mc'||o.t==='dy'?`<p class="klavyeIpucu kucuk soluk">Klavye: ${o.t==='dy'?'<b>D</b> doğru, <b>Y</b> yanlış':'<b>A–E</b> ile seç'}, <b>Enter</b> ile ilerle</p>`:''}</div>`;
   $('#geri')&&($('#geri').onclick=()=>{if(O.i>0){O.i--;kaydet(true);EKRAN.oturum.ciz(e);$('#ekran').scrollTop=0}});
   $('#cik').onclick=oturumCikis;$('#ozetGor')&&($('#ozetGor').onclick=()=>ozetPenceresi(o.k||O.konu));favBagla(e,O);
   const kaydetCevap=v=>{O.cevap[O.i]=v;kaydet(true);if(v===true||(v&&v.ok)){ses('dogru');titret(15)}else{ses('yanlis');titret(60)}EKRAN.oturum.ciz(e)};
@@ -137,3 +137,16 @@ EKRAN.yanlis={baslik:()=>'Yanlışlarım',ciz(e,a){a=a||{};const sek=a.s||'acik'
   $$('[data-og]',e).forEach(b=>b.onclick=()=>{anlik();const w=D.yanlis.find(x=>x.id===b.dataset.og);if(w){w.ogrenildi=true;w.ogrenmeT=Date.now()}kaydet();yen();toast('Öğrenildi olarak işaretlendi.',()=>{geriAl()})});
   $$('[data-geri]',e).forEach(b=>b.onclick=()=>{anlik();const w=D.yanlis.find(x=>x.id===b.dataset.geri);if(w){w.ogrenildi=false;w.kutu=0;w.vade=Date.now()}kaydet();yen();toast('Öğrenileceklere alındı.',()=>{geriAl()})});
   $$('[data-sil]',e).forEach(b=>b.onclick=()=>{anlik();const i=D.yanlis.findIndex(x=>x.id===b.dataset.sil);const w=D.yanlis.splice(i,1)[0];kaydet();yen();toast('Silindi.',()=>{D.yanlis.splice(i,0,w);kaydet();yen()})})}};
+
+// ---------- Klavye ile çalışma (bilgisayar, tablet klavyesi): A–E / 1–5 şık, D / Y doğru-yanlış, Boşluk kart, Enter ilerle ----------
+document.addEventListener('keydown',ev=>{
+  if(ev.ctrlKey||ev.altKey||ev.metaKey||ev.repeat||!D||!D.oturum||mevcut!=='oturum')return;
+  if(!$('#modal').classList.contains('gizli')||!$('#cekmece').classList.contains('gizli')||/^(INPUT|TEXTAREA|SELECT)$/.test((ev.target||{}).tagName||''))return;
+  const t=ev.key.toLocaleLowerCase('tr');const bas=x=>{const b=$(x);if(!b||b.disabled)return false;ev.preventDefault();b.click();return true};
+  const n='abcde'.indexOf(t)>=0&&t.length===1?'abcde'.indexOf(t):/^[1-5]$/.test(t)?+t-1:-1;
+  if(n>=0&&$('.secenek[data-s="'+n+'"]')){bas('.secenek[data-s="'+n+'"]');return}
+  if(t==='d'&&bas('[data-dy="1"]'))return;if(t==='y'&&bas('[data-dy="0"]'))return;
+  if(t===' '&&$('#kart')){bas('#kart');return}
+  if((t==='enter'||t==='arrowright')&&!(t==='enter'&&/^(BUTTON|A|SUMMARY)$/.test((ev.target||{}).tagName||'')&&ev.target!==document.body)){bas('#ileri')||bas('#kSonraki')||bas('#surKontrol');return}
+  if(t==='arrowleft')bas('#geri');
+});

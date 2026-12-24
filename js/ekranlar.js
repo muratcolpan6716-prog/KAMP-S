@@ -74,10 +74,10 @@ EKRAN.ana={baslik:()=>'KAMPÜS',ciz(e){planGuncel();const b=seviyeBilgi();const 
    ${simdiKarti(bugun)}
    <div class="bolumBaslik satir arada"><span>📅 Bugünkü planın · ${GUNLER[bugunIdx()]}</span><button class="link kucuk" onclick="git('plan')">Haftalık plan ›</button></div>
    <div id="bugunListe" class="${bugun.length?'planIzgara':''}">${bugun.length?bugun.map(x=>blokKare(x)).join(''):`<div class="kart soluk kucuk">Bugün için çalışma saati girmedin. ${'<button class="link" onclick="git(\'musait\')">Çalışma saatlerimi düzenle</button>'}</div>`}</div>
-   <div class="kart kucuk satir arada"><span>Bu haftanın ilerlemesi</span><b>%${po.y} · ${po.ok}/${po.t}</b></div><div class="ilerleme"><i style="width:${po.y}%"></i></div>
+   <div class="kart kucuk"><div class="satir arada"><span>Bu haftanın ilerlemesi</span><b>%${po.y} · ${po.ok}/${po.t}</b></div><div class="ilerleme" style="margin:8px 0 0"><i style="width:${po.y}%"></i></div></div>
    ${okulModu()?yaziliOzetKart():hd?`<div class="kart hedefMini" onclick="git('hedefler')"><b>🎯 ${esc([hedef.uni,hedef.bolum].filter(x=>x&&String(x).trim()).join(' · ')||'Hedef bölümünü yaz')}</b><p class="kucuk">${hd.m[0]}</p></div>`:`<div class="kart aksiyon" onclick="git('hedefler')"><span class="em">🎯</span><div><b>Hedefini belirle</b><small class="soluk">YÖK Atlas’tan istediğin bölümün son 5 yılını kaydet, netlerine göre dönüt al.</small></div></div>`}
    ${oneri?`<div class="kart kucuk">💡 ${oneri}</div>`:''}
-   <div class="izgara2"><button class="btn ikincil" onclick="git('dersler')">📚 Derslerim</button><button class="btn ikincil" onclick="yanlisOturumu()">🔁 Yanlış tekrarı</button></div>
+   <div class="izgara2" style="margin:12px 0"><button class="btn ikincil" onclick="git('dersler')">📚 Derslerim</button><button class="btn ikincil" onclick="yanlisOturumu()">🔁 Yanlış tekrarı</button></div>
    <div class="kart aksiyon" onclick="git('yarisma')"><span class="em">🏆</span><div><b>Genel Kültür Yarışması</b><small class="soluk">25 soru, 3 joker. ${D.yarisma&&D.yarisma.enIyi?'En iyi skorun: '+tamsay(D.yarisma.enIyi)+' TL Oyun Parası':'Bilgini sına, eğlen.'}</small></div></div>`;
   blokBagla($('#bugunListe'),()=>EKRAN.ana.ciz(e));alanSeciciBagla(e);$('#simdiYap').onclick=()=>simdiIs(bugun).yap();$$('[data-simdi]',e).forEach(b=>b.onclick=()=>simdiIs(bugun).diger[+b.dataset.simdi].yap());$('#heroKart').onclick=()=>git('gelisim',{sek:'seviye'})}};
 

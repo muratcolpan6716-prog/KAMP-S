@@ -10,7 +10,7 @@ EKRAN.hedefler={baslik:()=>'Hedeflerim',ciz(e){const L=D.hedefler;
      ${tabanCubuk(h)}${r.t?`<div class="satir arada kucuk"><span>Tahmini yerleştirme puanın</span><b>${tamsay(r.t.yer)}</b></div>`:''}${r.m.map(m=>`<p class="kucuk">${m}</p>`).join('')}
      <div class="satir" style="gap:14px"><button class="link kucuk" data-duz="${h.id}">✏️ Düzenle</button><a class="link kucuk" href="${yokLink(h)}" target="_blank" rel="noopener noreferrer">🔗 YÖK Atlas’ta aç</a><button class="link kucuk" data-sil="${h.id}">🗑️ Sil</button></div></div>`}).join('')}
    <button class="btn tam" id="hEkle">➕ Hedef bölüm ekle</button>
-   <a class="btn cizgi tam" style="margin-top:8px;display:block;text-align:center" href="https://yokatlas.yok.gov.tr/" target="_blank" rel="noopener noreferrer">🔗 YÖK Atlas’ı aç</a>
+   <a class="btn cizgi tam" style="margin-top:8px;display:flex;text-align:center" href="https://yokatlas.yok.gov.tr/" target="_blank" rel="noopener noreferrer">🔗 YÖK Atlas’ı aç</a>
    <p class="soluk kucuk">Tahmini puan; son girdiğin TYT ve AYT/YDT netlerine, yaygın kullanılan yaklaşık katsayılara ve diploma notuna göre hesaplanır. Gerçek puan ÖSYM’nin standart sapma hesabına bağlıdır; bu nedenle sonuç yol gösterici bir tahmindir.</p>`;
   $('#hEkle').onclick=()=>{anlik();const yil=new Date().getFullYear();const h={id:'h'+Date.now(),uni:'',bolum:'',pt:puanTuru()==='TYT'?'TYT':puanTuru(),kod:'',yillar:[1,2,3,4,5].map(i=>({yil:yil-i,taban:'',sira:'',kontenjan:''})).reverse(),tarih:Date.now()};D.hedefler.unshift(h);kaydet();git('hedef',{id:h.id})};
   $$('[data-duz]',e).forEach(b=>b.onclick=ev=>{ev.stopPropagation();git('hedef',{id:b.dataset.duz})});
