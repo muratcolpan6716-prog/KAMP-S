@@ -3,7 +3,7 @@
 const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
 const AND=window.Android||null;
 const HARF='ABCDE';
-const SURUM='4.8.0';
+const SURUM='4.9.0';
 const gun=(d=new Date())=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const satir=s=>esc(s).replace(/\n/g,'<br>');
@@ -31,7 +31,7 @@ const ESIK=70;
 function puanTuru(){return D.profil.puanTuru||'SAY'}
 function okulSinif(){const s=D.profil.okulSinif||D.profil.sinif;return s==='Mezun'?12:(+s||9)}
 function okulModu(){return D.alan==='okul'}
-function kapsamda(k){const K=KONU[k];if(!K)return false;if(okulModu())return K.sinif===okulSinif()&&K.ders!=='ydl';if(K.kapsam==='T')return true;return K.kapsam.split(' ').includes(puanTuru())}
+function kapsamda(k){const K=KONU[k];if(!K)return false;if(okulModu())return K.sinif===okulSinif()&&K.ders!=='ydl';if(K.kapsam==='T'||yoneticiMi())return true;return K.kapsam.split(' ').includes(puanTuru())}
 function kapsamKonular(){return Object.keys(KONU).filter(kapsamda)}
 function kapsamDersler(){return DERSLER.filter(d=>d.konular.some(k=>kapsamda(k[0])))}
 
@@ -83,7 +83,7 @@ const TEMA_ESKI={gunduz:'okul-mavisi',gece:'koyu'};
 function seviyeBilgi(){const L=kapsamKonular();const T=L.length;const C=L.filter(k=>(D.konu[k]||{}).asama==='tamam').length;
   const gerek=n=>Math.ceil(n*T/15);let tam=0;if(T)for(let n=1;n<=15;n++){if(C>=gerek(n))tam=n;else break}
   const su=Math.min(15,tam+1);return {T,C,tam,su,yildiz:tam>=15?5:Math.floor(tam/3),sonraki:tam<15?gerek(tam+1):T,onceki:tam?gerek(tam):0}}
-function acikTemalar(){const diger=Object.values(D.alanVeri||{}).filter(Boolean).map(v=>v.enYuksekSeviye||1);const ust=(typeof yoneticiMi==='function'&&yoneticiMi())?15:Math.max(D.enYuksekSeviye||1,seviyeBilgi().su,...diger);return Object.keys(TEMALAR).filter(t=>!TEMALAR[t].sv||TEMALAR[t].sv<=ust)}
+function acikTemalar(){const diger=Object.values(D.alanVeri||{}).filter(Boolean).map(v=>v.enYuksekSeviye||1);const ust=(typeof yoneticiMi==='function'&&yoneticiMi())?15:Math.max(D.enYuksekSeviye||1,seviyeBilgi().su,...diger);return Object.keys(TEMALAR).filter(t=>(!TEMALAR[t].ek||yoneticiMi())&&(!TEMALAR[t].sv||TEMALAR[t].sv<=ust))}
 const BAR_RENK=[['','Temanın çubuk rengi','#e6e8eb'],['#e6e8eb','Açık gri (varsayılan)'],['#ffffff','Beyaz'],['#dbeafe','Açık mavi'],['#dcfce7','Açık yeşil'],['#fef3c7','Açık sarı'],['#fce7f3','Açık pembe'],['#ede9fe','Açık mor'],['#1e3a8a','Lacivert'],['#14532d','Koyu yeşil'],['#1f2937','Antrasit'],['#000000','Siyah']];
 function kontrastYazi(hex){const L=h=>{const c=String(h).replace('#','');const f=i=>{let v=parseInt(c.substr(i,2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(0)+.7152*f(2)+.0722*f(4)};const l=L(hex),k=(a,b)=>(Math.max(a,b)+.05)/(Math.min(a,b)+.05);return k(l,L('#111827'))>=k(l,1)?'#111827':'#ffffff'}
 function aktifTema(){let t=D.ayar.tema;if(!TEMALAR[t]){t=TEMA_ESKI[t]||'okul-mavisi';D.ayar.tema=t}return (acikTemalar().includes(t)&&TEMALAR[t])||TEMALAR['okul-mavisi']}
@@ -212,7 +212,7 @@ function yildizHtml(n,buyuk){let s='';for(let i=0;i<5;i++)s+=`<span class="yz${i
 // ---------- Seviye atlama kontrolü ----------
 function seviyeKontrol(){const b=seviyeBilgi();const once=D.enYuksekSeviye||1;const yOnce=D.yildizGor||0;
   if(b.su>once){D.enYuksekSeviye=b.su;const s=SEVIYELER[b.su-1];
-    if(D.ayar.otoTema&&b.su>=2){const yeni=Object.keys(TEMALAR).find(k=>TEMALAR[k].sv===b.su);if(yeni)D.ayar.tema=yeni}temaUygula();kaydet(true);
+    if(D.ayar.otoTema&&!yoneticiMi()&&b.su>=2){const yeni=Object.keys(TEMALAR).find(k=>TEMALAR[k].sv===b.su);if(yeni)D.ayar.tema=yeni}temaUygula();kaydet(true);
     setTimeout(()=>{konfeti(240);ses('kutlama');titret(90);
       modal(`<div class="kutlamaKutu" style="--c:${s.ana}"><div class="kIkon">${s.ikon}</div><h2>Seviye ${s.no}: ${s.ad}</h2><p>${esc(seviyeMesaj(b.su,b.tam))}</p>${b.su>=2?`<p class="soluk kucuk">Yeni tema açıldı: <b>${s.ikon} ${s.ad}</b>${D.ayar.otoTema?' (uygulandı)':''}</p>`:''}</div><button class="btn tam" id="kTamam">Harika!</button>`,()=>{git(mevcut,window._ekranArg,true);yildizKontrol()});$('#kTamam').onclick=modalKapat},500);
     return true}
@@ -234,14 +234,14 @@ function geri(){if(!$('#modal').classList.contains('gizli')){modalKapat();return
   if(mevcut==='giris'&&!D.rol){return false}
   if(mevcut==='kurulum'&&D.profil.ilk){return false}
   if(gecmis.length){const [a,arg]=gecmis.pop();git(a,arg,true);return true}
-  if(mevcut!=='ana'){git('ana',null,true);return true}return false}
+  if(mevcut==='odalar')return false;if(mevcut!=='ana'){git('ana',null,true);return true}if(yoneticiMi()){git('odalar',null,true);return true}return false}
 window.onAndroidBack=()=>geri()?'handled':'exit';
-function ustGuncelle(baslik){const ub=$('#ust');if(ub)ub.classList.toggle('dar',mevcut!=='ana');const b5=$('#alt button:last-child');if(b5){const ok=okulModu();b5.dataset.git=ok?'yazililar':'hedefler';b5.innerHTML=ok?'<i>📝</i><span>Yazılılarım</span>':'<i>🎯</i><span>Hedefim</span>'}if(baslik!=null)$('#baslik').textContent=baslik;const p=D.profil;const sb=$('#seviyeRozet');if(sb){const ad=(yoneticiMi()?(p.yonAd||p.ad):p.ad)||'';const L=ad.trim().split(/\s+/).filter(Boolean);if(L.length){const soy=L.length>1?L.pop():'';sb.classList.add('adRozet');sb.dataset.harf=((L[0]||soy)[0]+(L.length&&soy?soy[0]:'')).toLocaleUpperCase('tr');sb.setAttribute('aria-label','Profilim ve seviyem');sb.innerHTML=`<span>${esc(L.join(' '))}</span>${soy?`<span>${esc(soy)}</span>`:''}`;sb.title=yoneticiMi()?'Yönetici':'Seviye '+seviyeBilgi().su+' · Seviyelerim'}else{sb.classList.remove('adRozet');sb.textContent=yoneticiMi()?'Yönetici':'Seviye '+seviyeBilgi().su;sb.title='Seviyem'}}$('#imzaKisi').textContent=p.ad?(p.ad+(p.sinif?' · '+(p.sinif==='Mezun'?'Mezun':p.sinif+'. sınıf'):'')):'';yksSayac()}
+function ustGuncelle(baslik){const ub=$('#ust');if(ub)ub.classList.toggle('dar',mevcut!=='ana');const b5=$('#alt button:last-child');if(b5){const ok=okulModu();b5.dataset.git=ok?'yazililar':'hedefler';b5.innerHTML=ok?'<i>📝</i><span>Yazılılarım</span>':'<i>🎯</i><span>'+(yoneticiMi()?'YÖK Atlas':'Hedefim')+'</span>'}if(baslik!=null)$('#baslik').textContent=baslik;const p=D.profil;const sb=$('#seviyeRozet');if(sb){const ad=yoneticiMi()?'':p.ad||'';const L=ad.trim().split(/\s+/).filter(Boolean);if(L.length){const soy=L.length>1?L.pop():'';sb.classList.add('adRozet');sb.dataset.harf=((L[0]||soy)[0]+(L.length&&soy?soy[0]:'')).toLocaleUpperCase('tr');sb.setAttribute('aria-label','Profilim ve seviyem');sb.innerHTML=`<span>${esc(L.join(' '))}</span>${soy?`<span>${esc(soy)}</span>`:''}`;sb.title='Seviye '+seviyeBilgi().su+' · Seviyelerim'}else{sb.classList.remove('adRozet');sb.textContent=yoneticiMi()?'Öğretmen':'Seviye '+seviyeBilgi().su;sb.title=yoneticiMi()?'Öğretmen Paneli':'Seviyem'}}$('#imzaKisi').textContent=yoneticiMi()?(p.yonAd||p.ad||''):p.ad?(p.ad+(p.sinif?' · '+(p.sinif==='Mezun'?'Mezun':p.sinif+'. sınıf'):'')):'';yksSayac()}
 
 // ---------- Çekmece menüsü ----------
 function cekmeceAc(){const a=$('#cekmece aside');const b=seviyeBilgi();const s=SEVIYELER[b.su-1];
-  a.innerHTML=`<div class="seviye" style="padding:6px 8px 14px"><div class="lv" style="background:${s.ana};color:${kontrastYazi(s.ana)}">${s.ikon}</div><div class="ckKimlik"><b>${esc((D.profil.ad||'').trim()||'Adını Bilgilerim’den yaz')}</b><div class="soluk kucuk">Seviye ${s.no} · ${s.ad} ${yildizHtml(b.yildiz)}</div></div></div>`+
-  (D.rol==='admin'&&D.ogrenciGibi?[['_goz','🛡️','Yönetici görünümüne dön']]:[]).concat(window.simgeEkle?[['_simge','📲','Ekrana Simge Ekle']]:[]).concat([['yarisma','🏆','Genel Kültür Yarışması'],['favoriler','⭐','Favori Bilgilerim'],['gelisim','📈','Gelişimim'],['denemeler','📝','Deneme Netlerim'],['yontemler','🧠','Öğrenme Yöntemleri'],['notlar','🗒️','Notlarım'],['birlikte','💡','Öneriler'],['musait','🕒','Çalışma Saatlerim'],['profil','👤','Bilgilerim'],['yedek','💾','Yedekleme']]).concat(yoneticiMi()?[['yonetim','🛡️','Yönetim Paneli']]:[]).concat([['ayarlar','⚙️','Ayarlar'],['kvkkBelge','🔒','Gizlilik ve KVKK'],['hakkinda','ℹ️','Hakkında']]).map(x=>`<button data-c="${x[0]}"><i>${x[1]}</i>${x[2]}</button>`).join('');
+  a.innerHTML=`<div class="seviye" style="padding:6px 8px 14px"><div class="lv" style="background:${s.ana};color:${kontrastYazi(s.ana)}">${s.ikon}</div><div class="ckKimlik"><b>${esc(((yoneticiMi()&&D.profil.yonAd)||D.profil.ad||'').trim()||'Adını Bilgilerim’den yaz')}</b><div class="soluk kucuk">${yoneticiMi()?'Öğretmen':`Seviye ${s.no} · ${s.ad} ${yildizHtml(b.yildiz)}`}</div></div></div>`+
+  (D.rol==='admin'&&D.ogrenciGibi?[['_goz','🛡️','Öğretmen görünümüne dön']]:[]).concat(yoneticiMi()?[['kocluk','👥','Koçluk Sistemi'],['odalar','🚪','Odalar (YKS / Okul)']]:[]).concat(window.simgeEkle?[['_simge','📲','Ekrana Simge Ekle']]:[]).concat([['yarisma','🏆','Genel Kültür Yarışması'],['favoriler','⭐','Favori Bilgilerim'],['gelisim','📈','Gelişimim'],['denemeler','📝','Deneme Netlerim'],['yontemler','🧠','Öğrenme Yöntemleri'],['notlar','🗒️','Notlarım'],['birlikte','💡','Öneriler'],['musait','🕒','Çalışma Saatlerim'],['profil','👤','Bilgilerim'],['yedek','💾','Yedekleme']]).concat(yoneticiMi()?[['yonetim','🎓','Öğretmen Paneli']]:[]).concat([['ayarlar','⚙️','Ayarlar'],['kvkkBelge','🔒','Gizlilik ve KVKK'],['hakkinda','ℹ️','Hakkında']]).map(x=>`<button data-c="${x[0]}"><i>${x[1]}</i>${x[2]}</button>`).join('');
   $('#cekmece').classList.remove('gizli');$$('button',a).forEach(b=>b.onclick=()=>{$('#cekmece').classList.add('gizli');if(b.dataset.c==='_goz'){ogrenciGozu(false);return}if(b.dataset.c==='_simge'){simgeEkle();return}git(b.dataset.c)})}
 
 // ---------- Dışa aktarma ----------
@@ -271,7 +271,7 @@ function dosyaIndir(ad,metin,mime){if(AND&&AND.dosyaKaydet)return AND.dosyaKayde
 // ---------- Başlangıç ----------
 function basla(){yukle();temaUygula();
   $$('#alt button').forEach(b=>b.onclick=()=>{titret(15);gecmis=[];git(b.dataset.git)});
-  $('#menuBtn').onclick=()=>{if($('#menuBtn').classList.contains('geriBtn'))geri();else cekmeceAc()};$('#sayac').onclick=sayacModal;$('#seviyeRozet').onclick=()=>git('gelisim',{sek:'seviye'});
+  $('#menuBtn').onclick=()=>{if($('#menuBtn').classList.contains('geriBtn'))geri();else cekmeceAc()};$('#sayac').onclick=sayacModal;$('#seviyeRozet').onclick=()=>yoneticiMi()?git('yonetim'):git('gelisim',{sek:'seviye'});
   $('#cekmece .perde').onclick=()=>$('#cekmece').classList.add('gizli');
   ustGuncelle();setInterval(yksSayac,60000);
   // 2.5.0: uygulama tamamen çevrim dışı. Eski sürümlerden kalan mesaj, rapor ve öğrenci kayıtları telefondan silinir.
@@ -282,7 +282,7 @@ function basla(){yukle();temaUygula();
   widgetGuncelle();cekYenileKur();
 }
 // ---------- Aşağı çekince yenile ----------
-const YENILEME_YOK=['oturum','kurulum','giris','gizlilik','yarismaOyun','engel'];
+const YENILEME_YOK=['odalar','oturum','kurulum','giris','gizlilik','yarismaOyun','engel'];
 function cekYenileKur(){const ek=$('#ekran');const g=document.createElement('div');g.id='cekYenile';g.innerHTML='<span>↻</span>';document.body.appendChild(g);
   let y0=null,dy=0,acik=false;
   ek.addEventListener('touchstart',ev=>{if(ek.scrollTop>0||YENILEME_YOK.includes(mevcut)||!$('#modal').classList.contains('gizli')){y0=null;return}y0=ev.touches[0].clientY;dy=0;acik=false},{passive:true});
@@ -291,5 +291,5 @@ function cekYenileKur(){const ek=$('#ekran');const g=document.createElement('div
 function sayfaYenile(){planGuncel();temaUygula();git(mevcut,window._ekranArg,true);rozetGuncelle&&rozetGuncelle();toast('Sayfa yenilendi')}
 function widgetGuncelle(){if(AND&&AND.geriSayimAyarla){let t=sinavTarihi('TYT')||YKS_TARIH;if(t.length===16)t+=':00';try{AND.geriSayimAyarla('YKS (TYT)',t)}catch(e){}}}
 function yenilikler(){modal(`<h2>✨ KAMPÜS · Sürüm ${SURUM}</h2><p><b>Tüm kişisel kayıtların korundu.</b> (${D.denemeler.length} deneme · ${D.notlar.length} not · ${D.oneri.length} öneri)</p>
-  <ul class="kucuk" style="padding-left:18px;line-height:1.6"><li><b>Daha adil testler:</b> 460 sorunun uzun kalan doğru şıkkı kısaltıldı. İlk üç Üst Düzey testte doğru cevap artık uzunluğundan belli olmuyor.</li><li><b>Yeni sorular:</b> Yabancı Dil’e 69, fen derslerine 18 özgün soru eklendi.</li><li><b>Açıklamalı çözümler:</b> 170 zor matematik ve geometri sorusunun çözümü adım adım yazıldı.</li><li><b>Klavye:</b> bilgisayarda A–E ile seç, Enter ile ilerle.</li><li><b>Yarışma:</b> yalnız seçtiğin derslerden soru gelir.</li></ul><button class="btn tam" onclick="modalKapat()">Başlayalım</button>`)}
+  <ul class="kucuk" style="padding-left:18px;line-height:1.6">${surumTuru()==='ozel'?ogYenilikler():''}<li><b>Hedef bölüm yenilendi:</b> şehir, üniversite ve bölümü listeden seç; son 3 yılın taban puanı ve başarı sırası kendiliğinden gelsin. Birden çok bölüm ekleyip karşılaştırabilirsin.</li><li><b>Dersler:</b> kutular yan yana üçlü dizildi.</li></ul><button class="btn tam" onclick="modalKapat()">Başlayalım</button>`)}
 document.addEventListener('DOMContentLoaded',()=>setTimeout(basla,0));

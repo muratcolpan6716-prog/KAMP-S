@@ -1,4 +1,4 @@
-// ===== KAMPÜS — giriş şifresi, roller, yönetici paneli ve favoriler (tamamen çevrim dışı; hiçbir veri gönderilmez) =====
+// ===== KAMPÜS — roller, öğretmen paneli ve favoriler (tamamen çevrim dışı; hiçbir veri gönderilmez) =====
 'use strict';
 // ---------- Roller: sürüm türüne göre kendiliğinden belirlenir; hiçbir aşamada şifre sorulmaz ----------
 function rolKur(rol){D.rol=rol;if(AND&&AND.rolAyarla){try{AND.rolAyarla(rol)}catch(e){}}kaydet(true)}
@@ -14,20 +14,21 @@ function eskiVerileriTemizle(){let n=0;['gelen','mesajlar','giden','kalici','ogr
   try{Object.keys(localStorage).filter(k=>k.startsWith('derskocum_guncelleme_oncesi_yedek_')&&k.endsWith('_v24')).forEach(k=>localStorage.removeItem(k))}catch(e){}
   if(n)kaydet(true);rozetGuncelle()}
 
-// ---------- YÖNETİCİ: Panel ----------
-EKRAN.yonetim={baslik:()=>'Yönetim Paneli',ciz(e){if(D.rol!=='admin'){git('ana');return}
-  e.innerHTML=`<div class="kart"><h3>🛡️ Yönetici hesabı</h3><p class="kucuk soluk">Bu uygulamada başarı kilitleri yok: bütün konular, aşamalar, seviyeler ve temalar açık. Öğrenciler “İstanbul1453”, sen “M.Ç.1453” şifresiyle kuruluyorsun.</p></div>
-   <div class="kart"><label class="alan">Adın soyadın (sağ üstte alt alta görünür)<input type="text" id="yonAd" maxlength="60" value="${esc(D.profil.yonAd||'')}" placeholder="Adın soyadın" autocomplete="off"></label></div>
-   <button class="btn tam gozBtn" id="ogGoz">👁️ Öğrencinin Gözünden</button><p class="soluk kucuk" style="margin:4px 2px 12px">Uygulama öğrenci uygulamasına dönüşür: kilitler, seviyeler, temalar ve menü öğrencideki gibi olur. Üstteki “Yöneticiye dön” şeridiyle istediğin an geri dönersin.</p>
-   <div class="izgara2"><button class="btn ikincil" onclick="git('icerik')">📚 İçerik raporu</button><button class="btn ikincil" onclick="git('kvkkBelge')">🔒 Gizlilik metinleri</button></div>
-   <div class="kart kucuk"><h3>🔐 Veri ve güvenlik</h3><ul style="padding-left:18px;margin:0;line-height:1.6"><li>iPhone sürümü ilk açılışta ve güncellemelerde yalnız uygulama dosyalarını internetten indirir; yazdığın hiçbir şey gönderilmez. Dosyaların bulunduğu barındırma hizmeti (GitHub Pages), her internet sitesinde olduğu gibi IP adresi gibi standart erişim kayıtları tutabilir.</li><li>Öğrencilerin hiçbir bilgisi, ilerlemesi ya da mesajı sana veya başka birine gönderilmez. Herkes kendi ilerlemesini yalnızca kendi telefonunda görür.</li><li>Kayıtlar telefonun uygulamaya ayrılmış korumalı alanında durur; diğer uygulamalar okuyamaz, bulut yedeğine de alınmaz.</li></ul></div>`;
-  $('#ogGoz').onclick=()=>ogrenciGozu(true);$('#yonAd').oninput=ev=>{D.profil.yonAd=ev.target.value.trim();kaydet();ustGuncelle()}}};
+// ---------- ÖĞRETMEN: Panel ----------
+EKRAN.yonetim={baslik:()=>'Öğretmen Paneli',ciz(e){if(D.rol!=='admin'){git('ana');return}
+  const p=D.profil;
+  e.innerHTML=`<div class="kart"><h3>🎓 Öğretmen bilgilerin</h3><label class="alan">Adın soyadın<input type="text" id="yonAd" maxlength="60" value="${esc(p.yonAd||p.ad||'')}" placeholder="Adın soyadın" autocomplete="off"></label><p class="kucuk soluk" style="margin:0">${esc([p.okul,p.ilce,p.il].filter(Boolean).join(' · ')||'Okul bilgisi girilmedi')} · <button class="link kucuk" onclick="git('profil')">Okul bilgilerini düzenle</button></p><p class="kucuk soluk" style="margin:6px 0 0">Adın ve okulun, öğrenci raporlarının başlığında ve imza alanında görünür.</p></div>
+   <div class="panelIzgara">${[['kocluk','👥','Koçluk Sistemi','Öğrencilerini ekle, takip et, raporla'],['hedefler','🎯','YÖK Atlas','Taban puan ve başarı sırası'],['icerik','📚','İçerik raporu','Konu, kart ve soru sayıları'],['odalar','🚪','Odalar','YKS Hazırlık ve Okul Yazılıları'],['ayarlar','🎨','Tema ve ayarlar','20 tema rengi, yazı boyutu'],['yedek','💾','Yedekleme','Koçluk kayıtları da yedeğe girer']].map(x=>`<button class="panelKutu" data-pg="${x[0]}"><i>${x[1]}</i><b>${x[2]}</b><small>${x[3]}</small></button>`).join('')}</div>
+   <button class="btn tam gozBtn" id="ogGoz">👁️ Öğrencinin Gözünden</button><p class="soluk kucuk" style="margin:4px 2px 12px">Uygulama öğrencinin gördüğü hâle gelir: kilitler, seviyeler, temalar ve menü öğrencideki gibi olur. Koçluk kayıtların bu görünümde gizlenir. Üstteki “Öğretmene dön” şeridiyle istediğin an geri dönersin.</p>
+   <div class="kart kucuk"><h3>🔐 Veri ve güvenlik</h3><ul style="padding-left:18px;margin:0;line-height:1.6"><li>iPhone sürümü ilk açılışta ve güncellemelerde yalnız uygulama dosyalarını internetten indirir; yazdığın hiçbir şey gönderilmez. Dosyaların bulunduğu barındırma hizmeti (GitHub Pages), her internet sitesinde olduğu gibi IP adresi gibi standart erişim kayıtları tutabilir.</li><li>Koçluk bilgileri yalnız bu cihazda durur. Öğrencinin kendi KAMPÜS uygulamasıyla bağlantı kurulmaz; bilgileri sen girersin.</li><li>Yedek dosyası ve raporlar öğrenci bilgisi içerir; yalnız yetkili kişilerle paylaş.</li></ul><button class="link kucuk" onclick="git('kvkkBelge')">Gizlilik metinlerini aç</button></div>`;
+  $$('[data-pg]',e).forEach(b=>b.onclick=()=>git(b.dataset.pg));
+  $('#ogGoz').onclick=()=>ogrenciGozu(true);$('#yonAd').oninput=ev=>{D.profil.yonAd=D.profil.ad=ev.target.value.trim();kaydet();ustGuncelle()}}};
 
 // ---------- Öğrencinin gözünden ----------
-function ogrenciGozu(ac){D.ogrenciGibi=!!ac;kaydet(true);temaUygula();gecmis=[];ustGuncelle();gozSeridi();git(ac?'ana':'yonetim');toast(ac?'Öğrencinin gözünden görüyorsun. Dönmek için üstteki şeride dokun.':'Yönetici görünümüne döndün.')}
-function gozSeridi(){let s=$('#gozSerit');if(D.rol==='admin'&&D.ogrenciGibi){if(!s){s=document.createElement('button');s.id='gozSerit';s.onclick=()=>ogrenciGozu(false);document.body.appendChild(s)}s.innerHTML='👁️ Öğrencinin gözünden · <b>Yöneticiye dön</b>';document.body.classList.add('gozModu')}else{if(s)s.remove();document.body.classList.remove('gozModu')}}
+function ogrenciGozu(ac){D.ogrenciGibi=!!ac;kaydet(true);temaUygula();gecmis=[];ustGuncelle();gozSeridi();git(ac?'ana':'yonetim');toast(ac?'Öğrencinin gözünden görüyorsun. Dönmek için üstteki şeride dokun.':'Öğretmen görünümüne döndün.')}
+function gozSeridi(){let s=$('#gozSerit');if(D.rol==='admin'&&D.ogrenciGibi){if(!s){s=document.createElement('button');s.id='gozSerit';s.onclick=()=>ogrenciGozu(false);document.body.appendChild(s)}s.innerHTML='👁️ Öğrencinin gözünden · <b>Öğretmene dön</b>';document.body.classList.add('gozModu')}else{if(s)s.remove();document.body.classList.remove('gozModu')}}
 
-// ---------- YÖNETİCİ: İçerik raporu ----------
+// ---------- ÖĞRETMEN: İçerik raporu ----------
 EKRAN.icerik={sekme:'yonetim',baslik:()=>'İçerik Raporu',ciz(e){const k=Object.keys(KONU);const tam=k.filter(x=>konuAkis(x)==='tam'),ur=k.filter(x=>konuAkis(x)==='uretec');const nB=Object.values(BILGI).reduce((a,L)=>a+L.length,0);const sv={};HAVUZ.forEach(q=>sv[q.sv]=(sv[q.sv]||0)+1);
   e.innerHTML=`<div class="kart"><h3>📊 Uygulamadaki içerik</h3><div class="raporIzgara"><span>Toplam konu</span><b>${k.length}</b><span>Tam akışlı konu</span><b>${tam.length}</b><span>Üretilen sorulu konu</span><b>${ur.length}</b><span>Hazırlanıyor</span><b>${k.length-tam.length-ur.length}</b><span>Bilgi cümlesi</span><b>${tamsay(nB)}</b><span>Özel sınav sorusu</span><b>${HAVUZ.length}</b><span>Başarı Testi havuzu (seviye 4-7)</span><b>${HAVUZ.filter(q=>q.sv>=4&&q.sv<=7).length}</b><span>Üst Düzey Test havuzu (seviye 8-10)</span><b>${HAVUZ.filter(q=>q.sv>=8).length}</b><span>Konu özeti</span><b>${(window.OZET||[]).length}</b></div></div>
    <div class="kart"><h3>Konu başına</h3>${tam.map(x=>`<div class="satir arada kucuk" style="padding:3px 0;border-bottom:1px solid var(--cizgi)"><span>${esc(KONU[x].ad)}</span><b>${(BILGI[x]||[]).length} bilgi · ${HAVUZ.filter(q=>q.k===x).length} soru</b></div>`).join('')}</div>`}};

@@ -1,64 +1,5 @@
 // ===== KAMPÜS — hedefler, denemeler, gelişim, seviyeler, profil, ayarlar ve diğerleri =====
 'use strict';
-// ---------- HEDEFLERİM (YÖK Atlas) ----------
-function yokLink(h){const kod=String(h.kod||'').replace(/\D/g,'');if(!kod)return 'https://yokatlas.yok.gov.tr/';return 'https://yokatlas.yok.gov.tr/'+(h.pt==='TYT'?'onlisans':'lisans')+'.php?y='+kod}
-function tabanCubuk(h){const y=(h.yillar||[]).filter(x=>+x.taban>0).sort((a,b)=>a.yil-b.yil);if(!y.length)return '';const mx=Math.max(...y.map(x=>+x.taban)),mn=Math.min(...y.map(x=>+x.taban));
-  return `<div class="cubuklar tabanC">${y.map(x=>`<div><i style="height:${20+((+x.taban-mn)/Math.max(1,mx-mn))*60}px"></i><small>${x.yil}</small><b>${(+x.taban).toFixed(0)}</b></div>`).join('')}</div>`}
-EKRAN.hedefler={baslik:()=>'Hedeflerim',ciz(e){const L=D.hedefler;
-  e.innerHTML=`<div class="kart kucuk"><b>🎯 Hedef bölümlerin</b><p class="soluk" style="margin:4px 0 0">“Hedef bölüm ekle”ye bas, üç kısa adımı izle: bölümü yaz, YÖK Atlas sayfasını bul, tabloyu kopyalayıp yapıştır. Puanları ben ayıklarım, deneme netlerine göre sana yol gösteririm.</p></div>
-   ${L.map(h=>{const r=hedefDonut(h);const son=r.son;return `<div class="kart hedefKart ${r.tur||''}" data-h="${h.id}"><div class="satir arada"><div><b>${esc(h.uni||'Üniversite')}</b><br><small>${esc(h.bolum||'Bölüm')} · ${esc(h.pt)}</small></div>${son?`<div style="text-align:right"><b>${(+son.taban).toFixed(2)}</b><br><small class="soluk">${son.yil} taban${son.sira?' · '+tamsay(+son.sira)+'. sıra':''}</small></div>`:''}</div>
-     ${tabanCubuk(h)}${r.t?`<div class="satir arada kucuk"><span>Tahmini yerleştirme puanın</span><b>${tamsay(r.t.yer)}</b></div>`:''}${r.m.map(m=>`<p class="kucuk">${m}</p>`).join('')}
-     <div class="satir" style="gap:14px"><button class="link kucuk" data-duz="${h.id}">✏️ Düzenle</button><a class="link kucuk" href="${yokLink(h)}" target="_blank" rel="noopener noreferrer">🔗 YÖK Atlas’ta aç</a><button class="link kucuk" data-sil="${h.id}">🗑️ Sil</button></div></div>`}).join('')}
-   <button class="btn tam" id="hEkle">➕ Hedef bölüm ekle</button>
-   <a class="btn cizgi tam" style="margin-top:8px;display:flex;text-align:center" href="https://yokatlas.yok.gov.tr/" target="_blank" rel="noopener noreferrer">🔗 YÖK Atlas’ı aç</a>
-   <p class="soluk kucuk">Tahmini puan; son girdiğin TYT ve AYT/YDT netlerine, yaygın kullanılan yaklaşık katsayılara ve diploma notuna göre hesaplanır. Gerçek puan ÖSYM’nin standart sapma hesabına bağlıdır; bu nedenle sonuç yol gösterici bir tahmindir.</p>`;
-  $('#hEkle').onclick=()=>{anlik();const yil=new Date().getFullYear();const h={id:'h'+Date.now(),uni:'',bolum:'',pt:puanTuru()==='TYT'?'TYT':puanTuru(),kod:'',yillar:[1,2,3,4,5].map(i=>({yil:yil-i,taban:'',sira:'',kontenjan:''})).reverse(),tarih:Date.now()};D.hedefler.unshift(h);kaydet();git('hedef',{id:h.id})};
-  $$('[data-duz]',e).forEach(b=>b.onclick=ev=>{ev.stopPropagation();git('hedef',{id:b.dataset.duz})});
-  $$('[data-sil]',e).forEach(b=>b.onclick=ev=>{ev.stopPropagation();anlik();const i=D.hedefler.findIndex(x=>x.id===b.dataset.sil);const h=D.hedefler.splice(i,1)[0];kaydet();EKRAN.hedefler.ciz(e);toast('Hedef silindi.',()=>{D.hedefler.splice(i,0,h);kaydet();EKRAN.hedefler.ciz(e)})})}};
-function trSayi(t){t=String(t).trim();if(!t||t==='---'||t==='-')return '';if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,'');const n=parseFloat(t);return isNaN(n)?'':n}
-function yokKodBul(t){t=String(t||'');const m=t.match(/[?&]y=(\d{6,12})/)||t.match(/\b(\d{9})\b/);return m?m[1]:''}
-function yokTabloOku(metin){const satirlar=String(metin||'').split(/\r?\n/).map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean);const sonuc={};
-  const sayilar=x=>(x.match(/\d[\d.,]*/g)||[]);
-  // 1) Başlık satırında yıllar, alt satırlarda etiket + değerler
-  let yillar=null;for(const l of satirlar){const y=(l.match(/\b20[0-4]\d\b/g)||[]);if(y.length>=2&&y.length>=sayilar(l).length-1){yillar=y.map(Number);continue}
-    if(!yillar)continue;const k=l.toLocaleLowerCase('tr');let alan=null;
-    if(/taban|en küçük puan|en düşük puan|0,12 puan|son kişinin puanı/.test(k))alan='taban';else if(/başarı sıra|sıralama|en büyük sıra/.test(k))alan='sira';else if(/kontenjan/.test(k)&&!/yerleşen|ek/.test(k))alan='kontenjan';
-    if(!alan)continue;const v=sayilar(l.replace(/0,12/g,'')).map(trSayi).filter(x=>x!=='');const fazla=v.length-yillar.length;const vv=fazla>0?v.slice(fazla):v;
-    yillar.forEach((yl,ix)=>{if(vv[ix]===undefined)return;(sonuc[yl]=sonuc[yl]||{})[alan]=vv[ix]})}
-  // 2) Satır başında yıl, ardından taban, sıra, kontenjan
-  if(!Object.keys(sonuc).length)for(const l of satirlar){const m=l.match(/^(20[0-4]\d)\b(.*)$/);if(!m)continue;const v=sayilar(m[2]).map(trSayi).filter(x=>x!=='');const o={};
-    v.forEach(x=>{if(o.taban===undefined&&x>100&&x<600&&!Number.isInteger(x))o.taban=x;else if(o.sira===undefined&&x>=600)o.sira=x;else if(o.kontenjan===undefined&&Number.isInteger(x)&&x<600)o.kontenjan=x});
-    if(Object.keys(o).length)sonuc[+m[1]]=o}
-  return sonuc}
-EKRAN.hedef={sekme:'hedefler',baslik:()=>'Hedef Bölüm',ciz(e,a){const h=a&&D.hedefler.find(x=>x.id===a.id);if(!h){git('hedefler');return}
-  const araLink=()=>h.kod?yokLink(h):'https://www.google.com/search?q='+encodeURIComponent('yokatlas '+(h.uni||'')+' '+(h.bolum||'')+' '+(h.pt==='TYT'?'önlisans':'lisans'));
-  const dolu=h.yillar.filter(y=>+y.taban>0).length;
-  e.innerHTML=`<div class="kart adimKart"><h3><span class="adimNo">1</span> Hedefini yaz</h3>
-   <label class="alan">Üniversite<input type="text" data-f="uni" value="${esc(h.uni)}" placeholder="Örnek: Ankara Üniversitesi"></label>
-   <label class="alan">Bölüm / Program<input type="text" data-f="bolum" value="${esc(h.bolum)}" placeholder="Örnek: Tarih Öğretmenliği"></label>
-   <label class="alan">Puan türü<select data-f="pt">${['SAY','EA','SÖZ','DİL','TYT'].map(x=>`<option ${h.pt===x?'selected':''}>${x}</option>`).join('')}</select></label></div>
-  <div class="kart adimKart"><h3><span class="adimNo">2</span> YÖK Atlas sayfasını bul</h3>
-   <a class="btn ikincil tam" style="display:block;text-align:center" id="yokAc" href="${araLink()}" target="_blank" rel="noopener noreferrer">🔎 ${h.kod?'Programın YÖK Atlas sayfasını aç':'YÖK Atlas’ta bu bölümü ara'}</a>
-   <p class="soluk kucuk">Açılan sayfada doğru üniversite ve bölümü seç. Sonra tarayıcının adres çubuğundaki bağlantıyı kopyalayıp aşağıya yapıştır; program kodunu ben bulurum.</p>
-   <label class="alan">Sayfa bağlantısı<input type="url" id="yokUrl" placeholder="https://yokatlas.yok.gov.tr/lisans.php?y=..." value=""></label>
-   <p class="kucuk" id="kodDurum">${h.kod?`✅ Program kodu: <b>${esc(h.kod)}</b>`:'<span class="soluk">Program kodu henüz yok.</span>'}</p></div>
-  <div class="kart adimKart"><h3><span class="adimNo">3</span> Puanları getir</h3>
-   <p class="soluk kucuk">YÖK Atlas sayfasında “Genel Bilgiler” tablosunu parmağınla seçip kopyala ve aşağıya yapıştır. Yıl, taban puan, başarı sırası ve kontenjanı ben ayıklayıp tabloya yazarım.</p>
-   <textarea id="yokMetin" rows="4" placeholder="Kopyaladığın tabloyu buraya yapıştır"></textarea>
-   <button class="btn tam" id="yokOku">✨ Puanları tabloya yerleştir</button>
-   <p class="kucuk" id="okuDurum"></p></div>
-  <div class="kart"><details ${dolu?'open':''}><summary><b>Son 5 yıl ${dolu?'· '+dolu+' yıl dolu':'· elle de yazabilirsin'}</b></summary><table class="tablo hedefTablo" style="margin-top:8px"><tr><th>Yıl</th><th>Taban puan</th><th>Başarı sırası</th><th>Kontenjan</th></tr>${h.yillar.map((y,i)=>`<tr><td><input type="number" data-y="${i}" data-a="yil" value="${esc(y.yil)}"></td><td><input type="number" step="0.00001" data-y="${i}" data-a="taban" value="${esc(y.taban)}"></td><td><input type="number" data-y="${i}" data-a="sira" value="${esc(y.sira)}"></td><td><input type="number" data-y="${i}" data-a="kontenjan" value="${esc(y.kontenjan)}"></td></tr>`).join('')}</table>
-   <p class="soluk kucuk">KAMPÜS internete bağlanmaz; veriler yalnız senin yapıştırdığın ya da yazdığın bilgilerden gelir. Yazdıkların kendiliğinden kaydedilir.</p></details></div>
-   <div class="kart" id="donut"></div><button class="btn tam" onclick="git('hedefler')">Tamam</button>`;
-  const donut=()=>{const r=hedefDonut(h);$('#donut').innerHTML=`<h3>Koçunun dönütü</h3>${tabanCubuk(h)}${r.m.map(m=>`<p class="kucuk">${m}</p>`).join('')}`;const ya=$('#yokAc');ya.href=araLink();ya.textContent='🔎 '+(h.kod?'Programın YÖK Atlas sayfasını aç':'YÖK Atlas’ta bu bölümü ara')};
-  alanBagla(e,h,donut);$$('[data-y]',e).forEach(i=>i.oninput=()=>{h.yillar[+i.dataset.y][i.dataset.a]=i.value;kaydet();donut()});
-  $('#yokUrl').oninput=ev=>{const k=yokKodBul(ev.target.value);if(k){anlik();h.kod=k;if(/onlisans/.test(ev.target.value))h.pt='TYT';kaydet();$('#kodDurum').innerHTML=`✅ Program kodu bulundu: <b>${esc(k)}</b>`;donut()}else if(ev.target.value.trim())$('#kodDurum').innerHTML='<span class="soluk">Bu bağlantıda program kodu bulamadım. YÖK Atlas’ta programın kendi sayfasını açtığından emin ol.</span>'};
-  $('#yokOku').onclick=()=>{const t=$('#yokMetin').value;const k=yokKodBul(t);if(k&&!h.kod)h.kod=k;const r=yokTabloOku(t);const yl=Object.keys(r).map(Number).sort((x,y)=>y-x).slice(0,5);
-    if(!yl.length){$('#okuDurum').innerHTML='⚠️ Metinde yıl ve puan bulamadım. Tabloyu yıllarla birlikte kopyaladığından emin ol ya da aşağıdaki tabloya elle yaz.';return}
-    anlik();h.yillar=yl.slice().reverse().map(y=>({yil:y,taban:r[y].taban??'',sira:r[y].sira??'',kontenjan:r[y].kontenjan??''}));while(h.yillar.length<5)h.yillar.unshift({yil:(h.yillar[0]?h.yillar[0].yil:new Date().getFullYear())-1,taban:'',sira:'',kontenjan:''});
-    kaydetBildir(yl.length+' yılın bilgisi tabloya yerleşti.');EKRAN.hedef.ciz(e,a)};
-  donut()}};
-
 // ---------- DENEME NETLERİM ----------
 function denemeAlanlari(tur){if(tur==='TYT')return NET_ALAN.TYT;if(tur==='YDT')return NET_ALAN.YDT;const L=AYT_ALAN[puanTuru()]||[];return NET_ALAN.AYT.filter(a=>L.includes(a[0])||puanTuru()==='TYT')}
 EKRAN.denemeler={baslik:()=>'Deneme Netlerim',ciz(e){const t=D.taslak.deneme=D.taslak.deneme||{ad:'',tur:'TYT',tarih:gun(),netler:{}};const A=denemeAlanlari(t.tur);
@@ -98,7 +39,7 @@ EKRAN.seviyeler={baslik:()=>'Seviyeler ve Yıldızlar',ciz(e){const b=seviyeBilg
 
 // ---------- BİLGİLERİM VE BÖLÜMÜM ----------
 EKRAN.profil={baslik:()=>'Bilgilerim',ciz(e){const p=D.profil;const ptOnce=p.puanTuru;
-  e.innerHTML=`<div class="kart"><h3>🪪 Kayıt bilgilerim</h3><div id="pForm">${profilFormu(p,0)}</div></div><div class="kart"><h3>🎯 Hedef puan türü</h3>${profilFormu(p,1)}</div><div class="kart"><h3>📅 Sınavlar</h3>${profilFormu(p,2)}
+  e.innerHTML=`<div class="kart"><h3>🪪 Kayıt bilgilerim</h3><div id="pForm">${profilFormu(p,0)}</div></div>${yoneticiMi()?'<div class="kart">':`<div class="kart"><h3>🎯 Hedef puan türü</h3>${profilFormu(p,1)}</div><div class="kart"><h3>📅 Sınavlar</h3>${profilFormu(p,2)}`}
    <h3 style="margin-top:12px">Sınav tarihleri</h3><p class="soluk kucuk">ÖSYM 2027 takvimine göre doldurulmuştur. Bir tarih değişirse buradan düzelt.</p>${SINAVLAR.filter(s=>s[2]).map(s=>`<label class="alan">${esc(s[1])}<input type="datetime-local" data-tarih="${s[0]}" value="${esc(sinavTarihi(s[0]).slice(0,16))}"></label>`).join('')}</div>
    <button class="btn tam" id="pTamam">Tamam</button>`;
   alanBagla(e,p,f=>{ustGuncelle();if(f==='puanTuru')$$('.secimKart',e).forEach(x=>{const i=x.querySelector('input');if(i.type==='radio')x.classList.toggle('secili',i.checked)})});sinavBagla(e,p);{const kf=$('#pForm');const yen=()=>{kf.innerHTML=profilFormu(p,0);kayitBagla(kf,p,yen)};kayitBagla(kf,p,yen)}
@@ -179,7 +120,7 @@ EKRAN.yedek={baslik:()=>'Yedekleme',ciz(e){
 
 // ---------- HAKKINDA ----------
 EKRAN.hakkinda={baslik:()=>'Hakkında',ciz(e){
-  e.innerHTML=`<div class="kart"><h3>Nasıl kullanılır?</h3><ul class="kucuk" style="padding-left:18px;line-height:1.7"><li><b>Planım:</b> Bölümüne, sınıfına ve çalışma saatlerine göre her pazartesi yeni haftalık plan hazırlanır. Yarım kalanlar telafi olarak sonraki haftaya eklenir.</li><li><b>Konu başarısı:</b> Doğru-Yanlış (20 bilgi, %70) → Sürükle-Bırak (15 kelime, %70) → Kart Çevirme (30 bilgi kartı) → Başarı Testi (25 soru, %70) → Üst Düzey Test (35 soru, %80).</li><li><b>15 seviye:</b> Bölümündeki bütün konular 15 seviyeye bölünür. Her 3 seviyede bir yıldız kazanırsın; 15. seviyeyi bitirene 5 yıldız.</li><li><b>Temalar:</b> 1. seviyede Beyaz ve Siyah; 2. seviyeden itibaren her seviye kendi rengini açar.</li><li><b>Hedeflerim:</b> YÖK Atlas’tan istediğin bölümün son 5 yılını kaydet, netlerine göre dönüt al.</li><li>Üst çubukta YKS’ye kalan gün görünür; dokununca bütün sınavların listelenir. Her işlem kendiliğinden kaydedilir; ↶ ↷ ile geri alabilirsin.</li></ul></div>
+  e.innerHTML=`<div class="kart"><h3>Nasıl kullanılır?</h3><ul class="kucuk" style="padding-left:18px;line-height:1.7"><li><b>Planım:</b> Bölümüne, sınıfına ve çalışma saatlerine göre her pazartesi yeni haftalık plan hazırlanır. Yarım kalanlar telafi olarak sonraki haftaya eklenir.</li><li><b>Konu başarısı:</b> Doğru-Yanlış (20 bilgi, %70) → Sürükle-Bırak (15 kelime, %70) → Kart Çevirme (30 bilgi kartı) → Başarı Testi (25 soru, %70) → Üst Düzey Test (35 soru, %80).</li><li><b>15 seviye:</b> Bölümündeki bütün konular 15 seviyeye bölünür. Her 3 seviyede bir yıldız kazanırsın; 15. seviyeyi bitirene 5 yıldız.</li><li><b>Temalar:</b> 1. seviyede Beyaz ve Siyah; 2. seviyeden itibaren her seviye kendi rengini açar.</li><li><b>Hedeflerim:</b> Şehir, üniversite ve bölümü seç; son 3 yılın taban puanı ve başarı sırası gelsin, netlerine göre dönüt al.</li><li>Üst çubukta YKS’ye kalan gün görünür; dokununca bütün sınavların listelenir. Her işlem kendiliğinden kaydedilir; ↶ ↷ ile geri alabilirsin.</li></ul></div>
   <div class="kart"><h3>İçerik ve telif</h3><p class="kucuk">Sorular, bilgi kartları ve konu özetleri MEB öğretim programları ile MEB, OGM, MEBİ ve EBA kaynaklarındaki kazanımlar esas alınarak bu uygulama için özgün olarak yazılmıştır. Hiçbir kaynaktan metin, soru ya da görsel kopyalanmamıştır. Tarih ve yer bilgilerinde MEB Talim ve Terbiye Kurulu Başkanlığı haritaları esas alınmıştır. Sınav tarihleri ÖSYM 2027 Sınav Takvimi’ne dayanır. Coğrafya bölümündeki haritalar, grafikler ve tablolar bu uygulama için özgün olarak çizilmiştir; Türkiye ve komşu ülke sınırlarının ana hatlarında kamu malı Natural Earth verisi kullanılmıştır.</p><p class="kucuk" style="margin-top:8px"><b>Güncellemelere ihtiyaç duyuldukça devam edilecektir.</b></p></div>
   <div class="kart"><h3>Lisanslar</h3><p class="kucuk">Uygulamada açık lisanslı şu bileşenler kullanılır:</p><ul class="kucuk" style="padding-left:18px;line-height:1.6">${(window.LISANSLAR?LISANSLAR.liste:[]).map(x=>`<li><b>${esc(x[0])}</b> · ${esc(x[2])}<br><span class="soluk">${esc(x[1])}</span></li>`).join('')}</ul><button class="btn ikincil tam" id="lisansMetin">Lisans metinlerini göster</button></div>
   <div class="kart hakkindaSon"><p class="kucuk" style="margin:0">KAMPÜS · Sürüm ${SURUM}</p><p class="mcNot">Sevgili öğrenciler, bu uygulama ve bunu geliştirmek için ortaya konulan her türlü emek, yalnızca sizin hayatta daha başarılı olabilmeniz içindir....</p><p class="mcNot mcImza">M . Ç .</p></div>`;

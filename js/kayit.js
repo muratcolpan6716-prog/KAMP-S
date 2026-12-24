@@ -83,21 +83,21 @@ function surumTuru(){return window.KAMPUS_TUR||'ogrenci'}
 // Sürüm türüne göre rol: özel sürüm her şeyi açar; öğrenci ve mağaza sürümlerinde öğrenci kuralları geçerlidir. Şifre sorulmaz.
 function surumRolu(){const t=surumTuru();const r=t==='ozel'?'admin':'ogrenci';if(D.rol!==r){rolKur(r);if(r==='ogrenci')D.ogrenciGibi=false}}
 function acilisYonlendir(){surumRolu();if(!D.rol){git('giris');return}if(!kvkkTamam()){git('gizlilik');return}
-  if(D.profil.ilk){git('kurulum');return}if(!kayitTamam()){git('kayitGuncelle');return}planGuncel();git('ana');if(D.yenilikBekle){D.yenilikBekle=0;kaydet();setTimeout(yenilikler,700)}}
+  if(D.profil.ilk){git('kurulum');return}if(!kayitTamam()){git('kayitGuncelle');return}planGuncel();git(yoneticiMi()?'odalar':'ana');if(D.yenilikBekle){D.yenilikBekle=0;kaydet();setTimeout(yenilikler,700)}}
 
 // ---------- Kayıt formu: ad (isteğe bağlı), il, ilçe, okul, sınıf, alan — hepsi yalnızca telefonda kalır ----------
 function kayitFormu(p){const iller=trSirala(Object.keys(window.ILLER||{}));const ilceler=p.il&&ILLER[p.il]?trSirala(ILLER[p.il]):[];
   return `<p class="kucuk" style="margin:0 0 8px"><span class="cip iyi">🔒 Yalnızca bu telefonda kalır</span></p>
-   <label class="alan">Adın soyadın (isteğe bağlı)<input type="text" data-k="ad" value="${esc(p.ad||'')}" maxlength="60" placeholder="Örnek: Ayşe Yılmaz" autocomplete="off"></label>
+   <label class="alan">Adın soyadın${yoneticiMi()?'':' (isteğe bağlı)'}<input type="text" data-k="ad" value="${esc((yoneticiMi()&&p.yonAd)||p.ad||'')}" maxlength="60" placeholder="Örnek: Ayşe Yılmaz" autocomplete="off"></label>
    <label class="alan">İl *<select data-k="il"><option value="">İl seç</option>${iller.map(x=>`<option ${p.il===x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>
    <label class="alan">İlçe *<select data-k="ilce" ${ilceler.length?'':'disabled'}><option value="">${p.il?'İlçe seç':'Önce il seç'}</option>${ilceler.map(x=>`<option ${p.ilce===x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>
    <label class="alan">Okul *<input type="text" data-k="okul" value="${esc(p.okul||'')}" maxlength="90" placeholder="Okulunun adı (ör. Atatürk Anadolu Lisesi)"></label>
-   <div class="izgara2"><label class="alan">Sınıf *<select data-k="sinif">${['9','10','11','12','Mezun'].map(s=>`<option value="${s}" ${p.sinif===s?'selected':''}>${sinifAd(s)}</option>`).join('')}</select></label>
-   <label class="alan">Alan *<select data-k="okulAlan"><option value="">Seç</option>${ALANLAR.map(([k,a])=>`<option value="${k}" ${p.okulAlan===k?'selected':''}>${a}</option>`).join('')}</select></label></div>
-   <p class="kucuk soluk" style="margin:0">Bu bilgiler sana uygun çalışma planını hazırlamak ve çıktılarında göstermek için kullanılır. Hiçbir yere gönderilmez.</p>`}
+   ${yoneticiMi()?'':`<div class="izgara2"><label class="alan">Sınıf *<select data-k="sinif">${['9','10','11','12','Mezun'].map(s=>`<option value="${s}" ${p.sinif===s?'selected':''}>${sinifAd(s)}</option>`).join('')}</select></label>
+   <label class="alan">Alan *<select data-k="okulAlan"><option value="">Seç</option>${ALANLAR.map(([k,a])=>`<option value="${k}" ${p.okulAlan===k?'selected':''}>${a}</option>`).join('')}</select></label></div>`}
+   <p class="kucuk soluk" style="margin:0">${yoneticiMi()?'Bu bilgiler raporların başlığında ve imza alanında görünür.':'Bu bilgiler sana uygun çalışma planını hazırlamak ve çıktılarında göstermek için kullanılır.'} Hiçbir yere gönderilmez.</p>`}
 function kayitBagla(kap,p,sonra){
   $$('[data-k]',kap).forEach(el=>{const f=el.dataset.k;const yaz=()=>{let v=el.value;if(f==='ad')v=v.replace(/\s+/g,' ').slice(0,60);
-    p[f]=v;if(f==='il'){p.ilce='';kaydet();sonra&&sonra('il');return}if(f==='okulAlan'&&ALAN_PT[v])p.puanTuru=ALAN_PT[v];kaydet()};el.oninput=yaz;el.onchange=yaz})}
+    p[f]=v;if(f==='ad'&&yoneticiMi())p.yonAd=v.trim();if(f==='il'){p.ilce='';kaydet();sonra&&sonra('il');return}if(f==='okulAlan'&&ALAN_PT[v])p.puanTuru=ALAN_PT[v];kaydet()};el.oninput=yaz;el.onchange=yaz})}
 function kayitHatasi(p,adminMi){if(adminMi)return '';if(!p.il)return 'İlini seç.';if(!p.ilce)return 'İlçeni seç.';if(!String(p.okul||'').trim())return 'Okulunun adını yaz.';if(!p.okulAlan)return 'Alanını seç.';return ''}
 // Güncellemeyle gelen öğrenciler için tek adımlık kayıt
 EKRAN.kayitGuncelle={tamEkran:1,ustYok:1,baslik:()=>'Kayıt bilgilerin',ciz(e){const p=D.profil;

@@ -87,9 +87,10 @@ function puanHesap(n,pt){n=n||{};const v=x=>Math.max(0,+n[x]||0);
   if(pt==='TYT')return 100+v('tr')*TYT_TAM.tr+v('sos')*TYT_TAM.sos+v('mat')*TYT_TAM.mat+v('fen')*TYT_TAM.fen;
   let p=100+['tr','sos','mat','fen'].reduce((a,x)=>a+v(x)*KATSAYI[x],0);(AYT_ALAN[pt]||[]).forEach(x=>p+=v(x)*KATSAYI[x]);return p}
 function tahminiPuan(pt){const {n,varT,varA}=sonNetler();if(!varT)return null;if(pt!=='TYT'&&!varA)return {ham:puanHesap(n,'TYT'),yer:puanHesap(n,'TYT')+obpKatki(),eksik:true};const ham=puanHesap(n,pt);return {ham,yer:ham+obpKatki()}}
-function hedefDonut(h){const yil=(h.yillar||[]).filter(y=>+y.taban>0).sort((a,b)=>a.yil-b.yil);if(!yil.length)return {tur:'bilgi',m:['YÖK Atlas’tan bu programın son yıllardaki taban puanlarını gir; sana netlerine göre yol göstereyim.']};
+function hedefDonut(h){const yil=(h.yillar||[]).filter(y=>+y.taban>0).sort((a,b)=>a.yil-b.yil);if(!yil.length)return {tur:'bilgi',m:[h.yk?'Bu bölüm için son 3 yılda açıklanmış taban puan yok; yeni açılmış ya da kontenjanı dolmamış olabilir.':'Bu hedefin puanları eksik. “Düzenle”ye basıp doğru bölümü seçersen son 3 yıl kendiliğinden dolar.']};
   const son=yil[yil.length-1];const ort=yil.reduce((a,y)=>a+ +y.taban,0)/yil.length;const M=[];
   if(yil.length>=3){const fark=+son.taban- +yil[0].taban;if(fark>15)M.push(`📈 Taban puanı ${trEk(yil[0].yil,'den')} bu yana yaklaşık ${tamsay(fark)} puan yükselmiş. Hedefini son yılın birkaç puan üzerinde tutmak akıllıca olur.`);else if(fark<-15)M.push(`📉 Taban puanı son yıllarda yaklaşık ${tamsay(-fark)} puan düşmüş; bu senin için bir fırsat ama işi şansa bırakma.`);else M.push('➖ Taban puanı son yıllarda dengeli seyrediyor; hedefin net ve ölçülebilir.')}
+  if(!PUAN_TURLERI[h.pt])return {tur:'bilgi',son,ort,m:M.length?M:['Bu bölümün puan türü YÖK Atlas verisinde belirtilmemiş; karşılaştırma yapılamıyor.']};
   const t=tahminiPuan(h.pt);if(!t)return {tur:'bilgi',son,ort,m:[...M,'📝 Önce bir TYT'+(h.pt!=='TYT'?' ve AYT':'')+' deneme netini gir; tahmini puanını hesaplayıp hedefinle karşılaştırayım.']};
   if(t.eksik)M.push('ℹ️ AYT/YDT neti girmediğin için hesap yalnızca TYT netlerine dayanıyor; AYT netini de girersen daha doğru sonuç verir.');
   const fark=t.yer-(+son.taban);let tur;
