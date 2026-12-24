@@ -3,7 +3,7 @@
 const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
 const AND=window.Android||null;
 const HARF='ABCDE';
-const SURUM='4.7.0';
+const SURUM='4.7.1';
 const gun=(d=new Date())=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const satir=s=>esc(s).replace(/\n/g,'<br>');
@@ -241,8 +241,8 @@ function ustGuncelle(baslik){const ub=$('#ust');if(ub)ub.classList.toggle('dar',
 // ---------- Çekmece menüsü ----------
 function cekmeceAc(){const a=$('#cekmece aside');const b=seviyeBilgi();const s=SEVIYELER[b.su-1];
   a.innerHTML=`<div class="seviye" style="padding:6px 8px 14px"><div class="lv" style="background:${s.ana};color:${kontrastYazi(s.ana)}">${s.ikon}</div><div class="ckKimlik"><b>${esc((D.profil.ad||'').trim()||'Adını Bilgilerim’den yaz')}</b><div class="soluk kucuk">Seviye ${s.no} · ${s.ad} ${yildizHtml(b.yildiz)}</div></div></div>`+
-  (D.rol==='admin'&&D.ogrenciGibi?[['_goz','🛡️','Yönetici görünümüne dön']]:[]).concat([['yarisma','🏆','Genel Kültür Yarışması'],['favoriler','⭐','Favori Bilgilerim'],['gelisim','📈','Gelişimim'],['denemeler','📝','Deneme Netlerim'],['yontemler','🧠','Öğrenme Yöntemleri'],['notlar','🗒️','Notlarım'],['birlikte','💡','Öneriler'],['musait','🕒','Çalışma Saatlerim'],['profil','👤','Bilgilerim'],['yedek','💾','Yedekleme']]).concat(yoneticiMi()?[['yonetim','🛡️','Yönetim Paneli']]:[]).concat([['ayarlar','⚙️','Ayarlar'],['kvkkBelge','🔒','Gizlilik ve KVKK'],['hakkinda','ℹ️','Hakkında']]).map(x=>`<button data-c="${x[0]}"><i>${x[1]}</i>${x[2]}</button>`).join('');
-  $('#cekmece').classList.remove('gizli');$$('button',a).forEach(b=>b.onclick=()=>{$('#cekmece').classList.add('gizli');if(b.dataset.c==='_goz'){ogrenciGozu(false);return}git(b.dataset.c)})}
+  (D.rol==='admin'&&D.ogrenciGibi?[['_goz','🛡️','Yönetici görünümüne dön']]:[]).concat(window.simgeEkle?[['_simge','📲','Ekrana Simge Ekle']]:[]).concat([['yarisma','🏆','Genel Kültür Yarışması'],['favoriler','⭐','Favori Bilgilerim'],['gelisim','📈','Gelişimim'],['denemeler','📝','Deneme Netlerim'],['yontemler','🧠','Öğrenme Yöntemleri'],['notlar','🗒️','Notlarım'],['birlikte','💡','Öneriler'],['musait','🕒','Çalışma Saatlerim'],['profil','👤','Bilgilerim'],['yedek','💾','Yedekleme']]).concat(yoneticiMi()?[['yonetim','🛡️','Yönetim Paneli']]:[]).concat([['ayarlar','⚙️','Ayarlar'],['kvkkBelge','🔒','Gizlilik ve KVKK'],['hakkinda','ℹ️','Hakkında']]).map(x=>`<button data-c="${x[0]}"><i>${x[1]}</i>${x[2]}</button>`).join('');
+  $('#cekmece').classList.remove('gizli');$$('button',a).forEach(b=>b.onclick=()=>{$('#cekmece').classList.add('gizli');if(b.dataset.c==='_goz'){ogrenciGozu(false);return}if(b.dataset.c==='_simge'){simgeEkle();return}git(b.dataset.c)})}
 
 // ---------- Dışa aktarma ----------
 function onizlemeAc(baslik,sayfalarHtml,dosyaAd){
@@ -291,5 +291,5 @@ function cekYenileKur(){const ek=$('#ekran');const g=document.createElement('div
 function sayfaYenile(){planGuncel();temaUygula();git(mevcut,window._ekranArg,true);rozetGuncelle&&rozetGuncelle();toast('Sayfa yenilendi')}
 function widgetGuncelle(){if(AND&&AND.geriSayimAyarla){let t=sinavTarihi('TYT')||YKS_TARIH;if(t.length===16)t+=':00';try{AND.geriSayimAyarla('YKS (TYT)',t)}catch(e){}}}
 function yenilikler(){modal(`<h2>✨ KAMPÜS · Sürüm ${SURUM}</h2><p><b>Tüm kişisel kayıtların korundu.</b> (${D.denemeler.length} deneme · ${D.notlar.length} not · ${D.oneri.length} öneri)</p>
-  <ul class="kucuk" style="padding-left:18px;line-height:1.6"><li><b>Yeni sorular:</b> Yabancı Dil’e 83, fen derslerine 36 özgün soru eklendi. Fen soruları deney, günlük yaşam ve veri yorumlama üzerinedir.</li><li><b>Daha adil şıklar:</b> Felsefe, Biyoloji ve Kimya’da yaklaşık 500 sorunun uzun kalan doğru şıkkı kısaltıldı.</li><li><b>Daha açık çözümler:</b> 2.000’den çok hesap sorusunun çözümü sonucuyla birlikte yazıldı.</li><li><b>Geri Al:</b> yedek yükledikten sonra önceki duruma tek dokunuşla dönebilirsin.</li></ul><button class="btn tam" onclick="modalKapat()">Başlayalım</button>`)}
+  <ul class="kucuk" style="padding-left:18px;line-height:1.6"><li><b>Yarışmada ders seçimi düzeldi:</b> yalnız seçtiğin derslerden soru gelir. Dersler artık seçili gelmez; dokunduğun ders seçilir.</li>${window.simgeEkle?'<li><b>Ekrana Simge Ekle:</b> sol menüden KAMPÜS simgesini ana ekrana nasıl koyacağını adım adım gör.</li>':''}<li><b>Yeni sorular:</b> Yabancı Dil’e 83, fen derslerine 36 özgün soru eklendi. Fen soruları deney, günlük yaşam ve veri yorumlama üzerinedir.</li><li><b>Daha adil şıklar:</b> Felsefe, Biyoloji ve Kimya’da yaklaşık 500 sorunun uzun kalan doğru şıkkı kısaltıldı.</li><li><b>Daha açık çözümler:</b> 2.000’den çok hesap sorusunun çözümü sonucuyla birlikte yazıldı.</li><li><b>Geri Al:</b> yedek yükledikten sonra önceki duruma tek dokunuşla dönebilirsin.</li></ul><button class="btn tam" onclick="modalKapat()">Başlayalım</button>`)}
 document.addEventListener('DOMContentLoaded',()=>setTimeout(basla,0));

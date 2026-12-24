@@ -11,7 +11,7 @@ const YR_KAT={mat:'Matematik',geo:'Geometri',tar:'Tarih',cog:'Coğrafya',edb:'Ed
 const YR_JOKER={yari:['Eleme','İki yanlış şık silinir'],seyirci:['Sınıf Anketi','Sınıf arkadaşlarının tahminleri gösterilir'],cift:['İkinci Hak','Bir yanlışta ikinci hakkın olur']};
 const para=n=>tamsay(n)+' TL';
 function yrAlan(){const p=D.profil;return p.okulAlan||p.puanTuru||'EA'}
-// Öğrencinin alanına ait kategoriler ağırlıklı gelir (yaklaşık %70); diğerleri genel kültür olarak serpiştirilir
+// Öğrencinin alanına ait kategoriler “Tümü” seçiliyken ağırlıklı gelir (yaklaşık %70)
 const YR_ALAN={SAY:['mat','geo','fiz','kim','biy'],EA:['mat','geo','trk','edb','tar','cog'],'SÖZ':['trk','edb','tar','cog','fel','din'],SOZ:['trk','edb','tar','cog','fel','din'],'DİL':['trk','edb','tar','cog'],DIL:['trk','edb','tar','cog']};
 function yrAlanKat(){return YR_ALAN[yrAlan()]||YR_ALAN.EA}
 function yrKategoriler(){return ['mat','geo','tar','cog','edb','fel','din','kim','biy','fiz','trk']}
@@ -28,12 +28,15 @@ function yrHavuz(){if(YR_HAVUZ)return YR_HAVUZ;const L=[];const fY={1:1.5,2:3,3:
   return YR_HAVUZ=L}
 // Hedef zorluk: 1. soruda çok kolay (1), 25. soruda çok zor (6), arada düzgün artar
 const YR_HEDEF=n=>1+5*n/(YR_N-1);
-function yrSoruSec(secKat){const Y=yrVeri();const tum=yrKategoriler();const kat=(secKat&&secKat.length?secKat:tum).filter(k=>tum.includes(k));const HEP=yrHavuz();const L=HEP.filter(o=>kat.includes(o.k));const sec=[];const kullanilan=new Set();
-  const AK=yrAlanKat().filter(k=>kat.includes(k));const agirlik=AK.length&&AK.length<kat.length;const alanSira=karistir(Array.from({length:YR_N},(_,n)=>agirlik&&n<Math.round(YR_N*0.7)));
+function yrSoruSec(secKat){const Y=yrVeri();const tum=yrKategoriler();const kat=(secKat&&secKat.length?secKat:tum).filter(k=>tum.includes(k));const hepsi=kat.length===tum.length;const L=yrHavuz().filter(o=>kat.includes(o.k)); // yalnız seçilen dersler; başka dersten soru asla eklenmez
+  const sec=[];const kullanilan=new Set();
+  const AK=yrAlanKat().filter(k=>kat.includes(k));const agirlik=hepsi&&AK.length&&AK.length<kat.length; // alan ağırlığı yalnız “Tümü” seçiliyken
+  const dersSira=[];while(!hepsi&&dersSira.length<YR_N){let P=karistir(kat);if(P.length>1&&P[0]===dersSira[dersSira.length-1])P=P.slice(1).concat(P[0]);dersSira.push(...P)} // seçilen dersler eşit sayıda gelir
+  const alanSira=karistir(Array.from({length:YR_N},(_,n)=>agirlik&&n<Math.round(YR_N*0.7)));
   const yakin=(H,h)=>{const A=H.filter(o=>!kullanilan.has(o.key));if(!A.length)return [];let tol=.55;let B=[];while(!B.length&&tol<6){B=A.filter(o=>Math.abs(o.f-h)<=tol);tol+=.5}return B};
-  for(let n=0;n<YR_N;n++){const h=YR_HEDEF(n);const alanMi=alanSira[n];const havuz=agirlik?L.filter(o=>AK.includes(o.k)===alanMi):L;const H=havuz.length>5?havuz:L;
-    let aday=yakin(H,h);if(!aday.length)aday=yakin(L,h);if(!aday.length)aday=yakin(HEP,h); // seçilen derslerde soru kalmazsa diğer derslerden
-    const son=sec.length?sec[sec.length-1].k:'';const farkli=aday.filter(o=>o.k!==son);if(farkli.length&&kat.length>1)aday=farkli;
+  for(let n=0;n<YR_N;n++){const h=YR_HEDEF(n);const alanMi=alanSira[n];const havuz=!hepsi?L.filter(o=>o.k===dersSira[n]):agirlik?L.filter(o=>AK.includes(o.k)===alanMi):L;const H=havuz.length>5?havuz:L;
+    let aday=yakin(H,h);if(!aday.length)aday=yakin(L,h);
+    const son=sec.length?sec[sec.length-1].k:'';const farkli=aday.filter(o=>o.k!==son);if(hepsi&&farkli.length)aday=farkli;
     // aynı basamakta önce hedefe en yakın, sonra en az görülen
     aday=karistir(aday).sort((a,b)=>((Y.gorulen[a.key]||0)-(Y.gorulen[b.key]||0))||(Math.abs(a.f-h)-Math.abs(b.f-h)));const o=aday[0];kullanilan.add(o.key);sec.push(o)}
   return sec.map(o=>{let oo=o.o.slice(0,o.o.length);let a=0;
@@ -44,15 +47,15 @@ function yrSoruSec(secKat){const Y=yrVeri();const tum=yrKategoriler();const kat=
 function yrKatSay(){const c={};yrHavuz().forEach(x=>c[x.k]=(c[x.k]||0)+1);return c}
 const YR_IKON={mat:'➗',geo:'📐',tar:'🏛️',cog:'🌍',edb:'📚',fel:'💭',din:'🕌',kim:'⚗️',biy:'🧬',fiz:'⚛️',trk:'🔤'};
 // Uyarıdan sonra: “Hangi konulardan yarışmak istersiniz?” — altıgen ders seçimi (çoklu seçim + Tümü)
-function yrDersSec(devam){const Y=yrVeri();const tum=yrKategoriler();const say=yrKatSay();let sec=new Set((Y.secKat&&Y.secKat.length?Y.secKat:tum).filter(k=>tum.includes(k)));
-  const p=modal(`<div class="yrSecim"><h2>Hangi konulardan yarışmak istersiniz?</h2><p class="kucuk soluk">İstediğin kadar ders seç: bir tane de olur, hepsi de.</p><div class="yrPetek" id="yrPetek"></div><p class="kucuk" id="yrSecBilgi"></p></div><div class="izgara2"><button class="btn cizgi" onclick="modalKapat()">Vazgeç</button><button class="btn" id="yrSecTamam">Yarışmaya başla</button></div>`);
+function yrDersSec(devam){const Y=yrVeri();const tum=yrKategoriler();const say=yrKatSay();let sec=new Set(); // hiçbiri seçili gelmez: dokunulan ders seçilir
+  const p=modal(`<div class="yrSecim"><h2>Hangi konulardan yarışmak istersiniz?</h2><p class="kucuk soluk">Yarışmak istediğin derslere dokun. Yalnız <b>altın renkli ve ✓ işaretli</b> derslerden soru gelir.</p><div class="yrPetek" id="yrPetek"></div><p class="kucuk" id="yrSecBilgi"></p></div><div class="izgara2"><button class="btn cizgi" onclick="modalKapat()">Vazgeç</button><button class="btn" id="yrSecTamam">Yarışmaya başla</button></div>`);
   const ciz=()=>{const hepsi=tum.every(k=>sec.has(k));
-    $('#yrPetek',p).innerHTML=`<button type="button" class="yrAltigen tumu${hepsi?' secili':''}" data-k="_tum" aria-pressed="${hepsi}"><span class="ik">⭐</span><span class="ad">Tümü</span></button>`+tum.map(k=>`<button type="button" class="yrAltigen${sec.has(k)?' secili':''}" data-k="${k}" aria-pressed="${sec.has(k)}"><span class="ik">${YR_IKON[k]||'❓'}</span><span class="ad">${YR_KAT[k]}</span><small>${say[k]||0} soru</small></button>`).join('');
+    $('#yrPetek',p).innerHTML=`<button type="button" class="yrAltigen tumu${hepsi?' secili':''}" data-k="_tum" aria-pressed="${hepsi}"><span class="ik">⭐</span><span class="ad">Tümü</span></button>`+tum.map(k=>`<button type="button" class="yrAltigen${sec.has(k)&&!hepsi?' secili':''}" data-k="${k}" aria-pressed="${sec.has(k)}"><span class="ik">${YR_IKON[k]||'❓'}</span><span class="ad">${YR_KAT[k]}</span><small>${say[k]||0} soru</small></button>`).join('');
     const top=[...sec].reduce((a,k)=>a+(say[k]||0),0);const b=$('#yrSecBilgi',p);
-    b.innerHTML=!sec.size?'<span style="color:var(--kotu,#c0392b)">En az bir ders seçmelisin.</span>':hepsi?`Tüm dersler seçildi · ${top} soruluk havuz`:`${sec.size} ders seçildi · ${top} soruluk havuz`+(top<YR_N+10?'<br><span class="soluk">Seçtiğin derslerde soru az; eksik kalan sorular diğer derslerden tamamlanır.</span>':'');
+    b.innerHTML=!sec.size?'<span style="color:var(--kotu,#c0392b)">Henüz ders seçmedin.</span>':hepsi?`<b>Tüm dersler</b> · ${tamsay(top)} soru`:`<b>Yalnız: ${tum.filter(k=>sec.has(k)).map(k=>YR_KAT[k]).join(', ')}</b> · ${tamsay(top)} soru`;
     $('#yrSecTamam',p).disabled=!sec.size;
-    $$('.yrAltigen',p).forEach(el=>el.onclick=()=>{const k=el.dataset.k;titret(10);if(k==='_tum'){if(hepsi)sec.clear();else sec=new Set(tum)}else{sec.has(k)?sec.delete(k):sec.add(k)}ciz()})};
-  ciz();$('#yrSecTamam',p).onclick=()=>{if(!sec.size)return;Y.secKat=[...sec];kaydet();modalKapat();devam([...sec])}}
+    $$('.yrAltigen',p).forEach(el=>el.onclick=()=>{const k=el.dataset.k;titret(10);if(k==='_tum'){if(hepsi)sec.clear();else sec=new Set(tum)}else if(hepsi)sec=new Set([k]);else{sec.has(k)?sec.delete(k):sec.add(k)}ciz()})};
+  ciz();$('#yrSecTamam',p).onclick=()=>{if(!sec.size)return;modalKapat();devam([...sec])}}
 
 // ---------- Sesler (tamamen uygulama içinde üretilir, hiçbir hazır müzik kullanılmaz) ----------
 const YRS={ac:null,dugum:[]};
@@ -74,13 +77,14 @@ function yrYanlisSes(){const ac=yrAC();if(!ac)return;yrSesDur();const t=ac.curre
 function yrTikSes(){const ac=yrAC();if(!ac)return;yrTon(ac,{f:1200,t:ac.currentTime,d:.05,tip:'square',ses:.05})}
 
 // ---------- Lobi ----------
+function yrOyunDers(G){const K=[...new Set(G.kat&&G.kat.length?G.kat:G.sorular.map(s=>s.k))];return K.length>=yrKategoriler().length?'Tüm dersler':K.map(k=>YR_KAT[k]).join(', ')}
 EKRAN.yarisma={baslik:()=>'Genel Kültür Yarışması',ciz(e){const Y=yrVeri();const G=D.yarismaOyun;
   e.innerHTML=`<div class="yrLobi"><div class="yrLogo" aria-hidden="true"><span>?</span></div><h2 style="text-align:center;margin:6px 0 2px">Genel Kültür Yarışması</h2><p class="soluk kucuk" style="text-align:center;margin:0 0 12px">25 soru · 3 joker · son ödül 5.000.000 TL Oyun Parası</p>
    <div class="izgara3" style="text-align:center"><div class="kart"><b class="sayi">${Y.enIyi?para(Y.enIyi).replace(' TL',''):'—'}</b><small class="soluk">en iyi (TL)</small></div><div class="kart"><b class="sayi">${Y.oyun||0}</b><small class="soluk">oyun</small></div><div class="kart"><b class="sayi">${(Y.gecmis||[]).filter(g=>g.son===(g.n||21)).length}</b><small class="soluk">büyük ödül</small></div></div>
-   ${G&&!G.bitti?`<button class="btn tam yrBuyuk" id="yrDevam">▶ Oyuna devam et · ${G.i+1}. soru</button>`:`<button class="btn tam yrBuyuk" id="yrBasla">🏁 Yarışmaya başla</button>`}
+   ${G&&!G.bitti?`<button class="btn tam yrBuyuk" id="yrDevam">▶ Oyuna devam et · ${G.i+1}. soru</button><p class="kucuk soluk" style="text-align:center;margin:6px 0 10px">Yarım kalan oyunun dersleri: <b>${yrOyunDers(G)}</b></p><button class="btn cizgi tam" id="yrBasla">🏁 Yeni oyun: ders seç</button>`:`<button class="btn tam yrBuyuk" id="yrBasla">🏁 Yarışmaya başla</button>`}
    <div class="kart"><h3>📜 Kurallar</h3><ul class="kucuk" style="padding-left:18px;line-height:1.65;margin:0">
     <li>Her biri 4 şıklı <b>25 soru</b> sorulur. İlk soru çok kolaydır; her soruda biraz daha zorlaşır, son sorular çok zordur.</li>
-    <li>Başlamadan önce <b>hangi derslerden yarışmak istediğini seçersin</b> (bir ders, birkaç ders ya da Tümü).</li>
+    <li>Başlamadan önce <b>hangi derslerden yarışmak istediğini seçersin</b> (bir ders, birkaç ders ya da Tümü). <b>Yalnız seçtiğin derslerden</b> soru gelir; birkaç ders seçersen sorular eşit dağılır.</li>
     <li>Tümü seçiliyken soruların çoğu alanından gelir: <b>${yrAlanKat().map(k=>YR_KAT[k]).join(', ')}</b>. Arada genel kültür soruları da çıkar. Her sorudan sonra kısa açıklamayı oku; yarışırken konu tekrarı yapmış olursun.</li>
     <li>Şıkkı işaretleyince <b>Cevabımı kilitle</b> dersin. Sonrasında heyecanlı bir bekleyiş olur: 1-6. sorularda 3 sn, 7-12’de 5 sn, 13-21’de 6 sn, 22-24’te 7 sn, son soruda 10 sn.</li>
     <li>Düşünme süresi: 1-12. sorularda 45 sn, 13-21’de 75 sn, 22-25’te 120 sn. Süre biterse cevap yanlış sayılır.</li>
