@@ -15,7 +15,6 @@ TBILGI.push(
 ['m34','Köklü ifadelerde 0/0 belirsizliği genellikle [[eşlenikle]] çarpılarak giderilir.',['payda ile','kendisiyle','sıfırla'],['eşleniği ile']],
 ['m34','lim(x→0) sin x / x = [[1]]dir.',['0','sonsuz','π'],['bir']],
 ['m34','lim(x→0) sin(ax)/(bx) = [[a/b]]dir.',['b/a','ab','0'],['a/b']],
-['m34','lim(x→0) tan(ax)/(bx) = [[a/b]]dir.',['b/a','1','0'],['a/b']],
 ['m34','lim(x→∞) 1/x = [[0]]dır.',['1','∞','tanımsız'],['sıfır']],
 ['m34','x → ∞ iken rasyonel ifadede pay ve paydanın dereceleri eşitse limit [[baş katsayıların oranıdır]].',['sıfırdır','sonsuzdur','sabit terimlerin oranıdır'],['baş katsayılar oranı']],
 ['m34','x → ∞ iken payın derecesi paydanınkinden küçükse limit [[0]]dır.',['1','∞','baş katsayılar oranı'],['sıfır']],

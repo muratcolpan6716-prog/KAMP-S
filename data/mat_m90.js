@@ -5,8 +5,6 @@ TBILGI.push(
 // Mantık: niceleyiciler
 ['m16','“Her” anlamı taşıyan ∀ sembolüne [[evrensel niceleyici]] denir.',['varlıksal niceleyici','bağlaç','koşul'],['her niceleyicisi']],
 ['m16','“En az bir” anlamı taşıyan ∃ sembolüne [[varlıksal niceleyici]] denir.',['evrensel niceleyici','tümleyen','eşdeğerlik'],['bazı niceleyicisi']],
-['m16','“∀x, p(x)” önermesinin olumsuzu [[“∃x, p′(x)”]]tir.',['“∀x, p′(x)”','“∃x, p(x)”','“∀x, p(x)”'],['en az bir x için değil']],
-['m16','“∃x, p(x)” önermesinin olumsuzu [[“∀x, p′(x)”]]tir.',['“∃x, p′(x)”','“∀x, p(x)”','“∃x, p(x)”'],['her x için değil']],
 ['m16','“Her doğal sayı çifttir.” önermesini yanlışlamak için [[bir tane tek doğal sayı]] göstermek yeterlidir.',['bütün tek sayıları listelemek','iki çift sayı','hiçbir örnek'],['karşı örnek']],
 ['m16','Bir genellemeyi çürüten tek örneğe [[karşı örnek]] denir.',['ispat','aksiyom','teorem'],['karşıt örnek']],
 // Veri: başkalarının verisi

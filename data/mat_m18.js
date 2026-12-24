@@ -3,7 +3,6 @@ window.TBILGI=window.TBILGI||[];window.TSORU=window.TSORU||[];window.OZET=window
 (function(){const {R,P,S,SN,fmt,fr}=GENH;const t=(c,s)=>c===0?'':(c<0?' − ':' + ')+(Math.abs(c)===1&&s?'':Math.abs(c))+(s||'');const lin=(a,b)=>`${a===1?'':a===-1?'−':a}x${t(b)}`;
 TBILGI.push(
 ['m18','(f + g)(x) = f(x) + [[g(x)]] biçiminde tanımlanır.',['f(x)','g(f(x))','f(g(x))'],['g(x) değeri']],
-['m18','(f · g)(x) = f(x) · [[g(x)]] biçiminde tanımlanır.',['f(x)','f(g(x))','g(x) + f(x)'],['g(x)']],
 ['m18','(f / g)(x) = f(x) / g(x) işlemi g(x) ≠ [[0]] olan x’ler için tanımlıdır.',['1','f(x)','x'],['sıfır']],
 ['m18','f ile g’nin toplamının tanım kümesi, f ve g’nin tanım kümelerinin [[kesişimidir]].',['birleşimidir','farkıdır','tümleyenidir'],['ortak kısmıdır']],
 ['m18','(c · f)(x) = c · f(x) işlemine fonksiyonun bir sabitle [[çarpımı]] denir.',['bileşkesi','tersi','toplamı'],['skaler çarpımı']],

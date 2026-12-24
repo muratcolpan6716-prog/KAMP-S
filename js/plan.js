@@ -20,7 +20,6 @@ function blokIs(k){const akis=konuAkis(k);if(akis==='yok')return {tur:'kitap',is
 // Günlük ders sınırı: hafta içi en fazla 2, hafta sonu en fazla 3 ders (deneme de bir ders sayılır)
 const GUN_AD=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
 const GUN_DERS_SINIR=g=>g>=5?3:2;
-const VARSAYILAN_DK=g=>g>=5?300:120;
 function planOlustur(eskiPlan,basGun){basGun=basGun||0;const hafta=haftaBasi();const w=dersAgirlik();const dersler=Object.keys(w);const top=dersler.reduce((a,d)=>a+w[d],0)||1;
   const kredi={};dersler.forEach(d=>kredi[d]=0);const kuyruk={};dersler.forEach(d=>kuyruk[d]=dersSiradakiKonular(d));const kullan={};
   const bloklar=[];const p=D.profil;const denemeAyi=(p.sinif==='12'||p.sinif==='Mezun');let id=0;const yeniId=()=>'p'+Date.now().toString(36)+(id++);
@@ -31,10 +30,10 @@ function planOlustur(eskiPlan,basGun){basGun=basGun||0;const hafta=haftaBasi();c
     const saat=()=>String(Math.floor(dak/60)%24).padStart(2,'0')+':'+String(dak%60).padStart(2,'0');
     const ekle=(o)=>{bloklar.push(Object.assign({id:yeniId(),gun:g,bas:saat(),ok:false},o));dak+=o.dk+10};
     // dersin süresini 40 dakikalık bloklara böl (aralarda 10 dk mola)
-    const dersCalis=(d,sure,telList)=>{if(sure<20)return;const n=Math.max(1,Math.round(sure/45));const uz=Math.round(sure/n/5)*5;const T=(telList||[]).slice();
-      for(let i=0;i<n;i++){const dk_=i===n-1?sure-uz*(n-1):uz;const t=T.shift();const k=t?t.konu:konuSec(d);const bi=k?blokIs(k):{tur:'kitap',is:'Genel tekrar ve soru çözümü'};ekle(Object.assign({dk:dk_,tur:bi.tur,ders:d,konu:k,is:bi.is},t?{tel:1}:{}))}};
+    const dersCalis=(d,sure,telList)=>{if(sure<20)return;const n=Math.max(1,Math.round(sure/45));const uz=Math.round(sure/n/5)*5;const T=(telList||[]).slice();const gorulenK=new Set();
+      for(let i=0;i<n;i++){const dk_=i===n-1?sure-uz*(n-1):uz;const t=T.shift();const k=t?t.konu:konuSec(d);const bi=k?blokIs(k):{tur:'kitap',is:'Genel tekrar ve soru çözümü'};if(k&&gorulenK.has(k))bi.is='Devam: aynı konunun bir sonraki aşaması';gorulenK.add(k);ekle(Object.assign({dk:dk_,tur:bi.tur,ders:d,konu:k,is:bi.is},t?{tel:1}:{}))}};
     if(ozel){const satirlar=(D.ozelPlan[g]||[]).filter(r=>r.ders&&(DERS[r.ders]||r.ders==='deneme')&&+r.dk>=20);
-      satirlar.forEach(r=>{if(r.ders==='deneme'){const sure=Math.min(+r.dk,180);ekle({dk:sure,tur:'deneme',ders:null,konu:null,is:'Deneme sınavı çöz, sonra netlerini “Deneme Netlerim”e gir'})}else dersCalis(r.ders,+r.dk,telafi.filter(t=>t.ders===r.ders).splice(0,1))});continue}
+      satirlar.forEach(r=>{if(r.ders==='deneme'){const sure=Math.min(+r.dk,180);ekle({dk:sure,tur:'deneme',ders:null,konu:null,is:'Deneme sınavı çöz, sonra netlerini “Deneme Netlerim”e gir'})}else {const ti=telafi.findIndex(t=>t.ders===r.ders);dersCalis(r.ders,+r.dk,ti<0?[]:telafi.splice(ti,1))}});continue}
     let dk=+m.dk||0;if(dk<25)continue;let sinir=GUN_DERS_SINIR(g);
     if(!okulModu()&&denemeAyi&&g===5&&dk>=200&&puanTuru()!=='DİL'){const ayt=puanTuru()!=='TYT'&&(new Date(hafta).getDate()%2===0);const sure=ayt?180:165;
       ekle({dk:sure,tur:'deneme',ders:null,konu:null,is:(ayt?'AYT':'TYT')+' denemesi çöz (MEB/MEBİ), sonra netlerini “Deneme Netlerim”e gir'});dk-=sure;sinir--}
@@ -69,7 +68,7 @@ function eksikOnerileri(){const L=[];
   zor.forEach(([k,s])=>L.push(`🔁 <b>${esc(KONU[k].ad)}</b>: ${ASAMA_AD[s.asama]} ${s.deneme[s.asama]} kez denendi. Önce konu özetini oku, sonra yanlışlarını tekrar et ve yeniden dene.`));
   const yk={};D.yanlis.filter(w=>!w.ogrenildi&&w.konu).forEach(w=>yk[w.konu]=(yk[w.konu]||0)+1);
   Object.entries(yk).sort((a,b)=>b[1]-a[1]).slice(0,2).forEach(([k,n])=>{if(KONU[k])L.push(`📌 <b>${esc(KONU[k].ad)}</b> konusunda ${n} öğrenilmemiş yanlışın var. “Yanlışlarım” bölümünde bunları kapat.`)});
-  const son=D.planGecmis[0];if(son&&son.yuzde<60)L.push(`⏱️ Geçen haftanın planının %${son.yuzde}’ünü tamamladın. Tamamlanmayan çalışmalar bu haftaya <b>telafi</b> olarak eklendi.`);
+  const son=D.planGecmis[0];if(son&&son.yuzde<60)L.push(`⏱️ Geçen haftanın planının %${trEk(son.yuzde,'ini')} tamamladın. Tamamlanmayan çalışmalar bu haftaya <b>telafi</b> olarak eklendi.`);
   if(okulModu()){const y=yaklasanYazililar()[0];if(y){const g=Math.round((new Date(y.tarih)-new Date(gun()))/864e5);L.unshift(`📝 <b>${esc(DERS[y.ders]?DERS[y.ders].ad:'')}</b> yazılına ${g?g+' gün':'bugün'} kaldı. Plan bu dersin ${(y.konular||[]).length?'yazılı konularını':'konularını'} öne aldı.`)}else L.push('📝 Yazılı tarihlerini “Yazılılarım” bölümüne eklersen planın yaklaşan yazılılara göre ağırlık verir.')}
   if(!okulModu()&&!D.denemeler.length&&(D.profil.sinif==='12'||D.profil.sinif==='Mezun'))L.push('📝 Henüz deneme neti girmedin. Hedeflerine ne kadar yakın olduğunu görmek için bir deneme çöz ve netlerini gir.');
   return L}
@@ -90,7 +89,7 @@ function puanHesap(n,pt){n=n||{};const v=x=>Math.max(0,+n[x]||0);
 function tahminiPuan(pt){const {n,varT,varA}=sonNetler();if(!varT)return null;if(pt!=='TYT'&&!varA)return {ham:puanHesap(n,'TYT'),yer:puanHesap(n,'TYT')+obpKatki(),eksik:true};const ham=puanHesap(n,pt);return {ham,yer:ham+obpKatki()}}
 function hedefDonut(h){const yil=(h.yillar||[]).filter(y=>+y.taban>0).sort((a,b)=>a.yil-b.yil);if(!yil.length)return {tur:'bilgi',m:['YÖK Atlas’tan bu programın son yıllardaki taban puanlarını gir; sana netlerine göre yol göstereyim.']};
   const son=yil[yil.length-1];const ort=yil.reduce((a,y)=>a+ +y.taban,0)/yil.length;const M=[];
-  if(yil.length>=3){const fark=+son.taban- +yil[0].taban;if(fark>15)M.push(`📈 Taban puanı ${yil[0].yil}’den bu yana yaklaşık ${tamsay(fark)} puan yükselmiş. Hedefini son yılın birkaç puan üzerinde tutmak akıllıca olur.`);else if(fark<-15)M.push(`📉 Taban puanı son yıllarda yaklaşık ${tamsay(-fark)} puan düşmüş; bu senin için bir fırsat ama işi şansa bırakma.`);else M.push('➖ Taban puanı son yıllarda dengeli seyrediyor; hedefin net ve ölçülebilir.')}
+  if(yil.length>=3){const fark=+son.taban- +yil[0].taban;if(fark>15)M.push(`📈 Taban puanı ${trEk(yil[0].yil,'den')} bu yana yaklaşık ${tamsay(fark)} puan yükselmiş. Hedefini son yılın birkaç puan üzerinde tutmak akıllıca olur.`);else if(fark<-15)M.push(`📉 Taban puanı son yıllarda yaklaşık ${tamsay(-fark)} puan düşmüş; bu senin için bir fırsat ama işi şansa bırakma.`);else M.push('➖ Taban puanı son yıllarda dengeli seyrediyor; hedefin net ve ölçülebilir.')}
   const t=tahminiPuan(h.pt);if(!t)return {tur:'bilgi',son,ort,m:[...M,'📝 Önce bir TYT'+(h.pt!=='TYT'?' ve AYT':'')+' deneme netini gir; tahmini puanını hesaplayıp hedefinle karşılaştırayım.']};
   if(t.eksik)M.push('ℹ️ AYT/YDT neti girmediğin için hesap yalnızca TYT netlerine dayanıyor; AYT netini de girersen daha doğru sonuç verir.');
   const fark=t.yer-(+son.taban);let tur;
@@ -98,6 +97,6 @@ function hedefDonut(h){const yil=(h.yillar||[]).filter(y=>+y.taban>0).sort((a,b)
   else if(fark>=0){tur='orta';M.unshift(`💪 Tam sınırdasın! Tahmini puanın (${tamsay(t.yer)}) taban puana çok yakın. Birkaç net fark yaratır; güvenli bölgeye geçmek için +10 puan hedefle.`)}
   else{tur=fark>-30?'orta':'kotu';const gerek=-fark+5;const aday=(h.pt==='TYT'?['tr','mat','sos','fen']:AYT_ALAN[h.pt].concat(['tr','mat'])).map(x=>({x,kat:h.pt==='TYT'?TYT_TAM[x]||KATSAYI[x]:KATSAYI[x],max:(NET_ALAN.TYT.concat(NET_ALAN.AYT,NET_ALAN.YDT).find(a=>a[0]===x)||[0,0,40])[2],net:+(sonNetler().n[x]||0)})).filter(a=>a.net<a.max-1).sort((a,b)=>(b.kat*(b.max-b.net))-(a.kat*(a.max-a.net))).slice(0,2);
     const ad=x=>(NET_ALAN.TYT.concat(NET_ALAN.AYT,NET_ALAN.YDT).find(a=>a[0]===x)||[0,x])[1];
-    const plan=aday.length===2?`${ad(aday[0].x)}’ta yaklaşık ${Math.ceil(gerek*.6/aday[0].kat)} net ve ${ad(aday[1].x)}’ta yaklaşık ${Math.ceil(gerek*.4/aday[1].kat)} net artış`:aday.length?`${ad(aday[0].x)}’ta yaklaşık ${Math.ceil(gerek/aday[0].kat)} net artış`:'birkaç net artış';
+    const plan=aday.length===2?`${trEk(ad(aday[0].x),'de')} yaklaşık ${Math.ceil(gerek*.6/aday[0].kat)} net ve ${trEk(ad(aday[1].x),'de')} yaklaşık ${Math.ceil(gerek*.4/aday[1].kat)} net artış`:aday.length?`${trEk(ad(aday[0].x),'de')} yaklaşık ${Math.ceil(gerek/aday[0].kat)} net artış`:'birkaç net artış';
     M.unshift(fark>-30?`🔥 Çok yakınsın! Hedefe yaklaşık ${tamsay(-fark)} puan var. Bu da ${plan} demek. Planındaki çalışmaları aksatmazsan bu fark kapanır.`:`🧭 Hedefine yaklaşık ${tamsay(-fark)} puan var. Bu bir hayal değil, bir plan meselesi: ${plan} seni hedefe taşır. Her hafta küçük artışlar biriktir; başardığın her konu bu farkı azaltır.`)}
   return {tur,son,ort,t,fark,m:M}}

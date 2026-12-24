@@ -26,7 +26,6 @@ window.TBILGI.push(
 ['pt1','Aynı doğrultuda ve aynı yönlü iki vektörün bileşkesi en [[büyük]], zıt yönlü olduklarında en küçük olur.',['küçük','sıfır','sonsuz'],['büyük']],
 ['pt1','Büyüklükleri 3 ve 4 birim olan dik iki vektörün bileşkesi [[5]] birimdir.',['7','1','12'],['beş']],
 ['pt1','Vektörleri toplamada kullanılan yöntemler uç uca ekleme ve [[paralelkenar]] yöntemleridir.',['dikdörtgen alanı','ortalama alma','türev'],['paralelkenar']],
-['pt1','Büyüklükleri 6 ve 8 birim olan iki vektörün bileşkesi en az [[2]], en çok 14 birim olabilir.',['0','6','48'],['iki']],
 ['pt1','Bir cismin ölçülebilir kütlesi ve kapladığı hacmi olan her şey [[madde]]dir.',['enerji','ışık','ısı'],['madde']],
 ['pt1','Kütle, hacim ve eylemsizlik maddenin [[ortak]] özellikleridir.',['ayırt edici','yalnız katılara özgü','yalnız gazlara özgü'],['ortak özellik']],
 ['pt1','Özkütle, erime ve kaynama noktası, esneklik ve çözünürlük maddenin [[ayırt edici]] özellikleridir.',['ortak','değişken','önemsiz'],['ayırt edici']],

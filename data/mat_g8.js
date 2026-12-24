@@ -6,7 +6,6 @@ TBILGI.push(
 ['g8','Kosinüs teoremi: a² = b² + c² − [[2bc·cos A]]dır.',['2bc·sin A','bc·cos A','2ab·cos C'],['2bc cos A']],
 ['g8','A = 90° ise kosinüs teoremi [[Pisagor bağıntısına]] dönüşür.',['sinüs teoremine','Öklid bağıntısına','Heron formülüne'],['Pisagor']],
 ['g8','A = 60° ise a² = b² + c² − [[bc]] olur.',['2bc','bc√3','bc/2'],['b çarpı c']],
-['g8','A = 120° ise a² = b² + c² + [[bc]] olur.',['2bc','bc√3','−bc'],['b çarpı c']],
 ['g8','Kosinüs teoremi, iki kenar ve aradaki açı bilindiğinde [[üçüncü kenarı]] bulmak için kullanılır.',['alanı','çevrel yarıçapı','yüksekliği'],['karşı kenarı']],
 ['g8','Kosinüs teoremi, üç kenar bilindiğinde [[açıları]] bulmak için de kullanılır.',['alanı yalnızca','yüksekliği yalnızca','çevreyi'],['açı ölçüsünü']],
 ['g8','cos A = [[(b² + c² − a²)/(2bc)]]dır.',['(a² + b² − c²)/(2ab)','(b² − c²)/(2bc)','(a² − b² − c²)/(2bc)'],['kosinüs formülü']],
@@ -37,7 +36,6 @@ TBILGI.push(
 TSORU.push(
 ['g8',5,'ABC üçgeninde b = 5, c = 8 ve A = 60°’dir. a kaçtır?',['6','7','8','9','√89'],1,'a² = 25 + 64 − 40 = 49 ⇒ 7.',7],
 ['g8',5,'ABC üçgeninde a = 10 ve A = 30° olduğuna göre çevrel çemberin yarıçapı kaçtır?',['5','10','10√3','15','20'],1,'2R = 10/(1/2) = 20 ⇒ R = 10.',10],
-['g8',5,'ABC üçgeninde b = 3, c = 5 ve A = 120°’dir. a kaçtır?',['6','7','8','√19','√34'],1,'a² = 9 + 25 + 15 = 49 ⇒ 7.',7],
 ['g8',6,'Kenarları 5, 7 ve 8 olan üçgende 7 birimlik kenarın karşısındaki açı kaç derecedir?',['30','45','60','90','120'],2,'cos = (25 + 64 − 49)/80 = 1/2 ⇒ 60°.',60],
 ['g8',6,'ABC üçgeninde B = 45°, C = 60° ve AB = 6√3 olduğuna göre AC kaçtır?',['6','6√2','6√3','9','12'],1,'AB/sin C = AC/sin B ⇒ 6√3/(√3/2) = AC/(√2/2) ⇒ 12 = AC·√2 ⇒ AC = 6√2.'],
 ['g8',6,'Kenarları 3, 5 ve 7 olan üçgenin en büyük açısı kaç derecedir?',['90','105','120','135','150'],2,'cos = (9 + 25 − 49)/30 = −1/2 ⇒ 120°.',120],

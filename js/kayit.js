@@ -13,7 +13,7 @@ function kvkkAydinlatmaHtml(){return `<h3>GİZLİLİK BİLDİRİMİ VE AYDINLATM
 <p class="kucuk soluk">Sürüm ${KVKK_SURUM} · ${KVKK_TARIH}</p>
 <p>Bu metin, KAMPÜS uygulamasını kullananları 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) çerçevesinde bilgilendirmek için hazırlanmıştır.</p>
 <h4>1. Kısaca</h4>
-<p><b>KAMPÜS hiçbir kişisel veriyi toplamaz, saklamaz, hiçbir yere göndermez ve kimseyle paylaşmaz.</b> Uygulamanın internet izni yoktur; Android işletim sistemi, uygulamanın internete bağlanmasına izin vermez. Uygulamaya yazdığın her şey yalnızca senin telefonunda durur ve yalnızca sen görürsün.</p>
+<p><b>KAMPÜS hiçbir kişisel veriyi toplamaz, saklamaz, hiçbir yere göndermez ve kimseyle paylaşmaz.</b> iPhone sürümü ilk açılışta ve güncellemelerde yalnız uygulama dosyalarını internetten indirir; yazdığın hiçbir şey gönderilmez. Dosyaların bulunduğu barındırma hizmeti (GitHub Pages), her internet sitesinde olduğu gibi IP adresi gibi standart erişim kayıtları tutabilir. Uygulamaya yazdığın her şey yalnızca senin telefonunda durur ve yalnızca sen görürsün.</p>
 <h4>2. Uygulamayı hazırlayan</h4>
 <p>Uygulamayı hazırlayan kişinin, okul yönetiminin, öğretmenlerin ya da herhangi bir kurum veya şirketin telefonundaki bilgilere erişimi yoktur. Bu bilgiler hiçbir şekilde onlara ulaşmaz.</p>
 <h4>3. Telefonunda tutulan bilgiler</h4>
@@ -23,7 +23,7 @@ function kvkkAydinlatmaHtml(){return `<h3>GİZLİLİK BİLDİRİMİ VE AYDINLATM
 <li>tema ve hatırlatıcı gibi ayarların.</li></ul>
 <p>Bu bilgiler yalnızca sana özel çalışma planı hazırlamak, ilerlemeni sana göstermek ve uygulamanın çalışması için telefonunda kullanılır. Kimlik numarası, telefon numarası, e-posta, adres, konum, fotoğraf, rehber ya da sağlık bilgisi gibi bilgiler istenmez.</p>
 <h4>4. Bilgilerin korunması</h4>
-<ul><li>Bilgiler, Android’in her uygulamaya ayırdığı korumalı alanda tutulur; telefondaki diğer uygulamalar bu bilgileri okuyamaz.</li>
+<ul><li>Bilgiler, telefonunda, bu uygulamaya ayrılan tarayıcı deposunda tutulur; ana ekrandaki simgeyi silersen kayıtlar da silinir.</li>
 <li>Uygulamada reklam, analiz, takip veya istatistik aracı yoktur.</li>
 <li>Uygulama verileri telefonun bulut yedeğine alınmaz.</li>
 <li>Uygulama internetten hiçbir şey indirmez; dışarıdan bir içerik yüklenmesi teknik olarak engellenmiştir.</li></ul>
@@ -62,7 +62,7 @@ function kosullarHtml(){return `<h3>KULLANIM KOŞULLARI</h3>
 // ---------- Gizlilik onay ekranı (kurulumda zorunlu) ----------
 EKRAN.gizlilik={tamEkran:1,ustYok:1,baslik:()=>'Gizlilik ve KVKK',ciz(e){const t=D.taslak.kvkk=D.taslak.kvkk||{};
   e.innerHTML=`<div class="girisKutu gizlilikKutu"><div class="girisLogo">🔒</div><h1 style="font-size:24px;line-height:30px">Gizlilik ve KVKK</h1>
-   <div class="kart kucuk" style="text-align:left"><b>✔️ KAMPÜS internete bağlanmaz.</b> Yazdığın hiçbir şey telefonundan dışarı gönderilmez; okul yönetimi de dahil kimse senin bilgilerini göremez.</div>
+   <div class="kart kucuk" style="text-align:left"><b>✔️ KAMPÜS bilgilerini internete göndermez.</b> Yazdığın hiçbir şey telefonundan dışarı gönderilmez; okul yönetimi de dahil kimse senin bilgilerini göremez.</div>
    <p class="soluk kucuk">Devam etmeden önce iki metni oku ve kutuları işaretle. İşaretlenmeden uygulama kullanılamaz.</p>
    <details class="kart metinKart" open><summary><b>📄 Gizlilik Bildirimi ve Aydınlatma Metni</b></summary><div class="hukukMetin">${kvkkAydinlatmaHtml()}</div></details>
    <label class="onayKutu"><input type="checkbox" data-k="ayd" ${t.ayd?'checked':''}><span><b>Gizlilik Bildirimi ve Aydınlatma Metni’ni okudum ve anladım.</b></span></label>
@@ -104,11 +104,11 @@ EKRAN.kayitGuncelle={tamEkran:1,ustYok:1,baslik:()=>'Kayıt bilgilerin',ciz(e){c
   e.innerHTML=`<div class="girisKutu"><div class="girisLogo">🪪</div><h1 style="font-size:24px;line-height:30px">Kayıt bilgilerin</h1><p class="soluk kucuk">Aşağıdaki bilgileri kontrol et. <b>Bütün çalışma kayıtların korunuyor.</b></p>
    <div class="kart" id="kgForm">${kayitFormu(p)}</div><button class="btn tam" id="kgTamam">Kaydet ve devam et</button></div>`;
   const yenile=()=>{$('#kgForm').innerHTML=kayitFormu(p);kayitBagla($('#kgForm'),p,yenile)};kayitBagla($('#kgForm'),p,yenile);
-  $('#kgTamam').onclick=()=>{const h=kayitHatasi(p,D.rol==='admin');if(h){toast(h);return}kaydet(true);acilisYonlendir();toast('Kayıt bilgilerin kaydedildi.')}}};
+  $('#kgTamam').onclick=()=>{const h=kayitHatasi(p,D.rol==='admin');if(h){toast(h);return}if(!kaydetBildir('Kayıt bilgilerin kaydedildi.'))return;acilisYonlendir()}}};
 
 // ---------- Okuma ekranı ve bütün kayıtları silme ----------
 EKRAN.kvkkBelge={baslik:()=>'Gizlilik ve KVKK',ciz(e){const k=D.kvkk;
-  e.innerHTML=`<div class="kart"><h3>🔐 Bilgilerin yalnızca sende</h3><ul class="kucuk" style="padding-left:18px;margin:0;line-height:1.6"><li>Uygulamanın internet izni yok; hiçbir bilgi telefondan dışarı gönderilmez.</li><li>Reklam, takip ya da analiz aracı yok.</li><li>Kayıtların telefonun korumalı alanında durur, bulut yedeğine alınmaz.</li></ul>
+  e.innerHTML=`<div class="kart"><h3>🔐 Bilgilerin yalnızca sende</h3><ul class="kucuk" style="padding-left:18px;margin:0;line-height:1.6"><li>Yalnız uygulama dosyaları internetten indirilir; hiçbir bilgin telefondan dışarı gönderilmez.</li><li>Reklam, takip ya da analiz aracı yok.</li><li>Kayıtların yalnız telefonundaki uygulama deposunda durur.</li></ul>
     ${D.rol!=='admin'&&k?`<p class="kucuk soluk" style="margin:8px 0 0">✔️ ${new Date(k.tarih).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})} tarihinde sürüm ${k.s} metinleri onaylandı.</p>`:''}</div>
    <details class="kart metinKart" open><summary><b>📄 Gizlilik Bildirimi ve Aydınlatma Metni</b></summary><div class="hukukMetin">${kvkkAydinlatmaHtml()}</div></details>
    <details class="kart metinKart"><summary><b>📄 Kullanım Koşulları</b></summary><div class="hukukMetin">${kosullarHtml()}</div></details>
@@ -116,5 +116,7 @@ EKRAN.kvkkBelge={baslik:()=>'Gizlilik ve KVKK',ciz(e){const k=D.kvkk;
    <div class="kart" style="margin-top:12px"><h3>🗑️ Bütün kayıtlarımı sil</h3><p class="kucuk soluk">Bu telefondaki bütün KAMPÜS kayıtların (plan, ilerleme, notlar, denemeler, ayarlar) kalıcı olarak silinir ve uygulama ilk açılış hâline döner. Önce <b>Yedek Al</b> ile yedek alabilirsin.</p><button class="btn kirmizi tam" id="kbSil">Bütün kayıtlarımı sil</button></div>`;
   $('#kbPdf').onclick=()=>onizlemeAc('Gizlilik ve KVKK Metinleri',[`<div style="font-size:12px;line-height:1.5">${kvkkAydinlatmaHtml()}</div>`,`<div style="font-size:12px;line-height:1.5">${kosullarHtml()}</div>`],'KAMPUS Gizlilik Metinleri');
   $('#kbSil').onclick=()=>onay('Bütün KAMPÜS kayıtların bu telefondan kalıcı olarak silinsin mi? Bu işlem geri alınamaz.',()=>onay('Emin misin? Planın, ilerlemen, notların ve denemelerin silinecek.',()=>{tumKayitlariSil()},'Evet, hepsini sil'),'Sil')}};
-function tumKayitlariSil(){try{Object.keys(localStorage).filter(k=>k.startsWith('derskocum')||k.startsWith('kampus')).forEach(k=>localStorage.removeItem(k))}catch(x){}
-  window.__silindi=true;if(AND&&AND.tumunuSil){try{AND.tumunuSil()}catch(x){}}location.reload()}
+function tumKayitlariSil(){let kalan=1;try{Object.keys(localStorage).filter(k=>k.startsWith('derskocum')||k.startsWith('kampus')).forEach(k=>localStorage.removeItem(k));kalan=Object.keys(localStorage).filter(k=>k.startsWith('derskocum')||k.startsWith('kampus')).length}catch(x){}
+  let dosyaOk=true;if(AND&&AND.tumunuSil){try{const r=AND.tumunuSil();dosyaOk=(r===undefined||r===null||r===true||r==='tamam')}catch(x){dosyaOk=false}}
+  if(kalan||!dosyaOk){toast('⚠️ Kayıtların bir kısmı silinemedi. Uygulamayı kapatıp tekrar deneyin.');return}
+  window.__silindi=true;location.reload()}

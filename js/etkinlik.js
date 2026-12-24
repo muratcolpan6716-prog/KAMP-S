@@ -18,7 +18,15 @@ const st=document.createElement('style');st.textContent=`
 .srKart.dogru{border-color:#16a34a;background:#dcfce7}.srKart.dogru .srNo{background:#16a34a}
 .srKart.yanlis{border-color:#dc2626;background:#fee2e2}.srKart.yanlis .srNo{background:#dc2626}
 .srAlt{font-size:12px;opacity:.8;margin-top:2px}
-.tekrarHalka{border:2px solid #fecaca}`;document.head.appendChild(st);
+.tekrarHalka{border:2px solid #fecaca}
+.esAciklama{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin-bottom:8px;border-radius:12px;border:2px solid var(--cizgi,#d1d5db);background:var(--kart,#fff);cursor:pointer;font-size:14.5px;line-height:1.35}
+.esAciklama.sec{border-color:#2563eb;background:#dbeafe}.esAciklama.tamam{border-color:#16a34a;background:#f0fdf4;cursor:default}.esAciklama.hata{border-color:#dc2626;animation:etkSalla .3s}
+.esNo{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:#e5e7eb}
+.esAciklama.tamam .esNo{background:#16a34a;color:#fff}
+.esCevap{font-weight:700;color:#15803d;margin-top:4px}.esCevap.kacti{color:#b91c1c}
+.esCipler{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px;position:sticky;bottom:0;background:var(--zemin,#f8fafc);padding:8px 0}
+.esCip{padding:9px 12px;border-radius:99px;border:2px solid #93c5fd;background:#eff6ff;color:#1e3a8a;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.esCip.tamam{display:none}.esCip.hata{border-color:#dc2626;background:#fee2e2;animation:etkSalla .3s}`;document.head.appendChild(st);
 
 const kar=a=>karistir(a);
 const kisalt=(t,n)=>t.length>n?t.slice(0,n-1)+'…':t;
@@ -27,15 +35,13 @@ const RM=n=>{const t=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'
 function ciftSec(L,n){const out=[],sl=new Set(),sg=new Set();for(const x of kar(L)){if(sl.has(x[0])||sg.has(x[1]))continue;sl.add(x[0]);sg.add(x[1]);out.push(x);if(out.length===n)break}return out}
 const ders=k=>KONU[k]&&KONU[k].ders;
 
-// ---- Eşleştirme kaynakları ----
-function esleKaynak(k){const d=ders(k);let L=[],baslik='Kavram ve karşılığını eşleştir';
- if(d==='din'&&window.DIN_TABLO){window.DIN_TABLO.filter(t=>t[0]===k).forEach(t=>L.push(...t[3]));baslik='Kavram ve açıklamasını eşleştir'}
- if(d==='tar'&&window.TARIH_OLAY){const O=window.TARIH_OLAY;const kon=O.filter(x=>x[0]===k);if(kon.length){const orta=kon[0][2];L=O.filter(x=>Math.abs(x[2]-orta)<300).map(x=>[x[1],String(x[2])]);baslik='Olayı yılıyla eşleştir'}}
- if(d==='edb'&&window.EDB_ESER){const E=window.EDB_ESER;const kon=E.filter(x=>x[2]===k);if(kon.length>=2){L=kon.concat(kar(E.filter(x=>x[2]!==k)).slice(0,8)).map(x=>[x[0],x[1]]);baslik='Eseri sanatçısıyla eşleştir'}}
- if(L.length<6){// Bilgi kartlarından kısa olanlar
-  (window.TBILGI||[]).filter(x=>x[0]===k).forEach(x=>{const m=x[1].match(/\[\[([^\]]+)\]\]/);if(!m)return;const cev=m[1].replace(/<[^>]+>/g,'');const cum=x[1].replace(/\[\[[^\]]+\]\]/,'……').replace(/<[^>]+>/g,'');if(cev.length<=40&&cum.length<=95)L.push([cum,cev])});
-  baslik='Boşluğu dolduran ifadeyi eşleştir'}
- const n=window.innerWidth<360?5:6;const s=ciftSec(L,n);return s.length>=4?{baslik,ciftler:s}:null}
+// ---- Eşleştirme kaynakları: solda 1-3 cümlelik olay/açıklama, sağda ona ait kavram, kişi, savaş, eser vb. ----
+function esleKaynak(k){const d=ders(k);const L=[];
+ (window.TBILGI||[]).filter(x=>x[0]===k).forEach(x=>{const m=x[1].match(/\[\[([^\]]+)\]\]/);if(!m)return;const cev=m[1].replace(/<[^>]+>/g,'').trim();
+  if(/^[−\-]?\d/.test(cev)||/yüzyıl|yılında|tarihinde/i.test(cev)||cev.length>38)return; // yıl/sayı karşılıkları alınmaz
+  const cum=x[1].replace(/\[\[[^\]]+\]\]/,'……').replace(/<[^>]+>/g,'').trim();if(cum.length<35||cum.length>210)return;L.push([cum,cev])});
+ if(d==='din'&&window.DIN_TABLO)window.DIN_TABLO.filter(t=>t[0]===k).forEach(t=>t[3].forEach(([kav,ac])=>{if(ac.length>=12)L.push([ac.charAt(0).toLocaleUpperCase('tr')+ac.slice(1)+'.',kav])}));
+ const n=L.length>=7&&Math.random()<.35?7:6;let s=ciftSec(L,n);if(s.length<5)return null;return {baslik:'Açıklamayı ait olduğu kavramla eşleştir',ciftler:s}}
 // Zaman şeridi: olayı yüzyılına yerleştir (yalnız Tarih)
 function seritKaynak(k){if(ders(k)!=='tar'||!window.TARIH_OLAY)return null;const O=window.TARIH_OLAY;const kon=O.filter(x=>x[0]===k);if(!kon.length)return null;const orta=kon[0][2];
  const L=O.filter(x=>Math.abs(x[2]-orta)<500).map(x=>[x[1],RM(Math.ceil(x[2]/100))+'. yy',Math.ceil(x[2]/100)]);const s=ciftSec(L,5);if(s.length<4)return null;s.sort((a,b)=>a[2]-b[2]);return {baslik:'Olayı yüzyılına yerleştir',ciftler:s.map(x=>[x[0],x[1]]),serit:1}}
@@ -64,6 +70,7 @@ function kayit(k,tur,deger){D.etk=D.etk||{};const r=D.etk[k]=D.etk[k]||{};r[tur]
 let zam=null;
 EKRAN.etkinlik={sekme:'dersler',baslik:a=>({esle:'Eşleştirme',serit:'Zaman Şeridi',sirala:'Sıraya Diz'})[(a||{}).tur]||'Etkinlik',ciz(e,a){clearInterval(zam);if(!a||!a.k||!KONU[a.k]){e.innerHTML=bosKart('🧩','Etkinlik seçilmedi','Bir konu açıp alttaki Etkinlikler bölümünden seç.');return}const k=a.k,tur=a.tur;
  if(tur==='sirala')return siraCiz(e,a);
+ if(tur==='esle')return esleCiz(e,a);
  const v=tur==='serit'?seritKaynak(k):esleKaynak(k);if(!v){e.innerHTML=bosKart('🧩','Bu konu için etkinlik hazırlanıyor','');return}
  const SURE=tur==='serit'?60:90;let kalan=SURE,hata=0,secili=null,bitti=0;const sol=kar(v.ciftler.map((c,i)=>[c[0],i])),sag=v.serit?v.ciftler.map((c,i)=>[c[1],i]):kar(v.ciftler.map((c,i)=>[c[1],i]));
  e.innerHTML=`<div class="kart"><div class="etkUst"><b>${esc(v.baslik)}</b><span class="etkSure" id="etkSure">${kalan} sn</span></div><small class="soluk">Soldan birini, sonra sağdan karşılığını seç. ${v.serit?'Yüzyıllar soldan sağa, eskiden yeniye sıralıdır.':''}</small></div>
@@ -80,6 +87,22 @@ EKRAN.etkinlik={sekme:'dersler',baslik:a=>({esle:'Eşleştirme',serit:'Zaman Şe
   const sagMetin=v.ciftler[+b.dataset.g][1],solCevap=v.ciftler[+secili][1];
   if(sagMetin===solCevap){sb.classList.remove('sec');sb.classList.add('tamam');b.classList.add('tamam');secili=null;if($$('.esSag .esBtn:not(.tamam)',e).length===0)son(true)}
   else{hata++;b.classList.add('hata');sb.classList.add('hata');setTimeout(()=>{b.classList.remove('hata');sb.classList.remove('hata')},350)}})}};
+
+function esleCiz(e,a){clearInterval(zam);const k=a.k;const v=esleKaynak(k);if(!v){e.innerHTML=bosKart('🧩','Bu konu için eşleştirme hazırlanıyor','');return}
+ const n=v.ciftler.length,SURE=n*20;let kalan=SURE,hata=0,secili=null,bitti=0;const sag=kar(v.ciftler.map((c,i)=>[c[1],i]));
+ e.innerHTML=`<div class="kart"><div class="etkUst"><b>${esc(v.baslik)}</b><span class="etkSure" id="etkSure">${kalan} sn</span></div><small class="soluk">Önce bir açıklamaya, sonra alttaki karşılığına dokun. ${n} eşleştirme.</small></div>
+  ${v.ciftler.map((c,i)=>`<div class="esAciklama" data-s="${i}"><span class="esNo">${i+1}</span><div><div>${esc(c[0])}</div><div class="esCevap" id="esC${i}"></div></div></div>`).join('')}
+  <div class="esCipler">${sag.map(([t,i])=>`<button class="esCip" data-g="${i}">${esc(t)}</button>`).join('')}</div><div id="etkSonuc"></div>`;
+ const son=(tamam)=>{clearInterval(zam);if(bitti)return;bitti=1;const gec=SURE-kalan;if(tamam)kayit(k,'esle',gec);
+  if(!tamam)v.ciftler.forEach((c,i)=>{const el=$(`#esC${i}`,e);if(el&&!el.textContent){el.textContent='→ '+c[1];el.classList.add('kacti')}});
+  $('#etkSonuc').innerHTML=`<div class="kart" style="margin-top:10px">${tamam?`<b>🎉 Tamamlandı: ${gec} saniye · ${hata} hata</b>`:`<b>⏰ Süre bitti.</b> Doğru karşılıklar kırmızıyla yazıldı.`}<br><small class="soluk">En iyi süren: ${(D.etk&&D.etk[k]&&D.etk[k].esle&&D.etk[k].esle.enIyi!=null)?D.etk[k].esle.enIyi+' sn':'—'}</small>
+   <div class="izgara2" style="margin-top:8px"><button class="btn" id="etkYeni">🔄 Yeni tur</button><button class="btn ikincil" id="etkDon">Konuya dön</button></div></div>`;
+  $('#etkYeni').onclick=()=>esleCiz(e,a);$('#etkDon').onclick=()=>geri()};
+ zam=setInterval(()=>{if(!document.body.contains(e)||mevcut!=='etkinlik'){clearInterval(zam);return}kalan--;const t=$('#etkSure');if(t){t.textContent=kalan+' sn';if(kalan<=15)t.classList.add('az')}if(kalan<=0)son(false)},1000);
+ $$('[data-s]',e).forEach(b=>b.onclick=()=>{if(bitti||b.classList.contains('tamam'))return;$$('[data-s]',e).forEach(x=>x.classList.remove('sec'));b.classList.add('sec');secili=+b.dataset.s});
+ $$('[data-g]',e).forEach(b=>b.onclick=()=>{if(bitti||b.classList.contains('tamam'))return;if(secili==null){toast('Önce yukarıdan bir açıklama seç.');return}
+  const sb=$(`[data-s="${secili}"]`,e);if(v.ciftler[+b.dataset.g][1]===v.ciftler[secili][1]){sb.classList.remove('sec');sb.classList.add('tamam');$(`#esC${secili}`,e).textContent='✓ '+v.ciftler[secili][1];b.classList.add('tamam');secili=null;if($$('.esCip:not(.tamam)',e).length===0)son(true)}
+  else{hata++;b.classList.add('hata');sb.classList.add('hata');setTimeout(()=>{b.classList.remove('hata');sb.classList.remove('hata')},350)}})}
 function siraCiz(e,a){const k=a.k;const v=siraKaynak(k);if(!v){e.innerHTML=bosKart('🧩','Bu konu için sıralama hazırlanıyor','');return}
  const n=v.dogru.length;const kartlar=kar(v.dogru.map((t,i)=>({t,i,alt:v.alt?v.alt[i]:''})));let sira=[],kontrol=0;
  const ciz=()=>{e.innerHTML=`<div class="kart"><b>${esc(v.baslik)}</b><br><small class="soluk">Kartlara sırayla dokun: ilk dokunduğun 1 numara olur. Numarayı kaldırmak için yeniden dokun.</small></div>

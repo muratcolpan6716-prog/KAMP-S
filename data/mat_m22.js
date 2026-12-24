@@ -21,7 +21,6 @@ TBILGI.push(
 ['m22','ax² + bx + c ifadesinin işareti kökler arasında [[a ile ters]] işaretlidir.',['a ile aynı','her zaman pozitif','her zaman negatif'],['baş katsayıya zıt']],
 ['m22','Δ < 0 ise ax² + bx + c ifadesi her x için [[a ile aynı]] işaretlidir.',['a ile ters','sıfır','b ile aynı'],['baş katsayı işaretinde']],
 ['m22','Her x için ax² + bx + c > 0 olması için a > 0 ve [[Δ < 0]] olmalıdır.',['Δ > 0','Δ = 0','a < 0'],['diskriminant negatif']],
-['m22','Her x için ax² + bx + c < 0 olması için a < 0 ve [[Δ < 0]] olmalıdır.',['Δ > 0','a > 0','c > 0'],['diskriminant negatif']],
 ['m22','Çarpım ya da bölüm biçimindeki eşitsizliklerde [[işaret tablosu]] kullanılır.',['sayı doğrusu kullanılmaz','grafik zorunludur','yalnız deneme yapılır'],['tablo']],
 ['m22','İşaret tablosunda çift katlı köklerde işaret [[değişmez]].',['değişir','sıfırlanır','iki kez değişir'],['aynı kalır']],
 ['m22','İşaret tablosunda tek katlı köklerde işaret [[değişir]].',['değişmez','sabit kalır','pozitif olur'],['döner']],

@@ -65,7 +65,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .liste .oge .orta b{display:block;font-weight:700}
 .ilerleme{height:9px;border-radius:9px;background:var(--cizgi);overflow:hidden}
 .ilerleme>i{display:block;height:100%;border-radius:9px;background:var(--ana);transition:width .6s cubic-bezier(.2,.8,.2,1)}
-input[type=text],input[type=number],input[type=date],input[type=search],input[type=time],select,textarea{width:100%;padding:12px;border-radius:12px;border:2px solid var(--cizgi);background:var(--kart);outline:none}
+input[type=text],input[type=url],input[type=number],input[type=date],input[type=search],input[type=time],select,textarea{width:100%;padding:12px;border-radius:12px;border:2px solid var(--cizgi);background:var(--kart);outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--ana)}
 label.alan{display:block;margin:10px 0 4px;font-weight:700;font-size:.9em}
 .anahtar{position:relative;width:50px;height:28px;flex:none}
@@ -595,6 +595,77 @@ body.koyuTema .besmele{color:var(--yazi)}
 q.klasik,.siir{display:block;quotes:none;font-style:italic;margin:6px 0 8px;padding:6px 10px;border-left:3px solid var(--primary,var(--ana));background:rgba(127,127,127,.07);border-radius:0 8px 8px 0;line-height:1.55}
 q.klasik::before,q.klasik::after{content:none}
 .siir small,q.klasik small{display:block;font-style:normal;opacity:.7;margin-top:3px;font-size:.85em}
+/* Yarışma ders seçimi — altıgen petek */
+.yrSecim{text-align:center}.yrSecim h2{margin:4px 0 4px;font-size:20px}
+.yrPetek{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 4px;margin:12px auto 6px;max-width:420px}
+.yrAltigen{width:92px;height:104px;border:0;padding:0 6px;cursor:pointer;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--bg,#e9edf5);color:var(--yazi,#1b2333);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;transition:transform .12s,background .15s,color .15s;-webkit-tap-highlight-color:transparent;position:relative}
+.yrAltigen:active{transform:scale(.94)}
+.yrAltigen .ik{font-size:24px;line-height:1}.yrAltigen .ad{font-size:12.5px;font-weight:800;line-height:1.1}.yrAltigen small{font-size:10px;opacity:.7}
+.yrAltigen.secili{background:linear-gradient(160deg,#f6d36b,#e8b931);color:#0b1a3d}.yrAltigen.secili::after{content:"✓";position:absolute;top:14px;right:22px;font-size:13px;font-weight:900;color:#0b1a3d}
+.yrAltigen.tumu{background:linear-gradient(160deg,#3d5fb0,#0b1a3d);color:#fff}
+.yrAltigen.tumu.secili{background:linear-gradient(160deg,#f6d36b,#e8b931);color:#0b1a3d}
+.yrPetek .yrAltigen:nth-child(odd){margin-top:0}
+@media (max-width:380px){.yrAltigen{width:82px;height:94px}.yrAltigen .ad{font-size:11.5px}}
+/* Yanlışlarım toplu seçim */
+.btn.kotuBtn{background:var(--kotu);color:#fff;border-color:var(--kotu)}
+.btn.kotuBtn:disabled{opacity:.45}
+.yanlisKart.secili{outline:2px solid var(--kotu);outline-offset:-2px}
+.ySecBar{border:1px solid var(--cizgi,#ccc)}
+
+/* 4.4 — Ana sayfa sıkılaştırma (Murat istekleri) */
+.bolumBaslik.satir{flex-wrap:nowrap;gap:6px}
+.bolumBaslik.satir>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;font-size:12px;letter-spacing:.03em}
+.bolumBaslik.satir>button{white-space:nowrap;flex:none;font-size:12px}
+#bugunListe.planIzgara{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#bugunListe .planKare{aspect-ratio:auto;padding:8px;border-radius:16px;gap:2px}
+#bugunListe .planKare .pkIkon{width:28px;height:28px;border-radius:9px;font-size:1em}
+#bugunListe .planKare .tik{width:26px;height:26px;font-size:13px}
+#bugunListe .planKare .pkDers{font-size:13px;line-height:16px;margin-top:2px}
+#bugunListe .planKare .pkKonu{font-size:11px;line-height:14px;-webkit-line-clamp:2}
+#bugunListe .planKare .pkAlt{font-size:11px;margin-top:2px}
+#bugunListe .planKare .pkTel{position:static;align-self:flex-start;font-size:10px}
+@media (min-width:600px){#bugunListe.planIzgara{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#heroKart{padding:10px 14px}
+#heroKart .buyuk{font-size:22px;line-height:28px}
+#heroKart>.satir+.satir{margin-top:4px!important}
+#cekmece aside button{font-size:16px;padding:7px 12px;min-height:42px;white-space:normal}
+#cekmece aside button i{width:26px;flex:none}
+.adimKart h3{display:flex;align-items:center;gap:8px}
+.adimNo{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--primary,var(--ana));color:var(--on-primary,#fff);font-size:14px;font-weight:800;flex:none}
+.adimKart textarea{width:100%;box-sizing:border-box;border-radius:12px;border:1px solid var(--line,var(--cizgi));padding:10px;font:inherit;margin-bottom:8px;background:var(--kart);color:inherit}
+#heroKart>.satir+.satir small{font-size:11.5px;line-height:1.3;text-align:right}
+#heroKart .yz{font-size:15px}
+.alan input[type=url]{display:block;width:100%;box-sizing:border-box;margin-top:6px}
+.cozum .ilgili{margin-top:8px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);font-size:.95em}
+
+/* 4.4.1 — Kalite taraması: başlıklar kesilmez, dokunma alanları büyür */
+#sayac,#seviyeRozet{min-height:36px;align-items:center}
+#ust.dar #sayac{display:none}
+#ust.dar #ustBaslik b{font-size:20px;line-height:26px}
+#ust.dar #seviyeRozet.adRozet{width:38px;height:38px;min-height:38px;padding:0;border-radius:50%}
+#ust.dar #seviyeRozet.adRozet span{display:none}
+#ust.dar #seviyeRozet.adRozet::before{content:attr(data-harf);font-size:14px;font-weight:800}
+@media (max-width:350px){#ustBaslik b{font-size:18px}#ust.dar #ustBaslik b{font-size:17px}#ust:not(.dar) #seviyeRozet.adRozet{padding:4px 8px;font-size:12px}#ust:not(.dar) #sayac{padding:4px 8px}}
+.link{min-height:36px;min-width:36px}
+.planKare .tik,.blok .tik,.tik{position:relative}
+.planKare .tik::after,.blok .tik::after{content:"";position:absolute;inset:-9px}
+.barBtn input[type=color]{height:36px;min-height:36px}
+.czTablo{display:block;width:fit-content;max-width:100%;overflow-x:auto}
+#imzaBar .kucuk{font-size:11px}
+#bugunListe .planKare .pkDers{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#bugunListe .planKare .pkKonu{flex:none;max-height:28px}#bugunListe .planKare .pkAlt{margin-top:auto}
+
+/* 4.5 — Ana sayfada tek ana iş, çözümde şık açıklamaları */
+.simdiKart{border:2px solid var(--primary,var(--ana));padding:12px 14px}
+.simdiEt{display:block;font-weight:800;color:var(--primary,var(--ana));margin-bottom:6px;font-size:13px}
+.simdiUst{display:flex;gap:12px;align-items:center;margin-bottom:10px}.simdiUst .em{font-size:28px;line-height:1;flex:none}.simdiUst b{display:block;font-size:1.05em;line-height:1.3}.simdiUst small{display:block;line-height:1.45}
+.simdiDiger{margin-top:6px;display:flex;flex-direction:column;align-items:flex-start}.simdiDiger .link{text-align:left;font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+details.ilgili summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}details.ilgili ul{margin:0;padding-left:18px;line-height:1.55}details.ilgili li{margin-bottom:6px}
+.ozetMadde{padding-left:18px;line-height:1.6}.ozetMadde li{margin-bottom:6px}
+
+/* 4.7.0: en küçük yazı 11 px; küçük yuvarlak düğmelerde dokunma alanı 44 px */
+#sayac small{font-size:max(11px,.75em)}.tablo th{font-size:max(11.5px,.82em)}
+#bugunListe .planKare .tik::after{inset:-9px}
 
 /* iPhone: bildirim ayarı Ana Ekran uygulamasında desteklenmez */
 html.iphone label:has([data-ay=bildirim]),html.iphone label:has(#bSaat),html.iphone .ayarSatir:has([data-ay=bildirim]),html.iphone .ayarSatir:has(#bSaat){display:none!important}

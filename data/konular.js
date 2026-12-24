@@ -118,7 +118,9 @@ window.DERSLER = [
   ['f5','Sanat Felsefesi',10,'T'],['f6','Din Felsefesi',10,'T'],['f7','Siyaset Felsefesi',11,'T'],['f8','Bilim Felsefesi',11,'T'],
   ['f9','Felsefe Tarihi (İlk Çağ’dan 20. Yüzyıla)',11,'SÖZ'],['f10','Mantığa Giriş ve Klasik Mantık',11,'SÖZ'],['f11','Mantık ve Dil, Sembolik Mantık',11,'SÖZ'],
   ['f12','Psikoloji Bilimini Tanıma',11,'SÖZ'],['f13','Psikolojinin Temel Süreçleri',11,'SÖZ'],['f14','Ruh Sağlığının Temelleri',11,'SÖZ'],
-  ['f15','Sosyolojiye Giriş ve Birey-Toplum',11,'SÖZ'],['f16','Toplumsal Yapı, Değişme ve Kurumlar',11,'SÖZ']]},
+  ['f15','Sosyolojiye Giriş ve Birey-Toplum',11,'SÖZ'],['f16','Toplumsal Yapı, Değişme ve Kurumlar',11,'SÖZ'],
+  ['f17','Çevre Sorunları ve Felsefe',11,'SÖZ'],['f18','Teknoloji ve Hayat',11,'SÖZ'],['f19','Akıl ve İnanç',11,'SÖZ'],
+  ['f20','Edebiyat ve Felsefe',11,'SÖZ'],['f21','Hayatın Anlamı',11,'SÖZ'],['f22','Hukuk ve Felsefe',11,'SÖZ']]},
  {id:'din', ad:'Din Kültürü ve Ahlak Bilgisi', renk:'#3a86ff', ikon:'🕌', akis:'tam', konular:[
   ['d1','Bilgi, İnanç ve İslam’da Bilgi Kaynakları',9,'T'],['d2','Din, İman ve İslam’ın İnanç Esasları',9,'T'],['d3','İslam’da İbadetler',9,'T'],['d4','İslam’da Ahlak ve Değerler',9,'T'],
   ['d6','Allah-İnsan İlişkisi ve Allah’ı Tanımak',10,'T'],['d17','İslam’ın Evrensel Mesajları: Adalet, Barış, Çevre ve Teknoloji',10,'T'],['d5','Hz. Muhammed, Gençlik ve Sahabe',10,'T'],['d8','İslam Düşüncesinde İtikadi, Siyasi ve Fıkhi Yorumlar',10,'T'],

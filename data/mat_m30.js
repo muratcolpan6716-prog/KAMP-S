@@ -7,7 +7,6 @@ TBILGI.push(
 ['m30','cos(x + y) = cos x·cos y − [[sin x·sin y]]dir.',['sin x·cos y','cos x·sin y','sin x + sin y'],['sin x sin y']],
 ['m30','cos(x − y) = cos x·cos y + [[sin x·sin y]]dir.',['sin x·cos y','−sin x·sin y','cos x·sin y'],['sin x sin y']],
 ['m30','tan(a + b) = (tan a + tan b)/(1 − [[tan a·tan b]])dir.',['tan a + tan b','tan a − tan b','cot a·cot b'],['tan a tan b']],
-['m30','tan(a − b) = (tan a − tan b)/(1 + [[tan a·tan b]])dir.',['tan a − tan b','cot a·cot b','tan a + tan b'],['tan a tan b']],
 ['m30','sin 2a = [[2sin a·cos a]]dır.',['sin²a − cos²a','2sin²a','sin a + cos a'],['iki sin a cos a']],
 ['m30','cos 2a = cos²a − [[sin²a]]dır.',['2sin a','cos a','2cos²a'],['sin kare a']],
 ['m30','cos 2a = [[2cos²a − 1]] biçiminde de yazılabilir.',['1 − 2cos²a','2cos²a + 1','cos²a + 1'],['2cos²a−1']],

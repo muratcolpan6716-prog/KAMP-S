@@ -46,7 +46,6 @@ TSORU.push(
 ['m29',6,'f(x) = 3sin(4x − 1) + 2 fonksiyonunun esas periyodu aşağıdakilerden hangisidir?',['π/4','π/2','π','2π','8π'],1,'2π/4 = π/2.'],
 ['m29',6,'f(x) = 5 − 3cos 2x fonksiyonunun alabileceği en büyük değer kaçtır?',['2','3','5','7','8'],4,'cos 2x = −1 ⇒ 5 + 3 = 8.',8],
 ['m29',6,'θ dar açı ve sin θ = 5/13 olduğuna göre tan θ kaçtır?',['5/12','12/13','12/5','13/12','5/13'],0,'cos θ = 12/13 ⇒ tan θ = 5/12.',5/12],
-['m29',7,'−1110° lik açının esas ölçüsü kaç derecedir?',['30','60','300','330','150'],3,'−1110 + 4·360 = 330°.',330],
 ['m29',7,'Aşağıdaki birim çemberde P noktası verilmiştir.'+bc(150,'P')+'P noktasının apsisi ile ordinatının çarpımı kaçtır?',['−√3/4','−1/4','√3/4','1/2','−√3/2'],0,'P = (cos 150°, sin 150°) = (−√3/2, 1/2) ⇒ çarpım −√3/4.'],
 ['m29',8,'π < x < 3π/2 ve tan x = 3/4 olduğuna göre sin x + cos x kaçtır?',['−7/5','−1/5','1/5','7/5','−3/5'],0,'III. bölge: sin x = −3/5, cos x = −4/5 ⇒ −7/5.',-7/5],
 ['m29',8,'sin x + cos x = 1/3 olduğuna göre sin x · cos x kaçtır?',['−8/9','−4/9','−1/3','4/9','2/9'],1,'(sin x + cos x)² = 1 + 2sin x cos x = 1/9 ⇒ sin x cos x = −4/9.',-4/9],

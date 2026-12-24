@@ -20,7 +20,6 @@ window.TBILGI.push(
 ['pt6','İletkenin direnci [[R = ρ · L / A]] bağıntısıyla bulunur.',['R = ρ · A / L','R = L / ρ','R = ρ · L · A'],['ρL/A']],
 ['pt6','Bir direncin harcadığı elektriksel güç [[P = I² · R]] (ya da V·I) ile hesaplanır.',['P = I / R','P = R / I','P = V / I'],['güç']],
 ['pt6','Lambanın parlaklığı harcadığı [[güçle]] orantılıdır.',['direnciyle her zaman','rengiyle','boyuyla'],['güç']],
-['pt6','Seri bağlı üreteçlerin toplam gerilimi, üreteç gerilimlerinin [[toplamına]] eşittir.',['farkına','en büyüğüne','çarpımına'],['toplam']],
 ['pt6','Özdeş üreteçler paralel bağlanırsa toplam gerilim [[bir üretecin gerilimine eşit]] olur ama kullanım süresi artar.',['toplam gerilim artar','sıfırlanır','yarıya iner'],['tek üreteç gerilimi']],
 ['pt6','Devrede direnci sıfır olan bir yol varsa akım o yolu tercih eder; buna [[kısa devre]] denir.',['açık devre','paralel devre','seri devre'],['kısa devre']],
 ['pt6','Sigorta, devreden aşırı akım geçtiğinde [[devreyi keserek]] cihazları korur.',['akımı artırarak','gerilimi yükselterek','direnci sıfırlayarak'],['devreyi açar']],

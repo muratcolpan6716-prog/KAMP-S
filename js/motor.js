@@ -2,9 +2,6 @@
 'use strict';
 // ---------- Cevap karşılaştırma (boşluk doldurma) ----------
 function normal(s){return String(s||'').toLocaleLowerCase('tr').replace(/[’'`´]/g,'').replace(/[çğıöşüâîû]/g,c=>({'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u','â':'a','î':'i','û':'u'}[c])).replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim()}
-function mesafe(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const q=[i];for(let j=1;j<=n;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[n]}
-function cevapUyar(yaz,b){const y=normal(yaz);if(!y)return false;const ys=y.replace(/ /g,'');
-  return [b.c,...b.alt].some(c=>{const n=normal(c),ns=n.replace(/ /g,'');if(y===n||ys===ns)return true;const tol=ns.length>=9?2:ns.length>=5?1:0;return mesafe(ys,ns)<=tol})}
 const bosluk=b=>b.on+'<span class="bosYer">……</span>'+b.son;
 const tamCumle=b=>b.on+'<b>'+esc(b.c)+'</b>'+b.son;
 const yanlisCumle=(b,w)=>b.on+w+b.son;
@@ -12,21 +9,16 @@ const duz=s=>String(s).replace(/<[^>]+>/g,'');
 
 // ---------- Görülme takibi (aynı soruların sık tekrarını önler) ----------
 function gor(id){if(Array.isArray(id)){id.forEach(gor);return}D.gorulen[id]=Date.now()}
-function enAzGorulen(L,n){return karistir(L).sort((a,b)=>(D.gorulen[a.id]||0)-(D.gorulen[b.id]||0)).slice(0,n)}
 
 // ---------- Bilgi bankasından öğe üretimi ----------
 function dyOge(b){const dogru=Math.random()<.5||!b.y.length;const w=dogru?null:karistir(b.y)[0];return {t:'dy',f:b.id,k:b.k,s:dogru?b.on+b.c+b.son:yanlisCumle(b,w),dogru,duz:b.on+b.c+b.son}}
 function bosOge(b){return {t:'bos',f:b.id,k:b.k,on:b.on,son:b.son,c:b.c,alt:b.alt,s:karistir([b.c,...karistir(b.y).slice(0,2)])}}
 function kartOge(b){return {t:'kart',f:b.id,k:b.k,on:b.on,son:b.son,c:b.c,y:(b.y||[]).slice(0,3)}}
 function surGrubu(L){return {t:'sur',k:L[0].k,grup:L.map(b=>({f:b.id,on:b.on,son:b.son,c:b.c})),havuz:karistir(L.map(b=>b.c))}}
-function benzersizCevap(L,n){const out=[],gorulen=new Set();for(const b of L){const k=normal(b.c);if(gorulen.has(k))continue;gorulen.add(k);out.push(b);if(out.length>=n)break}return out}
 // Üretilen 5 seçenekli sorular
 function mcGen(q,o,a,c,sv,f){return {t:'mc',id:'g'+hash(q+o.join('|')),q,o,a,c,sv,kay:'gen',f}}
 let KUL=new Set(),KULSAY={};
 function secBilgi(L,n){const say=id=>KULSAY[id]||0;const c=karistir(L.filter(b=>b.y.length)).sort((a,b)=>say(a.id)-say(b.id)||(D.gorulen[a.id]||0)-(D.gorulen[b.id]||0));const sec=c.slice(0,n);sec.forEach(b=>{KUL.add(b.id);KULSAY[b.id]=say(b.id)+1});return karistir(sec)}
-function g1Bosluk(b,L){const sayi=/\d/.test(b.c);const digerC=karistir(L.filter(x=>normal(x.c)!==normal(b.c)&&/\d/.test(x.c)===sayi).map(x=>x.c));let ops=[b.c,...karistir(b.y)];for(const c of digerC){if(ops.length>=5)break;if(!ops.some(o=>normal(o)===normal(c)))ops.push(c)}
-  if(ops.length<5)return null;ops=ops.slice(0,5);const s=karistir(ops);
-  return mcGen('Aşağıdaki cümlede boş bırakılan yere hangisi getirilmelidir?<div class="oncul">'+bosluk(b)+'</div>',s,s.indexOf(b.c),'Doğrusu: '+duz(tamCumle(b)),5,[b.id])}
 function satirMetin(x){return x.dogru?x.b.on+x.b.c+x.b.son:yanlisCumle(x.b,x.w)}
 function duzeltme(x){return x.dogru?'Doğru.':'Yanlış: “'+x.w+'” değil, “'+x.b.c+'” olmalı.'}
 function g4Dogru(L,ters){ // ters=false: hangisi doğru (1 doğru 4 yanlış) · ters=true: hangisi yanlış (4 doğru 1 yanlış)
@@ -64,11 +56,17 @@ function kronoloji(L,n){let aday=karistir(L.map(yilBilgi).filter(Boolean)).filte
   if(set.size<5)return null;const o=[...set].sort();
   return mcGen(sec.map((x,i)=>`<b>${ROMEN[i]}.</b> ${x.metin}`).join('<br>')+'<br><br>Yukarıdaki gelişmelerin <u>yaşanış sırası</u> aşağıdakilerin hangisinde doğru verilmiştir?',o,o.indexOf(dogru),'Doğru sıra: '+dogruSira.map(i=>ROMEN[i]+' ('+sec[i].yil+')').join(' → '),n>=5?10:9,sec.map(x=>x.b.id))}
 // El yazımı sorular (şıkları karıştırılır; öncüllü/kronoloji şıkları sabit kalır)
-function sabitSira(o){return o.some(x=>/^(Yalnız [IV]+$|[IV]+ ve [IV]+$|[IV]+, [IV]+ ve [IV]+$|[IV]+( - [IV]+)+$)/.test(String(x).trim()))}
-function soruHazirla(q){if(q.gen||sabitSira(q.o))return {...q};const idx=karistir([0,1,2,3,4]);return {...q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a)}}
-function elSec(k,n,svMin,svMax){const L=HAVUZ.filter(q=>q.k===k&&q.sv>=svMin&&q.sv<=svMax);
+function sabitSira(o){return o.every(x=>/^(I|II|III|IV|V)$/.test(String(x).trim()))||o.some(x=>/^(Yalnız [IV]+$|[IV]+ ve [IV]+$|[IV]+, [IV]+ ve [IV]+$|[IV]+( - [IV]+)+$)/.test(String(x).trim()))}
+// Öncüllü şıklar (Yalnız I, I ve II…) mantıklı sıraya dizilir; doğru cevap hep aynı harfte kalmaz
+const ROMA={I:1,II:2,III:3,IV:4,V:5};function oncAnahtar(x){const m=String(x).match(/\b(IV|V|I{1,3})\b/g)||[];return m.map(r=>ROMA[r]||9)}
+function oncSirala(o){return o.map((x,j)=>({x,j,k:oncAnahtar(x)})).sort((a,b)=>a.k.length-b.k.length||a.k.join(',').localeCompare(b.k.join(','),undefined,{numeric:true})||a.j-b.j)}
+function soruHazirla(q){if(q.gen||q.sabit)return {...q};if(sabitSira(q.o)){const S=oncSirala(q.o);return {...q,o:S.map(z=>z.x),a:S.findIndex(z=>z.j===q.a)}}const idx=karistir([0,1,2,3,4]);return {...q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a)}}
+// Doğru şıkkı öbürlerinden belirgin uzun olan sorular cevabı ele verebilir; eşit sayıda görülmüş sorular içinde sona bırakılır
+function uzunSik(q){const u=q.o.map(x=>String(x).replace(/<[^>]+>/g,'').length);const d=u[q.a];return d>12&&d>1.3*Math.max(...u.filter((_,j)=>j!==q.a))}
+function dengeliSec(L,n){return karistir(L).map(q=>[q,D.gorulen[q.id]||0,uzunSik(q)?1:0,n>=12&&q.sv<9?1:0]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]||a[3]-b[3]).slice(0,n).map(x=>x[0])}
+function elSec(k,n,svMin,svMax){let L=HAVUZ.filter(q=>q.k===k&&q.sv>=svMin&&q.sv<=svMax);
   // Önce kazanıma göre yeniden yazılmış sorular; eski sorular yalnızca eksik kalırsa kullanılır
-  const yeni=enAzGorulen(L.filter(q=>q.yeni),n);const eski=yeni.length<n?enAzGorulen(L.filter(q=>!q.yeni),n-yeni.length):[];return yeni.concat(eski).map(soruHazirla)}
+  const yeni=dengeliSec(L.filter(q=>q.yeni),n);const eski=yeni.length<n?dengeliSec(L.filter(q=>!q.yeni),n-yeni.length):[];return yeni.concat(eski).map(soruHazirla)}
 function uretVar(fn,adet,dene){const out=[];let t=0;while(out.length<adet&&t<adet*6){t++;const q=fn();if(q&&!out.some(x=>x.q===q.q))out.push(q)}return out}
 function testSet(k,plan){ // plan: {el:[n,svMin,svMax], uretim:[[fonksiyon,adet],...]}
   KUL=new Set();KULSAY={};const L=BILGI[k]||[];const out=[];
@@ -77,10 +75,10 @@ function testSet(k,plan){ // plan: {el:[n,svMin,svMax], uretim:[[fonksiyon,adet]
   if(plan.gen&&window.GEN&&matGenler(k).length)out.push(...genSet(k,plan.gen,plan.zor||0));
   const hedef=plan.toplam;let t=0;while(out.length<hedef&&t<80){t++;const q=[()=>oncullu(L,4),()=>g4Dogru(L,true),()=>sayma(L,4),()=>oncullu(L,5,true)][t%4]();if(q&&!out.some(x=>x.q===q.q))out.push(q)}
   return karistir(out).slice(0,hedef)}
-const KOMANDO_PLAN={toplam:25,el:[8,4,7],uretim:[[L=>g4Dogru(L,true),4],[L=>oncullu(L,4),5],[L=>kronoloji(L,4),3],[L=>sayma(L,4),3],[L=>oncullu(L,4,true),2]]};
-const BORDO_PLAN={toplam:35,el:[10,8,10],uretim:[[L=>oncullu(L,5),7],[L=>oncullu(L,5,true),5],[L=>sayma(L,5),5],[L=>kronoloji(L,5),5],[L=>g4Dogru(L,true),3]]};
-const MAT_KOMANDO={toplam:25,el:[8,4,7],gen:12,uretim:[[L=>g4Dogru(L,true),2],[L=>oncullu(L,4),3]]};
-const MAT_BORDO={toplam:35,el:[10,8,10],gen:18,zor:2,uretim:[[L=>oncullu(L,5),4],[L=>oncullu(L,5,true),3]]};
+const KOMANDO_PLAN={toplam:25,el:[10,8,10],zor:2,uretim:[[L=>g4Dogru(L,true),4],[L=>oncullu(L,4),5],[L=>kronoloji(L,4),3],[L=>sayma(L,4),3],[L=>oncullu(L,4,true),2]]};
+const BORDO_PLAN={toplam:35,el:[12,8,10],zor:3,uretim:[[L=>oncullu(L,5),7],[L=>oncullu(L,5,true),5],[L=>sayma(L,5),5],[L=>kronoloji(L,5),5],[L=>g4Dogru(L,true),3]]};
+const MAT_KOMANDO={toplam:25,el:[10,8,10],gen:12,zor:2,uretim:[[L=>g4Dogru(L,true),2],[L=>oncullu(L,4),3]]};
+const MAT_BORDO={toplam:35,el:[12,8,10],gen:18,zor:3,uretim:[[L=>oncullu(L,5),4],[L=>oncullu(L,5,true),3]]};
 // Üreticisi olan sözel/fen konularında testlere üretilmiş sorular da katılır
 function genPlan(plan,k,n){return window.GEN&&matGenler(k).length?Object.assign({},plan,{gen:n}):plan}
 function matKonu(k){return KONU[k]&&KONU[k].ders==='mat'}
@@ -91,7 +89,7 @@ function genSet(k,n,zorMin){const gens=window.GEN?matGenler(k):[];const out=[];l
 // ---------- Konu durumu ----------
 const ESIKLER={pratik:70,dy:70,sur:70,kart:100,komando:70,isinma:70,bordo:80};
 const ESKI_ASAMA={temel:'dy',kar:'dy',bos:'dy'};
-function konuDurum(k){const akis=konuAkis(k);let s=D.konu[k];if(!s||!s.asama){s=D.konu[k]=Object.assign({asama:ASAMALAR[akis]?ASAMALAR[akis][0]:'yok',tur:1,deneme:{},en:{},d:0,y:0},s||{})}
+function konuDurum(k){const akis=konuAkis(k);let s=D.konu[k];if(!s||!s.asama||(s.asama==='yok'&&akis!=='yok')){s=D.konu[k]=Object.assign({asama:ASAMALAR[akis]?ASAMALAR[akis][0]:'yok',tur:1,deneme:{},en:{},d:0,y:0},s||{});if(s.asama==='yok'&&ASAMALAR[akis])s.asama=ASAMALAR[akis][0]}
   if(ESKI_ASAMA[s.asama])s.asama=ESKI_ASAMA[s.asama];
   if(akis!=='yok'&&!ASAMALAR[akis].includes(s.asama))s.asama=ASAMALAR[akis][0];return s}
 function asamaSira(k){const a=ASAMALAR[konuAkis(k)]||[];return a.indexOf(konuDurum(k).asama)}
@@ -118,9 +116,9 @@ function oturumBaslat(tur,k){let ogeler=[];const A=ASAMALAR[konuAkis(k)]||[];
   else if(tur==='kart')ogeler=karistir(bilgiIdle(k,turBilgileri(k,'kart'))).map(kartOge);
   else if(tur==='sur'){const sec=karistir(bilgiIdle(k,turBilgileri(k,'sur')));for(let i=0;i+5<=sec.length;i+=5)ogeler.push(surGrubu(sec.slice(i,i+5)))}
   else if(tur==='komando')ogeler=konuAkis(k)==='uretec'?genSet(k,25,2):testSet(k,matKonu(k)?MAT_KOMANDO:genPlan(KOMANDO_PLAN,k,6));
-  else if(tur==='bordo')ogeler=konuAkis(k)==='uretec'?genSet(k,35,2):testSet(k,matKonu(k)?MAT_BORDO:genPlan(BORDO_PLAN,k,8));
+  else if(tur==='bordo')ogeler=konuAkis(k)==='uretec'?genSet(k,35,3):testSet(k,matKonu(k)?MAT_BORDO:genPlan(BORDO_PLAN,k,8));
   else if(tur==='isinma')ogeler=genSet(k,15,0);
-  else if(tur==='pratik')ogeler=genSet(k,20,0);
+  else if(tur==='pratik'){KUL=new Set();KULSAY={};const el=elSec(k,8,1,10);ogeler=karistir(el.concat(genSet(k,20-el.length,0)))}
   if(!ogeler.length){toast('Bu bölüm için içerik hazırlanıyor.');return}
   ogeler.forEach(o=>{if(o.id)gor(o.id);if(o.f)gor(o.f);if(o.grup)o.grup.forEach(g=>gor(g.f))});
   D.sonKonu=k;D.oturum={id:Date.now(),tur,konu:k,ogeler,cevap:ogeler.map(()=>null),i:0,bas:Date.now()};kaydet(true);git('oturum')}
@@ -136,7 +134,8 @@ function yanlisEkle(o,k,secim){if(D.oturum&&D.oturum.tur==='yanlis')return;const
   if(D.yanlis.some(w=>!w.ogrenildi&&w.anahtar===anahtar))return;
   const veri=JSON.parse(JSON.stringify(o));D.yanlis.unshift({id:'y'+Date.now()+Math.floor(Math.random()*1e4),t:o.t,konu:k,anahtar,veri,secim,tarih:Date.now(),kutu:0,vade:Date.now()+864e5,ogrenildi:false});if(D.yanlis.length>600)D.yanlis.length=600}
 function oturumBitir(){const O=D.oturum;if(!O)return;const log=bugunLog();let d=0,top=0;
-  O.ogeler.forEach((o,i)=>{const c=O.cevap[i];const p=ogePuan(o);const dd=ogeDogruSayisi(o,c);top+=p;d+=dd;
+  let bos=0;O.ogeler.forEach((o,i)=>{const c=O.cevap[i];const p=ogePuan(o);const dd=ogeDogruSayisi(o,c);top+=p;d+=dd;
+    if(c==null||(o.t==='kart'&&!kartBitti(c))){bos++;return}
     if(o.id)gor(o.id);if(o.f)gor(o.f);if(o.grup)o.grup.forEach(g=>gor(g.f));
     if(o.t!=='kart'){log.soru+=p;log.dogru+=dd}
     const k=o.k||O.konu;if(k&&D.konu[k]&&o.t!=='kart'){D.konu[k].d+=dd;D.konu[k].y+=p-dd}
@@ -145,7 +144,7 @@ function oturumBitir(){const O=D.oturum;if(!O)return;const log=bugunLog();let d=
     else if(o.t!=='kart'&&dd<p)yanlisEkle(o,k,c&&c.v)});
   const yuzde=top?Math.round(d/top*100):0;const sure=Math.round((Date.now()-O.bas)/1000);const esik=ESIKLER[O.tur]||70;
   log.test++;log.dk+=Math.min(150,Math.round(sure/60));
-  const sonuc={id:O.id,tarih:Date.now(),tur:O.tur,konu:O.konu,d,top,yuzde,esik,sureSn:sure,gecti:yuzde>=esik,ogeler:O.ogeler,cevap:O.cevap};
+  const sonuc={id:O.id,tarih:Date.now(),tur:O.tur,konu:O.konu,d,top,yuzde,esik,sureSn:sure,gecti:yuzde>=esik,ogeler:O.ogeler,cevap:O.cevap,bos};
   if(O.konu&&O.tur!=='yanlis'){const s=konuDurum(O.konu);s.deneme[O.tur]=(s.deneme[O.tur]||0)+1;s.en[O.tur]=Math.max(s.en[O.tur]||0,yuzde);s.son=Date.now();
     if(O.tur===s.asama&&sonuc.gecti){const a=ASAMALAR[konuAkis(O.konu)];s.asama=a[a.indexOf(s.asama)+1];sonuc.yeniAsama=s.asama;if(s.asama==='tamam'){s.tamamT=Date.now();sonuc.fetih=true}}
     planIsaretle(O.konu)}

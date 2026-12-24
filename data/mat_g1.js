@@ -29,7 +29,6 @@ TBILGI.push(
 ['g1','ABC üçgeninde B ve C dış açıortaylarının kesişiminde oluşan açı [[90° − A/2]]dir.',['90° + A/2','A','180° − A/2'],['90−A/2']],
 ['g1','Bir iç ve bir dış açıortayın kesişiminde oluşan açı, üçüncü köşedeki açının [[yarısına]] eşittir.',['iki katına','tümlerine','bütünlerine'],['A/2']],
 ['g1','Kenarları karşılıklı paralel olan iki açı ya [[eşit ya da bütünlerdir]].',['tümlerdir','her zaman eşittir','her zaman bütünlerdir'],['eş veya bütünler']],
-['g1','Kenarları karşılıklı dik olan iki açı ya [[eşit ya da bütünlerdir]].',['tümlerdir','farkı 90°dir','toplamı 90°dir'],['eş veya bütünler']],
 ['g1','İçbükey dörtgende (ok ucu şeklinde) içteki açı, diğer üç açının [[toplamına]] eşittir (360° kuralıyla).',['farkına','yarısına','iki katına'],['toplamı']],
 ['g1','Bir açının tümlerinin ölçüsü 90° − x, bütünlerinin ölçüsü [[180° − x]]dir.',['90° + x','360° − x','x − 90°'],['180−x']],
 ['g1','Bir açının bütünleri her zaman tümlerinden [[90°]] fazladır.',['45°','180°','60°'],['dik açı kadar']],

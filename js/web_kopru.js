@@ -28,8 +28,11 @@
     document.body.appendChild(k);setTimeout(()=>{window.print();setTimeout(()=>k.remove(),1500)},300)}
   window.Android={
     yedekOku(){try{return localStorage.getItem(YEDEK)||''}catch(e){return ''}},
-    // ikinci bir kopya: ana kayıt bozulursa buradan geri gelir
-    yedekYaz(s){try{if(typeof s==='string'&&s.length>20)localStorage.setItem(YEDEK,s)}catch(e){}return true},
+    // İkinci kopya: ana kayıt bozulursa buradan geri gelir. Depo dolarsa ikinci kopya silinip yer açılır, ana kayıt yeniden denenir; sonuç dürüstçe bildirilir.
+    yedekYaz(s){
+      if(typeof s!=='string'||s.length<60)return 'hata: boş veri yazılmadı';
+      try{localStorage.setItem(YEDEK,s);if(localStorage.getItem(ANAHTAR)===s)return true}catch(e){}
+      try{localStorage.removeItem(YEDEK);localStorage.setItem(ANAHTAR,s);return localStorage.getItem(ANAHTAR)===s?true:'hata: kayıt doğrulanamadı'}catch(e){return 'hata: telefonun tarayıcı deposu dolu'}},
     eskiYedekleriTemizle(s){return this.yedekYaz(s)},
     tumunuSil(){try{localStorage.removeItem(YEDEK)}catch(e){}return true},
     dosyaKaydet(ad,b64,mime){paylasDosya(b64Blob(b64,mime),ad,'KAMPÜS');return 'Paylaş menüsünden “Dosyalar’a Kaydet”i seçebilirsin'},
@@ -46,6 +49,31 @@
     rolAyarla(){return true},geriSayimAyarla(){return true}
   };
   window.IPHONE=true;
+  // ---------- Ekrana Simge Ekle ----------
+  // Apple, bir düğmenin simgeyi kendiliğinden eklemesine izin vermez; orada telefonun kendi menüsüne götüren kısa yol gösterilir.
+  // Chrome / Edge (Android, bilgisayar) izin verdiği için orada tek dokunuşla eklenir.
+  let istem=null;
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();istem=e});
+  window.addEventListener('appinstalled',()=>{istem=null;try{toast('KAMPÜS simgesi eklendi.')}catch(e){}});
+  const simgeden=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+  const PAY='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 10H5v11h14V10h-2"/></svg>',ART='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>',NOK='<b style="font-size:20px;line-height:1">•••</b>';
+  function tarayici(){const u=navigator.userAgent;const ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);
+    const baska=/CriOS|FxiOS|EdgiOS|OPiOS|OPT\//.test(u),safari=ios&&!baska&&/Version\/[\d.]+.*Safari/.test(u);const v=+(u.match(/Version\/(\d+)/)||[0,0])[1];return {ios,baska,safari,v,ipad:/iPad|Macintosh/.test(u)}}
+  window.simgeEkle=async function(){
+    if(simgeden()){modal('<div style="text-align:center"><img src="apple-touch-icon.png" width="84" height="84" alt="" style="border-radius:18px"><h2>Simge zaten ekli ✅</h2><p>Uygulamayı şu anda ana ekrandaki KAMPÜS simgesinden kullanıyorsun.</p></div><button class="btn tam" onclick="modalKapat()">Tamam</button>');return}
+    if(istem){const i=istem;istem=null;i.prompt();try{await i.userChoice}catch(e){}return}
+    const t=tarayici();const adres=location.href.split('#')[0].split('?')[0].replace(/index\.html$/,'');
+    const A=(ik,m)=>`<li style="display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--cizgi)"><span style="flex:0 0 46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--ana,#1f5fae);color:#fff">${ik}</span><span>${m}</span></li>`;
+    let L;
+    if(t.ios&&!t.safari&&!t.baska)L=[A('1','Aşağıdaki <b>Bağlantıyı kopyala</b> düğmesine dokun.'),A('2','<b>Safari</b>’yi aç, adres çubuğuna yapıştır ve git.'),A('3','Orada yine sol menüden <b>Ekrana Simge Ekle</b>’ye dokun.')];
+    else if(t.ios)L=[t.safari&&t.v>=26&&!t.ipad?A(NOK,'Adres çubuğunun yanındaki <b>•••</b> düğmesine, sonra <b>Paylaş</b>’a dokun. (••• yoksa doğrudan Paylaş simgesine dokun.)'):A(PAY,t.safari&&!t.ipad?'Ekranın altındaki <b>Paylaş</b> simgesine dokun.':'Adres çubuğunun yanındaki <b>Paylaş</b> simgesine dokun.'),A(ART,'Listeyi yukarı kaydır, <b>Ana Ekrana Ekle</b>’ye dokun. Göremezsen önce <b>Daha Fazla</b>’ya dokun.'),A('✓','Sağ üstteki <b>Ekle</b>’ye dokun. Simge ana ekranına gelir.')];
+    else L=[A(NOK,'Tarayıcının menüsünü aç.'),A(ART,'<b>Ana ekrana ekle</b> ya da <b>Uygulamayı yükle</b>’ye dokun.'),A('✓','<b>Ekle</b> ya da <b>Yükle</b> diyerek onayla.')];
+    const p=modal(`<div style="text-align:center"><img src="apple-touch-icon.png" width="76" height="76" alt="KAMPÜS simgesi" style="border-radius:17px"><h2 style="margin:8px 0 2px">Ekrana Simge Ekle</h2>${t.ios?`<p class="kucuk soluk" style="margin:0">${!t.safari&&!t.baska?'Bu pencereden simge eklenemez; önce Safari’de açman gerekiyor:':'Apple, simgeyi yalnız senin eklemene izin veriyor. Birkaç dokunuş yeter:'}</p>`:''}</div><ol style="list-style:none;padding:0;margin:8px 0">${L.join('')}</ol><p class="kucuk"><b>Çalışmaya simgeden başla.</b> Burada, tarayıcıda yaptığın kayıtlar simgeden açılan uygulamaya geçmez. Kaydın varsa önce <b>Yedekleme</b>’den yedek al, simgeden açınca geri yükle.</p><div class="izgara2"><button class="btn cizgi" id="smKopya">Bağlantıyı kopyala</button><button class="btn" id="smTamam">Kapat, ekleyeceğim</button></div>`);
+    p.querySelector('#smTamam').onclick=()=>modalKapat();
+    p.querySelector('#smKopya').onclick=async()=>{try{await navigator.clipboard.writeText(adres);toast('Bağlantı kopyalandı.')}catch(e){toast('Kopyalanamadı. Adres: '+adres)}}};
+  // Tarayıcıda ilk açılışta (kayıt oluşmadan önce) bir kez kendiliğinden gösterilir; sonra sol menüdeki düğmeden açılır
+  window.addEventListener('load',()=>{const t=tarayici();if(!t.ios||simgeden())return;try{if(localStorage.getItem('kampus_simge_gosterildi'))return}catch(e){}
+    let n=0;const z=setInterval(()=>{if(++n>40){clearInterval(z);return}const g=document.getElementById('modal');if(n<11||!g||!g.classList.contains('gizli'))return;clearInterval(z);try{localStorage.setItem('kampus_simge_gosterildi','1')}catch(e){}simgeEkle()},500)});
   // Çevrim dışı çalışma: dosyalar ilk açılışta telefona kaydedilir
   if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 })();
