@@ -1,0 +1,80 @@
+// Geometri g18 — Katı Cisimler: Silindir, Koni ve Küre. Bu uygulama için özgün olarak yazılmıştır.
+window.TBILGI=window.TBILGI||[];window.TSORU=window.TSORU||[];window.OZET=window.OZET||[];
+(function(){const {R,P,S,SN,fmt,fr}=GENH;
+TBILGI.push(
+['g18','Tabanları eş ve paralel iki daire olan cisme [[silindir]] denir.',['koni','küre','prizma'],['silindir']],
+['g18','Yarıçapı r, yüksekliği h olan silindirin hacmi [[πr²h]]dir.',['πr²h/3','2πrh','4πr³/3'],['taban × yükseklik']],
+['g18','Silindirin yanal alanı [[2πrh]]dir.',['πr²h','πrℓ','2πr²'],['iki pi r h']],
+['g18','Silindirin tüm alanı [[2πr² + 2πrh]]dir.',['πr² + 2πrh','2πrh','πr² + πrℓ'],['iki taban + yanal']],
+['g18','Silindirin yanal yüzeyinin açınımı bir [[dikdörtgendir]].',['daire dilimidir','üçgendir','yamuktur'],['dikdörtgen']],
+['g18','Silindirin açınımındaki dikdörtgenin bir kenarı yükseklik, diğeri [[taban çevresi (2πr)]]dir.',['yarıçap','çap','taban alanı'],['2πr']],
+['g18','Tabanı daire, yan yüzeyi bir noktada birleşen cisme [[koni]] denir.',['silindir','küre','piramit'],['koni']],
+['g18','Koninin hacmi [[πr²h/3]]tür.',['πr²h','πrℓ','4πr³/3'],['silindirin üçte biri']],
+['g18','Dik konide ana doğru ℓ, yarıçap r ve yükseklik h için [[ℓ² = r² + h²]]dir.',['ℓ = r + h','h² = r² + ℓ²','ℓ = rh'],['Pisagor']],
+['g18','Koninin yanal alanı [[πrℓ]]dir.',['2πrh','πr²','πr²h/3'],['pi r l']],
+['g18','Koninin tüm alanı [[πr² + πrℓ]]dir.',['2πr² + πrℓ','πrℓ','πr²h'],['taban + yanal']],
+['g18','Koninin yanal yüzeyinin açınımı bir [[daire dilimidir]].',['dikdörtgendir','üçgendir','tam dairedir'],['dilim']],
+['g18','Koni açınımındaki dilimin merkez açısı α için [[r/ℓ = α/360°]]dir.',['ℓ/r = α/360°','r·ℓ = α','r + ℓ = α'],['oran bağıntısı']],
+['g18','Aynı taban ve yükseklikteki silindirin hacmi, koninin hacminin [[3 katıdır]].',['2 katıdır','yarısıdır','eşitidir'],['üç katı']],
+['g18','Yarıçapı r olan kürenin hacmi [[4πr³/3]]tür.',['4πr²','πr³','2πr³/3'],['dört bölü üç pi r küp']],
+['g18','Yarıçapı r olan kürenin yüzey alanı [[4πr²]]dir.',['πr²','2πr²','4πr³/3'],['dört pi r kare']],
+['g18','Yarım kürenin hacmi [[2πr³/3]]tür.',['4πr³/3','πr³/3','2πr²'],['iki bölü üç pi r küp']],
+['g18','Yarım kürenin (taban dahil) tüm alanı [[3πr²]]dir.',['2πr²','4πr²','πr²'],['üç pi r kare']],
+['g18','Bir küreyi düzlemle kesince kesit [[daire]] olur.',['elips','kare','üçgen'],['daire']],
+['g18','Kürenin merkezinden d uzaklıktaki düzlemle kesitinin yarıçapı [[√(R² − d²)]]dir.',['R − d','√(R² + d²)','R/d'],['Pisagor ile']],
+['g18','Silindir içine yerleştirilen en büyük kürenin hacmi, silindirin hacminin [[2/3]]’üdür (h = 2r).',['1/3','1/2','3/4'],['üçte iki']],
+['g18','Bir dikdörtgen bir kenarı etrafında döndürülünce [[silindir]] oluşur.',['koni','küre','prizma'],['silindir']],
+['g18','Bir dik üçgen bir dik kenarı etrafında döndürülünce [[koni]] oluşur.',['silindir','küre','kesik koni'],['koni']],
+['g18','Bir yarım daire çapı etrafında döndürülünce [[küre]] oluşur.',['koni','silindir','halka'],['küre']],
+['g18','Yarıçap 2 katına çıkınca kürenin hacmi [[8 katına]] çıkar.',['2 katına','4 katına','6 katına'],['sekiz katı']],
+['g18','Yarıçap 2 katına çıkınca kürenin yüzey alanı [[4 katına]] çıkar.',['2 katına','8 katına','16 katına'],['dört katı']],
+['g18','Kesik koninin hacmi, büyük koni hacminden [[küçük koni hacmi]] çıkarılarak bulunabilir.',['silindir hacmi','küre hacmi','taban alanı'],['üstteki koni']],
+['g18','Koninin tabana paralel kesitleri [[dairedir]].',['karedir','üçgendir','elipstir'],['daire']],
+['g18','Silindirin eksen kesiti (eksenden geçen düzlemle kesit) bir [[dikdörtgendir]].',['dairedir','üçgendir','yamuktur'],['dikdörtgen']],
+['g18','Dik koninin eksen kesiti bir [[ikizkenar üçgendir]].',['eşkenar üçgendir her zaman','dikdörtgendir','dairedir'],['ikizkenar üçgen']]
+);
+TSORU.push(
+['g18',5,'Yarıçapı 3 cm, yüksekliği 10 cm olan silindirin hacmi kaç π cm³’tür?',['30','60','90','120','300'],2,'π·9·10 = 90π.',90],
+['g18',5,'Yarıçapı 6 cm, yüksekliği 8 cm olan dik koninin ana doğrusu kaç cm’dir?',['8','9','10','12','14'],2,'√(36 + 64) = 10.',10],
+['g18',5,'Yarıçapı 3 cm olan kürenin hacmi kaç π cm³’tür?',['9','12','27','36','108'],3,'4π·27/3 = 36π.',36],
+['g18',6,'Aşağıda yarıçapı 4 cm, yüksekliği 9 cm olan bir koni verilmiştir.'+SK.silindir({koni:1,re:'4',he:'9'})+'Koninin hacmi kaç π cm³’tür?',['36','48','96','144','432'],1,'π·16·9/3 = 48π.',48],
+['g18',6,'Yarıçapı 5 cm, yüksekliği 7 cm olan silindirin yanal alanı kaç π cm²’dir?',['35','50','70','120','175'],2,'2π·5·7 = 70π.',70],
+['g18',6,'Yüzey alanı 100π cm² olan kürenin yarıçapı kaç cm’dir?',['4','5','10','20','25'],1,'4πr² = 100π ⇒ r = 5.',5],
+['g18',7,'Yarıçapı 3 cm, ana doğrusu 5 cm olan koninin tüm alanı kaç π cm²’dir?',['15','24','30','39','45'],1,'π·9 + π·3·5 = 24π.',24],
+['g18',7,'Yarıçapı 2 cm ve yüksekliği 6 cm olan silindirin tüm alanı kaç π cm²’dir?',['24','28','32','36','40'],2,'2π·4 + 2π·2·6 = 8π + 24π = 32π.',32],
+['g18',8,'Bir koninin açınımı yarıçapı 12 cm, merkez açısı 120° olan bir daire dilimidir. Koninin taban yarıçapı kaç cm’dir?',['3','4','6','8','9'],1,'r/ℓ = α/360 ⇒ r = 12·1/3 = 4.',4],
+['g18',8,'Yarıçapı 4 cm olan bir metal küre eritilerek yarıçapı 4 cm olan silindir biçimli bir çubuk yapılıyor. Çubuğun yüksekliği kaç cm olur?',['3','4','16/3','6','8'],2,'4π·64/3 = π·16·h ⇒ h = 16/3.',16/3],
+['g18',8,'Yarıçapı 6 cm olan yarım kürenin tüm alanı (taban dahil) kaç π cm²’dir?',['72','108','144','180','216'],1,'3πr² = 108π.',108],
+['g18',8,'Kenarları 3 cm ve 5 cm olan bir dikdörtgen 5 cm’lik kenarı etrafında 360° döndürülüyor. Oluşan cismin hacmi kaç π cm³’tür?',['15','30','45','75','125'],2,'r = 3, h = 5 ⇒ 45π.',45],
+['g18',9,'Dik kenarları 6 ve 8 cm olan dik üçgen 8 cm’lik kenarı etrafında döndürülüyor. Oluşan koninin yanal alanı kaç π cm²’dir?',['48','60','80','96','100'],1,'r = 6, h = 8 ⇒ ℓ = 10 ⇒ π·6·10 = 60π.',60],
+['g18',9,'Yarıçapı 10 cm olan bir küre, merkezden 6 cm uzaklıktaki bir düzlemle kesiliyor. Kesitin alanı kaç π cm²’dir?',['16','36','48','64','100'],3,'r² = 100 − 36 = 64 ⇒ 64π.',64],
+['g18',9,'Bir silindirin içine tam sığan (silindire teğet) bir kürenin yarıçapı 3 cm’dir. Silindirin hacminden kürenin hacmi çıkarılırsa kaç π cm³ kalır?',['9','18','27','36','54'],1,'Silindir π·9·6 = 54π; küre 36π ⇒ 18π.',18],
+['g18',9,'Bir kürenin yarıçapı 3 katına çıkarılırsa hacmi kaç katına çıkar?',['3','6','9','18','27'],4,'3³ = 27.',27],
+['g18',10,'Yüksekliği 12 cm, taban yarıçapı 6 cm olan bir koni, tabanına paralel ve tepeden 6 cm uzaklıktaki bir düzlemle kesiliyor. Alttaki kesik koninin hacmi kaç π cm³’tür?',['108','118','126','132','144'],2,'Büyük koni π·36·12/3 = 144π. Üstteki küçük koni r = 3, h = 6 ⇒ π·9·6/3 = 18π. Kesik koni 144π − 18π = 126π.',126],
+['g18',10,'Bir koni ve bir silindirin taban yarıçapları eşittir. Koninin hacmi silindirin hacmine eşit olduğuna göre koninin yüksekliği silindirin yüksekliğinin kaç katıdır?',['1/3','1','2','3','9'],3,'πr²h₁/3 = πr²h₂ ⇒ h₁ = 3h₂.',3],
+['g18',10,'Su dolu, yarıçapı 6 cm ve yüksekliği 10 cm olan silindir biçimli bir kaptaki su, yarıçapı 6 cm ve yüksekliği 15 cm olan koni biçimli bir kaba boşaltılıyor. Taşan su kaç π cm³’tür?',['120','150','180','240','360'],2,'Silindir 360π, koni 180π ⇒ 180π taşar.',180]
+);
+OZET.push(['g18','Silindir, Koni ve Küre',[
+ 'Silindir: V = πr²h; yanal 2πrh; tüm alan 2πr² + 2πrh; açınım dikdörtgen (2πr × h).',
+ 'Koni: V = πr²h/3; ℓ² = r² + h²; yanal πrℓ; tüm alan πr² + πrℓ; açınım dilim, r/ℓ = α/360°.',
+ 'Küre: V = 4πr³/3; alan 4πr². Yarım küre V = 2πr³/3, tüm alan 3πr².',
+ 'Küre kesiti: yarıçap √(R² − d²). Silindire teğet küre: hacim silindirin 2/3’ü.',
+ 'Döndürme: dikdörtgen → silindir; dik üçgen → koni; yarım daire → küre.',
+ 'Benzerlik: yarıçap k katına çıkarsa alan k², hacim k³ katına çıkar. Eritme–dökme sorularında hacimler eşitlenir.'],
+ 'Koni ve silindirde “yükseklik” ile “ana doğru”yu karıştırma: hacimde h, yanal alanda ℓ kullanılır.',
+ [[SK.silindir({re:'r',he:'h'}),'Silindir: V = πr²h']]]);
+GEN.ekle({
+ g18a:()=>{const r=R(1,9),h=R(2,15);const v=r*r*h;return SN(v,[2*r*h,v/3|0||v+1,r*h,v*2].filter((x,i,a)=>x!==v&&a.indexOf(x)===i),'g18',1,`Yarıçapı ${r} cm, yüksekliği ${h} cm olan silindirin hacmi kaç π cm³’tür?${SK.silindir({re:String(r),he:String(h)})}`,`π·${r*r}·${h} = <b>${v}π</b>.`)},
+ g18b:()=>{const [p,q,l]=P([[3,4,5],[6,8,10],[5,12,13],[8,6,10],[12,5,13],[8,15,17],[9,12,15]]);return SN(l,[p+q,l+1,Math.round(Math.sqrt(q*q-p*p))||l-1,l*2].filter((x,i,a)=>x!==l&&a.indexOf(x)===i),'g18',1,`Yarıçapı ${p} cm, yüksekliği ${q} cm olan dik koninin ana doğrusu kaç cm’dir?`,`√(${p*p} + ${q*q}) = <b>${l}</b>.`)},
+ g18c:()=>{const r=3*R(1,4);const v=4*r**3/3;return SN(v,[4*r*r,r**3,v/2,2*r*r].filter((x,i,a)=>x!==v&&a.indexOf(x)===i),'g18',1,`Yarıçapı ${r} cm olan kürenin hacmi kaç π cm³’tür?`,`4π·${r**3}/3 = <b>${v}π</b>.`)},
+ g18d:()=>{const r=R(1,8),h=3*R(1,5);const v=r*r*h/3;return SN(v,[r*r*h,r*h,v*2,r*r].filter((x,i,a)=>x!==v&&a.indexOf(x)===i),'g18',1,`Yarıçapı ${r} cm, yüksekliği ${h} cm olan koninin hacmi kaç π cm³’tür?${SK.silindir({koni:1,re:String(r),he:String(h)})}`,`π·${r*r}·${h}/3 = <b>${v}π</b>.`)},
+ g18e:()=>{const r=R(1,9),h=R(2,15);const ask=P(['yanal','tüm']);const v=ask==='yanal'?2*r*h:2*r*r+2*r*h;return SN(v,[ask==='yanal'?2*r*r+2*r*h:2*r*h,r*r*h,r*h,v+r*r].filter((x,i,a)=>x!==v&&a.indexOf(x)===i),'g18',2,`Yarıçapı ${r} cm, yüksekliği ${h} cm olan silindirin ${ask} alanı kaç π cm²’dir?`,ask==='yanal'?`2π·${r}·${h} = <b>${v}π</b>.`:`2π·${r*r} + 2π·${r}·${h} = <b>${v}π</b>.`)},
+ g18f:()=>{const r=R(1,10);const v=r;return SN(v,[r*r,2*r,v+1,Math.round(r/2)||r+2].filter((x,i,a)=>x!==v&&a.indexOf(x)===i),'g18',1,`Yüzey alanı ${4*r*r}π cm² olan kürenin yarıçapı kaç cm’dir?`,`4πr² = ${4*r*r}π ⇒ r² = ${r*r} ⇒ <b>r = ${r}</b>.`)},
+ g18g:()=>{const [p,q,l]=P([[3,4,5],[6,8,10],[5,12,13],[8,6,10],[12,5,13],[8,15,17]]);const ask=P(['yanal','tüm']);const v=ask==='yanal'?p*l:p*p+p*l;return SN(v,[ask==='yanal'?p*p+p*l:p*l,p*q,2*p*l,p*p*q/3].filter((x,i,a)=>x!==v&&Number.isInteger(x)&&a.indexOf(x)===i),'g18',2,`Yarıçapı ${p} cm, yüksekliği ${q} cm olan dik koninin ${ask} alanı kaç π cm²’dir?`,`ℓ = ${l} ⇒ ${ask==='yanal'?`π·${p}·${l}`:`π·${p*p} + π·${p}·${l}`} = <b>${v}π</b>.`)},
+ g18h:()=>{const l=R(3,18),a=P([60,90,120,180,240,270,300]);const r=l*a/360;if(!Number.isInteger(r))return null;return SN(r,[l*360/a|0||r+1,l-r,r+1,l/2===r?r+2:l/2].filter((x,i,ar)=>x!==r&&Number.isInteger(x)&&ar.indexOf(x)===i),'g18',2,`Bir koninin açınımı yarıçapı ${l} cm, merkez açısı ${a}° olan bir daire dilimidir. Koninin taban yarıçapı kaç cm’dir?`,`r/ℓ = α/360 ⇒ r = ${l}·${a}/360 = <b>${r}</b>.`)},
+ g18i:()=>{const R1=R(1,6),r2=R(1,6);const h=4*R1**3/(3*r2*r2);if(!Number.isInteger(h*3))return null;return Object.assign(S(fr(4*R1**3,3*r2*r2),[fr(4*R1**3,r2*r2),fr(R1**3,r2*r2),fr(4*R1*R1,3*r2),fr(2*R1**3,3*r2*r2)].filter((x,i,a)=>x!==fr(4*R1**3,3*r2*r2)&&a.indexOf(x)===i),'g18',3,`Yarıçapı ${R1} cm olan bir metal küre eritilerek yarıçapı ${r2} cm olan silindir biçimli bir çubuk yapılıyor. Çubuğun yüksekliği kaç cm olur?`,`4π·${R1**3}/3 = π·${r2*r2}·h ⇒ <b>h = ${fr(4*R1**3,3*r2*r2)}</b>.`),{kontrol:h})},
+ g18j:()=>{const [p,q,l]=P([[3,4,5],[6,8,10],[5,12,13],[8,6,10],[12,5,13]]);const Rr=l;const v=q*q;return SN(v,[p*p,Rr*Rr,v/2|0||v+1,Rr*Rr-q*q].filter((x,i,a)=>x!==v&&a.indexOf(x)===i),'g18',3,`Yarıçapı ${Rr} cm olan bir küre, merkezden ${p} cm uzaklıktaki bir düzlemle kesiliyor. Kesitin alanı kaç π cm²’dir?`,`r² = ${Rr*Rr} − ${p*p} = ${q*q} ⇒ <b>${v}π</b>.`)},
+ g18k:()=>{const a=R(1,8),b=R(1,8);if(a===b)return null;const ekse=P(['a','b']);const r=ekse==='a'?b:a,h=ekse==='a'?a:b;const tip=P(['dikdörtgen','üçgen']);const v=tip==='dikdörtgen'?r*r*h:r*r*h/3;if(!Number.isInteger(v*3))return null;return SN(v,[tip==='dikdörtgen'?r*r*h/3:r*r*h,h*h*r,v*2,r*h].filter((x,i,ar)=>x!==v&&ar.indexOf(x)===i),'g18',2,tip==='dikdörtgen'?`Kenarları ${a} cm ve ${b} cm olan bir dikdörtgen ${h} cm’lik kenarı etrafında 360° döndürülüyor. Oluşan cismin hacmi kaç π cm³’tür?`:`Dik kenarları ${a} cm ve ${b} cm olan bir dik üçgen ${h} cm’lik dik kenarı etrafında 360° döndürülüyor. Oluşan cismin hacmi kaç π cm³’tür?`,tip==='dikdörtgen'?`Silindir: r = ${r}, h = ${h} ⇒ <b>${v}π</b>.`:`Koni: r = ${r}, h = ${h} ⇒ π·${r*r}·${h}/3 = <b>${fmt(v)}π</b>.`)},
+ g18l:()=>{const k=R(2,4);const ask=P(['hacim','alan']);const v=ask==='hacim'?k**3:k*k;return SN(v,[ask==='hacim'?k*k:k**3,k,2*k,v*2].filter((x,i,a)=>x!==v&&a.indexOf(x)===i),'g18',1,`Bir kürenin yarıçapı ${k} katına çıkarılırsa ${ask==='hacim'?'hacmi':'yüzey alanı'} kaç katına çıkar?`,`${ask==='hacim'?`${k}³`:`${k}²`} = <b>${v}</b>.`)}
+});
+})();

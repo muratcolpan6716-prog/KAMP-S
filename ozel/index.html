@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="connect-src data: blob:; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; worker-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>KAMPÜS</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="KAMPÜS">
+<meta name="theme-color" content="#f3f5f9">
+<meta name="robots" content="noindex,nofollow">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="ikon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="mcGiris" aria-hidden="true"><div class="mcKutu"><div class="mcYazi">M . Ç .</div><div class="mcCizgi"></div><div class="mcYildiz"></div></div></div>
+<script>(function(){var g=document.getElementById("mcGiris");function k(){if(g){g.classList.add("kapat");setTimeout(function(){g&&g.remove();g=null;try{window.temaUygula&&temaUygula()}catch(e){}},350)}}g.addEventListener("click",k);g.addEventListener("animationend",function(e){if(e.target===g&&e.animationName==="mcKapan")k()});setTimeout(k,4200)})();</script>
+
+<div id="app">
+  <header id="ust">
+    <button class="ikon" id="menuBtn" aria-label="Menü">☰</button>
+    <div id="ustBaslik"><b id="baslik">KAMPÜS</b></div>
+    <div id="ustSag">
+      <button id="sayac" aria-label="YKS geri sayım">⏳</button>
+      <button id="seviyeRozet" title="Seviyem">Seviye 1</button>
+    </div>
+  </header>
+  <main id="ekran"></main>
+  <div id="imzaBar"><span id="kayitDurum"></span><span id="imzaKisi" class="kucuk"></span><span id="imza">M . Ç .</span></div>
+  <nav id="alt">
+    <button data-git="ana" class="aktif"><i>🏠</i><span>Ana Sayfa</span></button>
+    <button data-git="plan"><i>📅</i><span>Planım</span></button>
+    <button data-git="dersler"><i>📚</i><span>Dersler</span></button>
+    <button data-git="yanlis"><i>🔁</i><span>Yanlışlarım</span></button>
+    <button data-git="hedefler"><i>🎯</i><span>Hedefim</span></button>
+  </nav>
+</div>
+<template id="bereket"><p lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p><p lang="ar" dir="rtl">وَأَن لَّيْسَ لِلْإِنسَٰنِ إِلَّا مَا سَعَىٰ</p><p>Necm Suresi, 39. ayet</p></template>
+<div id="cekmece" class="gizli"><div class="perde" data-kapat></div><aside></aside></div>
+<div id="modal" class="gizli"></div>
+<div id="toast"></div>
+<canvas id="konfeti"></canvas>
+<script src="data/konular.js"></script>
+<script src="data/sozler.js"></script>
+<script src="data/iller.js"></script>
+<script src="data/yarisma_soru.js"></script>
+<script src="data/yarisma_soru2.js"></script>
+<script src="data/yarisma_soru3.js"></script>
+<script src="data/yarisma_soru4.js"></script>
+<script src="data/tarih_bilgi1.js"></script>
+<script src="data/tarih_bilgi2.js"></script>
+<script src="data/tarih_bilgi3.js"></script>
+<script src="data/tarih_bilgi4.js"></script>
+<script src="data/tarih_bilgi5.js"></script>
+<script src="data/tarih_bilgi6.js"></script>
+<script src="data/tarih_bilgi7.js"></script>
+<script src="data/tarih_bilgi8.js"></script>
+<script src="data/tarih_bilgi9.js"></script>
+<script src="data/tarih_bilgi10.js"></script>
+<script src="data/tarih_bilgi11.js"></script>
+<script src="data/tarih_bilgi12.js"></script>
+<script src="data/tarih_bilgi13.js"></script>
+<script src="data/tarih_bilgi14.js"></script>
+<script src="data/tarih_soru6.js"></script>
+<script src="data/tarih_soru7.js"></script>
+<script src="data/tarih_soru8.js"></script>
+<script src="data/tarih_soru9.js"></script>
+<script src="data/tarih_soru10.js"></script>
+<script src="data/tarih_soru11.js"></script>
+<script src="data/tarih_soru12.js"></script>
+<script src="data/tarih_soru13.js"></script>
+<script src="data/tarih_soru14.js"></script>
+<script src="data/tarih_soru15.js"></script>
+<script src="data/tarih_soru16.js"></script>
+<script src="data/tarih_soru17.js"></script>
+<script src="data/tarih_ozet.js"></script>
+<script src="data/harita_tr.js"></script>
+<script src="js/cizim.js"></script>
+<script src="data/tarih_harita.js"></script>
+<script src="data/cog_c1.js"></script>
+<script src="data/cog_c2.js"></script>
+<script src="data/cog_c3.js"></script>
+<script src="data/cog_c4.js"></script>
+<script src="data/cog_c5.js"></script>
+<script src="data/cog_c6.js"></script>
+<script src="data/cog_c7.js"></script>
+<script src="data/cog_c8.js"></script>
+<script src="data/cog_c9.js"></script>
+<script src="data/cog_c10.js"></script>
+<script src="data/cog_c11.js"></script>
+<script src="data/cog_c12.js"></script>
+<script src="data/cog_c13.js"></script>
+<script src="data/cog_c14.js"></script>
+<script src="data/cog_c16.js"></script>
+<script src="data/cog_c17.js"></script>
+<script src="data/cog_c19.js"></script>
+<script src="data/cog_c20.js"></script>
+<script src="data/cog_c21.js"></script>
+<script src="data/cog_c22.js"></script>
+<script src="data/cog_c23.js"></script>
+<script src="data/cog_c24.js"></script>
+<script src="data/cog_c25.js"></script>
+<script src="data/cog_c26.js"></script>
+<script src="data/cog_c27.js"></script>
+<script src="data/cog_c28.js"></script>
+<script src="data/cog_c29.js"></script>
+<script src="data/cog_c30.js"></script>
+<script src="data/cog_c31.js"></script>
+<script src="data/cog_c32.js"></script>
+<script src="data/cog_c33.js"></script>
+<script src="data/cog_cz_harita.js"></script>
+<script src="data/edb_e1.js"></script>
+<script src="data/edb_e2.js"></script>
+<script src="data/edb_e3.js"></script>
+<script src="data/edb_e4.js"></script>
+<script src="data/edb_e5.js"></script>
+<script src="data/edb_e6.js"></script>
+<script src="data/edb_e7.js"></script>
+<script src="data/edb_e8.js"></script>
+<script src="data/edb_e9.js"></script>
+<script src="data/edb_e10.js"></script>
+<script src="data/edb_e11.js"></script>
+<script src="data/edb_e12.js"></script>
+<script src="data/edb_e13.js"></script>
+<script src="data/edb_e14.js"></script>
+<script src="data/edb_e15.js"></script>
+<script src="data/edb_e16.js"></script>
+<script src="data/edb_e17.js"></script>
+<script src="data/edb_e18.js"></script>
+<script src="data/edb_e19.js"></script>
+<script src="data/edb_e20.js"></script>
+<script src="data/edb_e21.js"></script>
+<script src="data/edb_e22.js"></script>
+<script src="data/edb_e23.js"></script>
+<script src="data/edb_e24.js"></script>
+<script src="data/edb_e25.js"></script>
+<script src="data/edb_e26.js"></script>
+<script src="data/edb_e27.js"></script>
+<script src="data/edb_e28.js"></script>
+<script src="data/edb_e29.js"></script>
+<script src="data/edb_e30.js"></script>
+<script src="data/edb_e90.js"></script>
+<script src="data/din_d1.js"></script>
+<script src="data/din_d4.js"></script>
+<script src="data/din_d5.js"></script>
+<script src="data/din_d9.js"></script>
+<script src="data/din_d10.js"></script>
+<script src="data/din_d14.js"></script>
+<script src="data/din_d20.js"></script>
+<script src="data/din_d21.js"></script>
+<script src="data/yontem.js"></script>
+<script src="data/trk_1.js"></script>
+<script src="data/trk_10.js"></script>
+<script src="data/trk_11.js"></script>
+<script src="data/trk_12.js"></script>
+<script src="data/trk_13.js"></script>
+<script src="data/trk_14.js"></script>
+<script src="data/trk_15.js"></script>
+<script src="data/trk_16.js"></script>
+<script src="data/trk_2.js"></script>
+<script src="data/trk_3.js"></script>
+<script src="data/trk_4.js"></script>
+<script src="data/trk_5.js"></script>
+<script src="data/trk_6.js"></script>
+<script src="data/trk_7.js"></script>
+<script src="data/trk_8.js"></script>
+<script src="data/trk_9.js"></script>
+<script src="data/fen_biy.js"></script>
+<script src="data/fen_biy_ba.js"></script>
+<script src="data/fen_biy_bb.js"></script>
+<script src="data/fen_biy_bc.js"></script>
+<script src="data/fen_biy_bd.js"></script>
+<script src="data/fen_biy_be.js"></script>
+<script src="data/fen_biy_bt1.js"></script>
+<script src="data/fen_biy_bt3.js"></script>
+<script src="data/fen_fiz.js"></script>
+<script src="data/fen_fiz_0cizim.js"></script>
+<script src="data/fen_fiz_pa.js"></script>
+<script src="data/fen_fiz_pb.js"></script>
+<script src="data/fen_fiz_pc.js"></script>
+<script src="data/fen_fiz_pd.js"></script>
+<script src="data/fen_fiz_pe.js"></script>
+<script src="data/fen_fiz_pf.js"></script>
+<script src="data/fen_fiz_pt1.js"></script>
+<script src="data/fen_fiz_pt2.js"></script>
+<script src="data/fen_fiz_pt3.js"></script>
+<script src="data/fen_fiz_pt4.js"></script>
+<script src="data/fen_fiz_pt5.js"></script>
+<script src="data/fen_fiz_pt6.js"></script>
+<script src="data/fen_fiz_pt7.js"></script>
+<script src="data/fen_kim.js"></script>
+<script src="data/fen_kim_ka.js"></script>
+<script src="data/fen_kim_kb.js"></script>
+<script src="data/fen_kim_kc.js"></script>
+<script src="data/fen_kim_kd.js"></script>
+<script src="data/fen_kim_ke.js"></script>
+<script src="data/fen_kim_kt1.js"></script>
+<script src="data/fen_kim_kt3.js"></script>
+<script src="data/fen_kim_kt5.js"></script>
+<script src="data/fen_son.js"></script>
+<script src="data/ydt_ozet.js"></script>
+<script src="data/ozet_ek.js"></script>
+<script src="js/gen.js"></script>
+<script src="data/gen_sozel.js"></script>
+<script src="data/gen_din.js"></script>
+<script src="data/gen_fiz.js"></script>
+<script src="data/gen_kim.js"></script>
+<script src="data/gen_biy.js"></script>
+<script src="data/gen_trk.js"></script>
+<script src="js/sekil.js"></script>
+<script src="data/mat_m1.js"></script>
+<script src="data/mat_m2.js"></script>
+<script src="data/mat_m3.js"></script>
+<script src="data/mat_m4.js"></script>
+<script src="data/mat_m5.js"></script>
+<script src="data/mat_m6.js"></script>
+<script src="data/mat_m7.js"></script>
+<script src="data/mat_m8.js"></script>
+<script src="data/mat_m9.js"></script>
+<script src="data/mat_m10.js"></script>
+<script src="data/mat_m11.js"></script>
+<script src="data/mat_m12.js"></script>
+<script src="data/mat_m13.js"></script>
+<script src="data/mat_m14.js"></script>
+<script src="data/mat_m15.js"></script>
+<script src="data/mat_m16.js"></script>
+<script src="data/mat_m17.js"></script>
+<script src="data/mat_m18.js"></script>
+<script src="data/mat_m19.js"></script>
+<script src="data/mat_m20.js"></script>
+<script src="data/mat_m21.js"></script>
+<script src="data/mat_m22.js"></script>
+<script src="data/mat_m23.js"></script>
+<script src="data/mat_m24.js"></script>
+<script src="data/mat_m25.js"></script>
+<script src="data/mat_m26.js"></script>
+<script src="data/mat_m27.js"></script>
+<script src="data/mat_m28.js"></script>
+<script src="data/mat_m29.js"></script>
+<script src="data/mat_m30.js"></script>
+<script src="data/mat_m31.js"></script>
+<script src="data/mat_m32.js"></script>
+<script src="data/mat_m33.js"></script>
+<script src="data/mat_m34.js"></script>
+<script src="data/mat_m35.js"></script>
+<script src="data/mat_m36.js"></script>
+<script src="data/mat_m37.js"></script>
+<script src="data/mat_m38.js"></script>
+<script src="data/mat_m90.js"></script>
+<script src="data/mat_g1.js"></script>
+<script src="data/mat_g2.js"></script>
+<script src="data/mat_g3.js"></script>
+<script src="data/mat_g4.js"></script>
+<script src="data/mat_g5.js"></script>
+<script src="data/mat_g6.js"></script>
+<script src="data/mat_g7.js"></script>
+<script src="data/mat_g8.js"></script>
+<script src="data/mat_g9.js"></script>
+<script src="data/mat_g10.js"></script>
+<script src="data/mat_g11.js"></script>
+<script src="data/mat_g12.js"></script>
+<script src="data/mat_g13.js"></script>
+<script src="data/mat_g14.js"></script>
+<script src="data/mat_g15.js"></script>
+<script src="data/mat_g16.js"></script>
+<script src="data/mat_g17.js"></script>
+<script src="data/mat_g18.js"></script>
+<script src="js/html2canvas.min.js"></script>
+<script src="js/surum_turu.js"></script>
+<script src="js/lisanslar.js"></script>
+<script src="data/paket_soru.js"></script>
+<script src="data/paket_kart.js"></script>
+<script src="js/jspdf.umd.min.js"></script>
+<script src="js/web_kopru.js"></script>
+<script src="js/app.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/etkinlik.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/ekranlar.js"></script>
+<script src="js/ekran_oturum.js"></script>
+<script src="js/ekran_diger.js"></script>
+<script src="js/yonetim.js"></script>
+<script src="js/kayit.js"></script>
+<script src="js/yarisma.js"></script>
+<script src="js/gelisim.js"></script>
+</body>
+</html>
