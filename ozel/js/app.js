@@ -3,7 +3,7 @@
 const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
 const AND=window.Android||null;
 const HARF='ABCDE';
-const SURUM='4.9.1';
+const SURUM='5.0.0';
 const gun=(d=new Date())=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const satir=s=>esc(s).replace(/\n/g,'<br>');
@@ -223,7 +223,7 @@ function yildizKontrol(){const b=seviyeBilgi();if(b.yildiz>(D.yildizGor||0)){D.y
 
 // ---------- Rota ----------
 const EKRAN={};let mevcut='ana',gecmis=[];
-function git(ad,arg,geriDegil){if(!EKRAN[ad])return;if(!geriDegil&&mevcut!==ad&&mevcut!=='oturum')gecmis.push([mevcut,window._ekranArg]);if(gecmis.length>30)gecmis.shift();
+function git(ad,arg,geriDegil){if(!EKRAN[ad])return;if(!geriDegil&&mevcut!==ad&&mevcut!=='oturum'&&mevcut!=='yzEt')gecmis.push([mevcut,window._ekranArg]);if(gecmis.length>30)gecmis.shift();
   if(mevcut==='yarismaOyun'&&ad!=='yarismaOyun'&&typeof yrTemizle==='function'){yrTemizle();yrSesDur()}mevcut=ad;window._ekranArg=arg;document.body.classList.toggle('yrMod',ad==='yarismaOyun');$$('#alt button').forEach(b=>b.classList.toggle('aktif',b.dataset.git===ad||EKRAN[ad].sekme===b.dataset.git));
   const e=$('#ekran');e.scrollTop=0;$('#alt').classList.toggle('gizli',!!EKRAN[ad].tamEkran);$('#ust').classList.toggle('gizli',!!EKRAN[ad].ustYok);
   EKRAN[ad].ciz(e,arg);ustGuncelle(EKRAN[ad].baslik?EKRAN[ad].baslik(arg):null);geriDugme()}
@@ -231,6 +231,7 @@ const KOK_EKRAN=['ana','plan','dersler','yanlis','hedefler','yazililar'];
 function geriDugme(){const m=$('#menuBtn');if(!m)return;const kok=KOK_EKRAN.includes(mevcut)||!!(EKRAN[mevcut]&&EKRAN[mevcut].tamEkran);m.textContent=kok?'☰':'‹';m.classList.toggle('geriBtn',!kok);m.setAttribute('aria-label',kok?'Menü':'Geri')}
 function geri(){if(!$('#modal').classList.contains('gizli')){modalKapat();return true}if(!$('#cekmece').classList.contains('gizli')){$('#cekmece').classList.add('gizli');return true}
   if(mevcut==='oturum'){oturumCikis();return true}
+  if(mevcut==='yzEt'){yzCik(window._ekranArg);return true}
   if(mevcut==='giris'&&!D.rol){return false}
   if(mevcut==='kurulum'&&D.profil.ilk){return false}
   if(gecmis.length){const [a,arg]=gecmis.pop();git(a,arg,true);return true}
@@ -291,5 +292,5 @@ function cekYenileKur(){const ek=$('#ekran');const g=document.createElement('div
 function sayfaYenile(){planGuncel();temaUygula();git(mevcut,window._ekranArg,true);rozetGuncelle&&rozetGuncelle();toast('Sayfa yenilendi')}
 function widgetGuncelle(){if(AND&&AND.geriSayimAyarla){let t=sinavTarihi('TYT')||YKS_TARIH;if(t.length===16)t+=':00';try{AND.geriSayimAyarla('YKS (TYT)',t)}catch(e){}}}
 function yenilikler(){modal(`<h2>✨ KAMPÜS · Sürüm ${SURUM}</h2><p><b>Tüm kişisel kayıtların korundu.</b> (${D.denemeler.length} deneme · ${D.notlar.length} not · ${D.oneri.length} öneri)</p>
-  <ul class="kucuk" style="padding-left:18px;line-height:1.6">${surumTuru()==='ozel'?ogYenilikler():'<li><b>İki oda:</b> girişte YKS Hazırlık ya da Okul Yazılıları odasını seçersin. Odanı ana sayfadaki renkli karttan ya da menüden değiştirebilirsin; her odanın ilerlemesi ayrı durur.</li>'}<li><b>Hedef bölüm yenilendi:</b> şehir, üniversite ve bölümü listeden seç; son 3 yılın taban puanı ve başarı sırası kendiliğinden gelsin. Birden çok bölüm ekleyip karşılaştırabilirsin.</li><li><b>Dersler:</b> kutular yan yana üçlü dizildi.</li></ul><button class="btn tam" onclick="modalKapat()">Başlayalım</button>`)}
+  <ul class="kucuk" style="padding-left:18px;line-height:1.6"><li><b>Okul Yazılıları odası yenilendi:</b> 9. sınıf Tarih için kendi soru havuzu. Dönem ve yazılı seç; sınava dahil konuları gör; 10 farklı etkinlikle çalış.</li><li><b>Yazılı Provası:</b> 6 açık uçlu soru, model cevap ve puanlama ölçütleri; yazdırılabilir.</li><li><b>Hata Defteri:</b> yanlışların nedenine göre etiketlenir ve 1, 3, 7 gün arayla yeniden sorulur.</li><li><b>Sürükle-Bırak:</b> kelimeler soruların üstünde sabit kalır.</li>${surumTuru()==='ozel'?ogYenilikler():'<li><b>İki oda:</b> girişte YKS Hazırlık ya da Okul Yazılıları odasını seçersin. Odanı ana sayfadaki renkli karttan ya da menüden değiştirebilirsin; her odanın ilerlemesi ayrı durur.</li>'}<li><b>Hedef bölüm yenilendi:</b> şehir, üniversite ve bölümü listeden seç; son 3 yılın taban puanı ve başarı sırası kendiliğinden gelsin. Birden çok bölüm ekleyip karşılaştırabilirsin.</li><li><b>Dersler:</b> kutular yan yana üçlü dizildi.</li></ul><button class="btn tam" onclick="modalKapat()">Başlayalım</button>`)}
 document.addEventListener('DOMContentLoaded',()=>setTimeout(basla,0));
